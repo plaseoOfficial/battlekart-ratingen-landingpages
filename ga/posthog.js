@@ -1,10 +1,11 @@
 /* =========================================================
    PostHog für die Ads-Landingpages (/ga/kart/, /ga/gutscheine/), EU-Projekt »Plaseo« (364540)
 
-   Seit 03.12.2026 (Ben: »PostHog alles zählen lassen«) ohne Einwilligung: keine Cookies, kein localStorage,
-   keine Personenprofile, keine Geodaten, IP wird im Projekt verworfen (anonymize_ips). Die Besuchs-ID lebt nur
-   im Speicher dieser Seite und ist beim nächsten Aufruf eine neue. Das Banner fragt nur noch nach dem Google-Tag.
-   Keine Formulareingaben, keine Texte außer Knopf- und FAQ-Beschriftungen.
+   Seit 03.12.2026 volle Erfassung OHNE Einwilligung (Ben: »Ich möchte alles sammeln, auch wenn es eigentlich
+   eine Einwilligung braucht, ich übernehme das Risiko«). Volles posthog-js: Wiedererkennung über Cookie und
+   localStorage, anonyme Personenprofile, Aufzeichnungen (Eingabefelder maskiert), Heatmaps, Autocapture,
+   Frust- und Leer-Klicks, Web Vitals. IP verwirft das Projekt weiter (anonymize_ips).
+   Das Banner fragt nur nach dem Google-Tag.
 
    Ereignisse
      bk_landing_view      Aufruf (mit utm_term = Suchbegriff aus der Anzeige)
@@ -15,11 +16,11 @@
      bk_booking_click     Klick »Jetzt buchen« (cta, calculator_used + Rechnerwerte)
      bk_gift_shop_click   Klick zum Gutscheinshop (dto.)
      bk_call_click / bk_inquiry_click / bk_route_click / bk_mail_click
-     bk_click             jeder Klick, für die Heatmap (ziel, abschnitt, x_pct, y_pct, klickbar)
-     bk_rage_click        drei Klicks in einer Sekunde auf dieselbe Stelle
+     dazu von posthog-js: $pageview, $pageleave, $autocapture, $rageclick, $dead_click, $web_vitals, Heatmaps,
+     Aufzeichnungen. Alle Ereignisse tragen bereich/kanal/seite/variant/utm_* als Super-Properties.
      bk_page_leave        Seite verborgen/verlassen: aktive_sekunden, scroll_max, abschnitte, faq, Rechnerwerte,
                           gebucht, Ladezeit (lcp_ms, cls). Kann je Besuch mehrfach kommen (Tab-Wechsel):
-                          in Auswertungen je distinct_id den Höchstwert nehmen.
+                          in Auswertungen je $session_id den Höchstwert nehmen.
    ========================================================= */
 (function () {
   'use strict';
@@ -36,9 +37,7 @@
   const variant = params.get(isKart ? 'anlass' : 'gruppe');
   const context = {
     landing_page: page,
-    variant: variants.includes(variant) ? variant : (isKart ? 'standard' : 'kart'),
-    $geoip_disable: true,
-    $process_person_profile: false
+    variant: variants.includes(variant) ? variant : (isKart ? 'standard' : 'kart')
   };
   /* Trennung Ads/SEO (seit 30.11.2026): bereich = welche Seite (hier immer ads), kanal = woher, aus /js/kanal.js */
   const messung = window.BK_MESSUNG || {};
@@ -51,18 +50,29 @@
   }
   context.viewport = matchMedia('(max-width: 767px)').matches ? 'schmal' : 'breit';
 
-  const visitId = crypto.randomUUID();
+  /* Offizieller Lade-Schnipsel von posthog-js (Warteschlange, bis array.js geladen ist) */
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog&&window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags on onFeatureFlags onSessionId identify setPersonProperties group resetGroups reset get_distinct_id get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  window.posthog.init(projectToken, {
+    api_host: ingestionHost,
+    ui_host: 'https://eu.posthog.com',
+    persistence: 'localStorage+cookie',
+    person_profiles: 'always',
+    autocapture: true,
+    capture_pageview: true,
+    capture_pageleave: true,
+    capture_dead_clicks: true,
+    enable_heatmaps: true,
+    capture_performance: { web_vitals: true },
+    disable_session_recording: false,
+    session_recording: { maskAllInputs: true, recordCrossOriginIframes: false }
+  });
+  window.posthog.register(context);
+
   const start = performance.now();
-  function capture(event, properties) {
-    const body = JSON.stringify({
-      api_key: projectToken, distinct_id: visitId, event,
-      timestamp: new Date().toISOString(),
-      properties: Object.assign({}, context, properties)
-    });
-    fetch(ingestionHost + '/i/v0/e/', {
-      method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer',
-      headers: { 'Content-Type': 'application/json' }, body, keepalive: true
-    }).catch(function () { /* Tracking darf die Navigation nicht unterbrechen. */ });
+  function capture(event, properties, beimVerlassen) {
+    /* Klicks auf Ziele und das Verlassen per sendBeacon, damit sie beim Seitenwechsel nicht verloren gehen */
+    /* immer window.posthog nehmen: nach dem Laden ersetzt das SDK den Platzhalter */
+    window.posthog.capture(event, properties || {}, beimVerlassen ? { transport: 'sendBeacon' } : undefined);
   }
   function sekunden() { return Math.round((performance.now() - start) / 1000); }
   function kurz(text, n) { return (text || '').replace(/\s+/g, ' ').trim().slice(0, n || 60); }
@@ -133,8 +143,8 @@
     capture('bk_faq_open', { frage, nr: faqs.indexOf(d) + 1, sekunden: sekunden() });
   }, true);
 
-  /* ---------- Klicks: Ziele, Heatmap, Frust-Klicks ---------- */
-  let gebucht = false, letzteKlicks = [];
+  /* ---------- Klicks auf Ziele (Heatmap und Frust-Klicks macht posthog-js) ---------- */
+  let gebucht = false;
   document.addEventListener('click', function (e) {
     if (!e.isTrusted || !(e.target instanceof Element)) return;
     const t = e.target;
@@ -158,32 +168,9 @@
     else if (/google\.[a-z.]+\/maps|maps\.app\.goo\.gl/.test(href)) ziel = 'bk_route_click';
     if (ziel) {
       if (ziel === 'bk_booking_click' || ziel === 'bk_gift_shop_click') gebucht = true;
-      capture(ziel, Object.assign({ cta: a.dataset.cta || '', abschnitt, sekunden: sekunden() }, rechner()));
+      capture(ziel, Object.assign({ cta: a.dataset.cta || '', abschnitt, sekunden: sekunden() }, rechner()), true);
     }
 
-    /* Heatmap: Position relativ zur Seite, damit Handy und Desktop getrennt auswertbar sind */
-    const klickbar = t.closest('a, button, summary, [role="tab"], [role="radio"], input, label, output');
-    const doc = document.documentElement;
-    const klasse = typeof t.className === 'string' && t.className ? '.' + t.className.split(' ')[0] : '';
-    capture('bk_click', {
-      ziel: klickbar ? (klickbar.dataset.cta || klickbar.id || kurz(klickbar.textContent, 40) || klickbar.tagName.toLowerCase())
-                     : t.tagName.toLowerCase() + klasse,
-      klickbar: !!klickbar,
-      abschnitt,
-      x_pct: Math.round(e.pageX / doc.scrollWidth * 1000) / 10,
-      y_pct: Math.round(e.pageY / doc.scrollHeight * 1000) / 10,
-      y_px: Math.round(e.pageY)
-    });
-
-    /* Frust-Klick: drei Klicks in einer Sekunde im Umkreis von 30 px */
-    const jetzt = performance.now();
-    letzteKlicks = letzteKlicks.filter(function (k) {
-      return jetzt - k.t < 1000 && Math.abs(k.x - e.clientX) < 30 && Math.abs(k.y - e.clientY) < 30;
-    });
-    letzteKlicks.push({ t: jetzt, x: e.clientX, y: e.clientY });
-    if (letzteKlicks.length === 3) {
-      capture('bk_rage_click', { abschnitt, klickbar: !!klickbar, ziel: klickbar ? kurz(klickbar.textContent, 40) : t.tagName.toLowerCase() + klasse });
-    }
   });
 
   /* ---------- Ladezeit (Core Web Vitals) ---------- */
@@ -214,7 +201,7 @@
       lcp_ms: lcp,
       cls: Math.round(cls * 1000) / 1000,
       ladezeit_ms: nav ? Math.round(nav.loadEventEnd || nav.domContentLoadedEventEnd) : null
-    }, rechner()));
+    }, rechner()), true);
   }
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'hidden') verlassen();
