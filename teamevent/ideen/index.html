@@ -1,0 +1,1343 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--
+  GERÜST FÜR UNTERSEITEN (/<slug>/index.html) – nicht von Hand kopieren, sondern bauen lassen:
+    node werkzeuge/bauen.mjs --slug <slug> --quelle <tamys-datei.html>
+  Platzhalter in doppelten geschweiften Klammern: TITEL, BESCHREIBUNG, PFAD (z. B. /gutschein/), INHALT.
+  Kopf, Header, Footer, Buchungsleiste, Tracking und Einwilligung kommen immer von hier, aus Tamys Datei nur der Inhalt.
+  Tracking und Einwilligung sind aus index.html übernommen (Stand 28.10.2026): Änderungen dort hier nachziehen.
+-->
+<title>Teamevent Ideen: 18 Vorschläge für jedes Team | BattleKart</title>
+<meta name="description" content="18 Teamevent-Ideen für kleine Teams und ganze Firmen: indoor, outdoor, kreativ und fast kostenlos. Mit Auswahlhilfe nach Ziel, Gruppengröße und Kosten.">
+<!-- Unterseiten sollen in die Google-Suche (anders als die Ads-Landingpage index.html mit noindex). -->
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://battlekart-ratingen.de/teamevent/ideen/">
+<meta name="theme-color" content="#0D0A18">
+<link rel="icon" type="image/png" href="/img/logo-bk.png">
+<meta property="og:title" content="Teamevent Ideen: 18 Vorschläge für jedes Team | BattleKart">
+<meta property="og:description" content="18 Teamevent-Ideen für kleine Teams und ganze Firmen: indoor, outdoor, kreativ und fast kostenlos. Mit Auswahlhilfe nach Ziel, Gruppengröße und Kosten.">
+<meta property="og:url" content="https://battlekart-ratingen.de/teamevent/ideen/">
+<meta property="og:image" content="https://battlekart-ratingen.de/img/battlekart-strecke.webp">
+<meta property="og:locale" content="de_DE">
+
+<!-- Schriften lokal (DSGVO), Grobold steckt eingebettet in /css/seite.css -->
+<link rel="stylesheet" href="/fonts/fonts.css">
+<!-- ================= MESSUNG (seit 30.11.2026) =================
+  SEO-Seite: kein Google-Ads-Tag. Bereich »seo« steht fest, der Kanal kommt aus /js/kanal.js.
+  Eigener Zähler (ohne Cookies) und PostHog laufen immer. Google Analytics 4 (G-WB7H4KZDJL, gleiche Property wie
+  battlekart.com) erst nach »Akzeptieren«, siehe /js/ga4.js. -->
+<script src="/js/kanal.js" data-bereich="seo"></script>
+<script src="/js/ga4.js"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EntertainmentBusiness",
+  "name": "BattleKart Düsseldorf-Ratingen",
+  "image": "https://battlekart-ratingen.de/img/battlekart-strecke.webp",
+  "url": "https://www.battlekart.com/de/duesseldorf-ratingen",
+  "email": "info@duesseldorf-ratingen.battlekart.com",
+  "telephone": "+49 2102 445500",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Halskestraße 18",
+    "postalCode": "40880",
+    "addressLocality": "Ratingen",
+    "addressCountry": "DE"
+  },
+  "geo": { "@type": "GeoCoordinates", "latitude": 51.305046, "longitude": 6.836556 },
+  "sameAs": [
+    "https://www.battlekart.com/de/duesseldorf-ratingen",
+    "https://www.google.com/maps/place/?q=place_id:ChIJm8oliZbJuEcRxrACm8RJ8fE"
+  ],
+  "parentOrganization": { "@type": "Organization", "name": "BattleKart Ratingen GmbH", "url": "https://battlekart-ratingen.de/ueber-uns/" }
+}
+</script>
+
+<!-- Gemeinsames CSS (Kopie aus index.html ohne Hero, Video und Preisrechner). Tamys <style> steht im Inhalt und gewinnt bei Gleichstand. -->
+<link rel="stylesheet" href="/css/seite.css">
+<!-- Menü (Kopfzeile wie battlekart.com, Fuß mit den eigenen Seiten), auch von /gutschein/ geladen -->
+<link rel="stylesheet" href="/css/nav.css">
+</head>
+<body>
+
+<!-- SVG-Icons (wie index.html, nutzbar im Inhalt: <svg><use href="#i-cal"/></svg>) -->
+<!-- SVG-Icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-kart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M8.5 17h7M3 14l2-5h6l2 3h5l3 2M11 9V6h3"/></g></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></g></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 0 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8zM6 2v3M10 2v3M14 2v3"/></g></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></g></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M5 17a2 2 0 1 1-4 0v-4l2-5h18l2 5v4a2 2 0 1 1-4 0"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></g></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol>
+  <symbol id="i-tiktok" viewBox="0 0 24 24"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol>
+  <symbol id="i-facebook" viewBox="0 0 24 24"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></symbol>
+</svg>
+
+<!-- ================= HEADER (Ben, 30.11.2026): Logo zur eigenen Startseite (Gruppen & Anlässe), Menü mit den eigenen Seiten, »Tickets« (Online buchen, Preise & Öffnungszeiten auf battlekart.com, Gutschein; Ben 01.12.2026) und »Jetzt buchen«. bauen.mjs markiert die aktuelle Seite mit aria-current. Die Ads-Seiten unter /ga/ bleiben ohne Menü. ================= -->
+<header class="header" id="header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="BattleKart Düsseldorf-Ratingen, Startseite">
+      <img src="/img/logo-bk.png" alt="BattleKart" width="64" height="48">
+      <span>Düsseldorf-<br>Ratingen</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Hauptmenü">
+      <a href="/jga/">JGA</a>
+      <a href="/teamevent/">Teamevent</a>
+      <a href="/geburtstag/">Geburtstag</a>
+      <a href="/ueber-uns/">Über uns</a>
+      <div class="nav__gruppe">
+        <button type="button" class="nav__auf" aria-expanded="false" aria-controls="nav-tickets">Tickets<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav__unter" id="nav-tickets">
+          <a class="js-book js-track" data-cta="nav_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1">Online buchen</a>
+          <a class="nav__extern js-track" data-cta="nav_preise" href="https://www.battlekart.com/de/duesseldorf-ratingen#practical-info">Preise &amp; Öffnungszeiten</a>
+          <a href="/gutschein/">Gutschein</a>
+        </div>
+      </div>
+    </nav>
+    <div class="header__actions">
+      <a class="header__phone js-track" data-cta="header_phone" href="tel:+492102445500" aria-label="Anrufen: 02102 445500">
+        <svg><use href="#i-phone"/></svg><span class="txt">02102&nbsp;445500</span>
+      </a>
+      <a class="btn btn--sm btn--book js-book js-track" data-cta="header_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1">Jetzt buchen</a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="nav" aria-expanded="false">Menü</button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= INHALT (aus Tamys Datei, ohne Skripte, Header und Footer) ================= -->
+<main id="top">
+<style>
+/* Hero läuft wie auf /ga/ratingen/ hinter die Kopfzeile. bauen.mjs setzt diesen Stilblock vor den Hero,
+   deshalb greift die Regel mit :has(.hero:first-child) aus css/seite.css hier nicht.
+   Achtung: in diesem Block keine Tag-Namen in spitzen Klammern schreiben, bauen.mjs sucht den Inhalt danach. */
+main { padding-top: 0; }
+.hero h1 { font-size: clamp(2rem, 8.4vw, 2.5rem); }
+.hero h1 .hl { display: inline; }
+@media (min-width: 900px) { .hero h1 { font-size: clamp(2.6rem, 4.2vw, 3.8rem); } }
+.hero__meta--klein { margin-top: 14px; font-size: .95rem; color: var(--muted); }
+.hero__meta--klein b { font-size: 1.15rem; }
+
+/* ---------- Die Halle: drei Punkte mit Foto ---------- */
+.halle { display: grid; gap: 14px; }
+.halle__punkt { overflow: hidden; }
+.halle__punkt img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.halle__text { padding: 18px 20px 22px; }
+.halle__text h3 { font-size: 1.35rem; }
+.halle__text p { margin-top: 8px; color: var(--muted); }
+.info-list--zwei { margin-top: 14px; }
+
+/* ---------- Anfahrt: Grafik, Fahrzeiten, Adresse ---------- */
+.anfahrt { display: grid; gap: 14px; }
+.karte { margin: 0; padding: 12px; }
+.karte svg { display: block; width: 100%; height: auto; }
+.karte__land { fill: rgba(255, 255, 255, .035); }
+.karte__links { fill: rgba(0, 0, 0, .28); }
+.karte__rhein { fill: none; stroke: #4C8DDB; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.karte__rhein-name { fill: #9CC3F0; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.karte__links-name { fill: var(--muted); font-size: 10px; }
+.karte__linie { stroke: var(--line-strong); stroke-width: 1.5; stroke-dasharray: 4 5; }
+.karte__stadt { fill: var(--text); }
+.karte__name { fill: var(--text); font-size: 12.5px; font-weight: 800; }
+.karte__zeit { fill: var(--muted); font-size: 10.5px; }
+.karte__ziel { fill: var(--orange); }
+.karte__ziel-ring { fill: none; stroke: var(--orange); stroke-width: 2; opacity: .5; }
+.karte__ziel-name { fill: #fff; font-family: var(--font-display); font-size: 15px; }
+.karte__name, .karte__zeit, .karte__ziel-name { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.anfahrt .fahrzeiten { margin: 0; grid-template-columns: 1fr; gap: 8px; }
+.anfahrt .fahrzeiten li { padding: 12px 16px; border-bottom: 0; border-radius: var(--radius-sm); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-size: 1rem; }
+.anfahrt .fahrzeiten b { font-weight: 800; }
+.anfahrt .fahrzeiten span { color: var(--muted); font-weight: 400; }
+.fahrzeiten__hinweis { margin: 8px 0 0; color: var(--muted); font-size: .88rem; }
+.anfahrt > * { min-width: 0; }
+.anfahrt .map-card { gap: 12px; margin-top: 14px; }
+.anfahrt .map-card .meta { overflow-wrap: anywhere; }
+.anfahrt__text { margin-top: 24px; max-width: 860px; display: grid; gap: 12px; color: var(--muted); }
+.anfahrt__text a { color: var(--text); font-weight: 800; }
+
+/* ---------- Spielmodi: Bildkarten mit Schlagwort wie /ga/ratingen/ ---------- */
+.mode { position: relative; isolation: isolate; min-height: 340px; padding: 22px; justify-content: flex-end; }
+.mode img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; transition: transform .5s ease; }
+/* Verlauf etwas kräftiger als auf /ga/ratingen/, weil die Texte hier länger sind und höher ins Bild reichen */
+.mode::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(13,10,24,.08) 0%, rgba(13,10,24,.62) 42%, rgba(13,10,24,.94) 100%); }
+.mode:hover img { transform: scale(1.04); }
+.mode__tag { align-self: flex-start; font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; background: rgba(0,0,0,.45); box-shadow: inset 0 0 0 1px var(--line-strong); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.mode h3 { margin: 12px 0 0; font-size: clamp(1.6rem, 2.4vw, 2rem); text-shadow: 0 2px 12px rgba(13,10,24,.7); }
+.mode p { margin: 6px 0 0; color: #DCD8EA; text-shadow: 0 1px 8px rgba(13,10,24,.8); }
+.mode--neu .mode__tag { background: var(--orange); box-shadow: none; }
+@media (min-width: 901px) { .mode--neu { grid-column: 1 / -1; min-height: 300px; } }
+.modes__vor { margin-top: 40px; }
+
+/* ---------- Preise: links Preistabelle + Beispiele, rechts Anfrage (bleibt am Desktop sichtbar) ---------- */
+.pricing__links { display: grid; gap: 20px; align-content: start; min-width: 0; }
+@media (min-width: 901px) { .pricing .anfrage { position: sticky; top: calc(var(--header-h) + 16px); } }
+.gruppen { padding: 24px 26px; }
+.gruppen h3 { font-size: 1.5rem; }
+.gruppen__liste { list-style: none; margin: 12px 0 0; padding: 0; }
+.gruppen__liste li { padding: 14px 0; border-top: 1px dashed var(--line-strong); }
+.gruppen__liste li:first-child { border-top: 0; padding-top: 4px; }
+.gruppen__liste li:last-child { padding-bottom: 0; }
+.gruppen__liste b { display: block; font-weight: 800; font-size: 1.05rem; }
+.gruppen__liste p { margin-top: 4px; color: var(--muted); font-size: .95rem; }
+.gruppen__liste a.link { margin-top: 6px; font-weight: 800; text-decoration: none; color: var(--orange-hi); display: inline-flex; align-items: center; gap: 6px; }
+.gruppen__liste a.link:hover { text-decoration: underline; }
+.gruppen__liste a.link svg { width: 16px; height: 16px; }
+
+/* ---------- Gutschein: eigener, schmaler Block mit Kartenbild ---------- */
+.section--kompakt { padding: clamp(40px, 6vw, 72px) 0; }
+.gutschein { display: grid; grid-template-columns: 120px 1fr; gap: 18px; align-items: center; padding: 20px; }
+.gutschein__bild { display: block; width: 100%; height: auto; }
+.gutschein__text h2 { margin-top: 0; font-size: clamp(1.6rem, 3.4vw, 2.4rem); }
+.gutschein__text p { margin-top: 8px; color: var(--muted); }
+.gutschein__text .btn { margin-top: 14px; }
+@media (max-width: 480px) { .gutschein { grid-template-columns: 1fr; } .gutschein__bild { width: 150px; } }
+@media (min-width: 900px) { .gutschein { grid-template-columns: 200px 1fr; gap: 36px; padding: 26px 40px; } }
+
+/* ---------- Abschluss: Panorama der Halle hinter Überschrift, Knöpfen und Kontakt ---------- */
+.final--halle { position: relative; }
+.final__bild { position: absolute; inset: 0; z-index: -2; }
+.final__bild img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: .38;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 60%, transparent 90%);
+          mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 60%, transparent 90%); }
+.final--halle::before { background: radial-gradient(60% 80% at 50% 120%, rgba(234, 88, 26, .45) 0%, rgba(234, 88, 26, 0) 70%); }
+.final__knoepfe { margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 14px; }
+.final .final__knoepfe .btn, .final .kontakt-zeile .btn { margin-top: 0; }
+.kontakt-zeile { margin-top: 26px; color: var(--muted); }
+.kontakt-zeile a { color: var(--text); }
+.kontakt-zeile .row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 14px; }
+.final--halle .kontakt-zeile p { text-shadow: 0 1px 10px rgba(13, 10, 24, .9); }
+
+@media (min-width: 900px) {
+  .anfahrt { grid-template-columns: 1.15fr 1fr; align-items: start; }
+  .halle { grid-template-columns: repeat(3, 1fr); }
+  .info-list--zwei { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- Ideen-Seiten: Ideenkarten mit Eignungszeile ---------- */
+.occ .idee__fuer { flex: none; font-size: .86rem; color: var(--text); }
+.occ .idee__fuer b { color: var(--orange-hi); font-weight: 800; }
+.occasions + .occasions__label { margin-top: 34px; }
+.occasions__label + .occasions { margin-top: 12px; }
+.ideen__nach { margin-top: 24px; }
+</style>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__media" id="hero-media" data-video="/img/hero-ratingen.mp4">
+    <img src="/img/battlekart-strecke.webp" alt="Spieler in E-Karts fahren über die projizierte, neonfarbene Spielstrecke bei BattleKart" width="1200" height="800" fetchpriority="high">
+  </div>
+  <div class="wrap">
+    <div class="hero__content">
+      <h1 id="hero-title">Teamevent-Ideen: <span class="hl">18 Vorschläge, bei denen wirklich alle mitmachen.</span></h1>
+      <p class="hero__sub">Ihr sucht Ideen für ein Teamevent, das mehr ist als ein Pflichttermin mit Häppchen? Hier stehen 18 Vorschläge – sortiert nach Ziel, Gruppengröße und Budget. Einer davon ist unser eigener: das Kart-Battle bei BattleKart Düsseldorf-Ratingen.</p>
+      <div class="hero__cta" id="hero-cta">
+        <a class="btn btn--book js-book js-track" data-cta="hero_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1"><svg><use href="#i-cal"/></svg>Jetzt buchen</a>
+        <a class="hero__link js-track" data-cta="hero_anfrage" href="#anfrage">Teamevent anfragen</a>
+      </div>
+      <p class="hero__meta hero__meta--klein"><b>ab 22 €</b> <span>pro Person</span> · <span>15 Min. pro Spiel</span> · <span>bis zu 12 Fahrer</span></p>
+    </div>
+  </div>
+</section>
+
+
+<div class="hero-clip" id="hero-clip" data-video="/img/hero-ratingen-mobil.mp4">
+  <div class="wrap">
+    <div class="hero-clip__frame">
+      <img src="/img/hero-ratingen-mobil.webp" alt="E-Karts fahren über die projizierte Spielstrecke bei BattleKart" width="640" height="360" loading="lazy" decoding="async">
+      <button type="button" class="clip-play" id="clip-play" aria-label="Video abspielen"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+    </div>
+  </div>
+</div>
+
+
+<div class="factbar">
+  <div class="wrap">
+    <ul class="facts" aria-label="Das Wichtigste für euer Teamevent auf einen Blick">
+      <li><b>18 Ideen</b><span>indoor, outdoor und fürs Büro</span></li>
+      <li><b>Bis 12</b><span>Fahrer gleichzeitig pro Rennen</span></li>
+      <li><b>Ab 22 €</b><span>pro Person und Spiel</span></li>
+      <li><b>100 % Indoor</b><span>planbar bei jedem Wetter</span></li>
+      <li><b>Gratis</b><span>parken direkt vor der Halle</span></li>
+    </ul>
+  </div>
+</div>
+
+
+<section class="section" aria-labelledby="ziel-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="ziel-title">Was kann man als Teamevent machen? <span class="hl">Erst das Ziel, dann die Idee.</span></h2>
+      <p class="lead">Die Frage nach der besten Teamevent-Idee hat keine allgemeine Antwort. Ein Team, das sich gerade erst kennenlernt, braucht etwas anderes als eines, das nach einem harten Quartal belohnt werden soll. Ordnet euer Vorhaben zuerst einem dieser vier Ziele zu:</p>
+    </div>
+    <ul class="info-list info-list--zwei">
+      <li>
+        <svg><use href="#i-eye"/></svg>
+        <div><h3>Kennenlernen: neue Teams, neue Kollegen</h3><p>Gut sind Formate mit kleinen, wechselnden Gruppen und kurzen Runden. Jeder hat schnell mit jedem zu tun, ohne dass eine Vorstellungsrunde nötig ist. Schlecht: lange Tische und alles, bei dem man zwei Stunden neben derselben Person sitzt.</p></div>
+      </li>
+      <li>
+        <svg><use href="#i-check"/></svg>
+        <div><h3>Zusammenarbeit: Abteilungen mischen</h3><p>Wenn Vertrieb und Technik nur per E-Mail reden, hilft eine Aufgabe, die keine Seite allein lösen kann. Lost die Teams aus, statt sie wählen zu lassen – sonst bleiben die Abteilungen doch wieder unter sich.</p></div>
+      </li>
+      <li>
+        <svg><use href="#i-trophy"/></svg>
+        <div><h3>Belohnung: Danke nach einem harten Quartal</h3><p>Hier zählt Spaß, nicht Pädagogik. Niemand möchte nach einem Projektabschluss Vertrauensübungen machen. Wählt etwas mit Wettkampf oder Genuss und verzichtet auf jede Auswertung danach.</p></div>
+      </li>
+      <li>
+        <svg><use href="#i-clock"/></svg>
+        <div><h3>Kurz &amp; regelmäßig: After-Work statt Ganztag</h3><p>Zwei Stunden nach Feierabend lassen sich leichter freiräumen als ein ganzer Tag. Ideal sind Ideen ohne Umziehen und ohne lange Anreise – die dürfen dann auch viermal im Jahr stattfinden.</p></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+
+<section class="section section--alt" id="ideen" aria-labelledby="ideen-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="ideen-title">18 Ideen für ein Teamevent: <span class="hl">von Action bis fast kostenlos.</span></h2>
+      <p class="lead">Die ehrliche Liste, sortiert nach Art der Aktivität. Bei jeder Idee steht, für welche Gruppe sie passt und wo der Haken liegt. Idee Nummer 1 ist unsere eigene, die anderen 17 funktionieren in fast jeder Stadt.</p>
+    </div>
+
+    <p class="occasions__label">Wettkampf &amp; Action (indoor)</p>
+    <div class="occasions">
+      <article class="card occ is-active">
+        <h3>1. Kart-Battle: das Videospiel zum Selberfahren</h3>
+        <p>Echte Elektro-Karts, eine Spielwelt auf dem Hallenboden, Raketen und Ölflecken per Knopfdruck. Power-ups zählen mehr als Bestzeiten, deshalb haben Einsteiger dieselben Chancen. Der Haken: Es gibt die Halle nur in Ratingen bei Düsseldorf.</p>
+        <p class="idee__fuer"><b>Passt für:</b> 6 bis über 100 Personen, gemischte Teams, jedes Wetter.</p>
+        <a class="link js-track" data-cta="idee_preise" href="#preise">Preise &amp; Beispiele ansehen <svg><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card occ">
+        <h3>2. Bowling</h3>
+        <p>Jeder kennt die Regeln, zwischen den Würfen bleibt Zeit zum Reden, Essen und Getränke gibt es an der Bahn. Der Haken: Es ist die Idee, auf die alle zuerst kommen – ein außergewöhnliches Teamevent wird daraus nicht.</p>
+        <p class="idee__fuer"><b>Passt für:</b> 8 bis 40 Personen, wenig Planungszeit.</p>
+      </article>
+      <article class="card occ">
+        <h3>3. Escape Room</h3>
+        <p>Eine Stunde gemeinsam Rätsel lösen zeigt schnell, wer führt, wer zuhört und wer den Überblick behält. Der Haken: Pro Raum spielen nur vier bis sechs Leute, größere Teams werden getrennt.</p>
+        <p class="idee__fuer"><b>Passt für:</b> kleine Teams bis etwa 12 Personen.</p>
+      </article>
+      <article class="card occ">
+        <h3>4. Lasertag</h3>
+        <p>Schnell, laut und nach zwanzig Minuten sind alle außer Atem. Für junge Teams eine sichere Bank. Der Haken: Wer nicht rennen kann oder mag, steht am Rand – fragt vorher ehrlich nach.</p>
+        <p class="idee__fuer"><b>Passt für:</b> sportliche Teams mit 10 bis 30 Personen.</p>
+      </article>
+      <article class="card occ">
+        <h3>5. Bouldern oder Kletterhalle</h3>
+        <p>Sichern heißt Vertrauen – das Bild ist abgegriffen, funktioniert aber. Mit Trainer kommen auch Anfänger die ersten Routen hoch. Der Haken: Höhenangst und Sportkleidung schließen einen Teil des Teams aus.</p>
+        <p class="idee__fuer"><b>Passt für:</b> 6 bis 20 Personen, die sich bewegen wollen.</p>
+      </article>
+    </div>
+
+    <p class="occasions__label">Draußen &amp; unterwegs</p>
+    <div class="occasions">
+      <article class="card occ">
+        <h3>6. Stadtrallye oder Schnitzeljagd</h3>
+        <p>Kleine Gruppen lösen Aufgaben quer durch die Stadt, per App oder mit Zettel und Stift. Lässt sich selbst bauen oder bei einer Agentur buchen. Der Haken: Bei Dauerregen kippt die Stimmung nach einer halben Stunde.</p>
+        <p class="idee__fuer"><b>Passt für:</b> 10 bis 100 Personen, von Frühjahr bis Herbst.</p>
+      </article>
+      <article class="card occ">
+        <h3>7. Floßbau oder Kanutour</h3>
+        <p>Aus Fässern, Brettern und Seilen entsteht ein Floß, das die Gruppe tragen muss. Viel Absprache, viel Gelächter, am Ende nasse Füße. Der Haken: Ihr braucht einen See, einen Anbieter und einen halben Tag.</p>
+        <p class="idee__fuer"><b>Passt für:</b> 12 bis 60 Personen im Sommer.</p>
+      </article>
+      <article class="card occ">
+        <h3>8. Kletterwald</h3>
+        <p>Parcours in verschiedenen Höhen, jeder wählt seine Schwierigkeit selbst. Wer unten bleibt, feuert an und macht die Fotos. Der Haken: wetterabhängig und für manche schlicht zu hoch.</p>
+        <p class="idee__fuer"><b>Passt für:</b> 8 bis 40 Personen ohne Höhenangst.</p>
+      </article>
+      <article class="card occ">
+        <h3>9. Wanderung mit Einkehr</h3>
+        <p>Zwei Stunden laufen, eine Stunde essen. Beim Gehen redet es sich leichter als am Konferenztisch, und die Gruppen mischen sich von selbst. Kostet fast nichts. Der Haken: Die Strecke muss für alle machbar sein.</p>
+        <p class="idee__fuer"><b>Passt für:</b> jede Größe, kleines Budget.</p>
+      </article>
+      <article class="card occ">
+        <h3>10. Team-Olympiade mit Grillen</h3>
+        <p>Wikingerschach, Sackhüpfen, Gummistiefel-Weitwurf: fünf alberne Disziplinen auf einer Wiese, danach wird gegrillt. Die Stationen baut ihr selbst auf. Der Haken: Jemand muss organisieren und einkaufen.</p>
+        <p class="idee__fuer"><b>Passt für:</b> 15 bis 80 Personen, als Sommerfest.</p>
+      </article>
+    </div>
+
+    <p class="occasions__label">Kreativ &amp; Genuss</p>
+    <div class="occasions">
+      <article class="card occ">
+        <h3>11. Gemeinsam kochen</h3>
+        <p>Im Kochstudio entsteht ein Menü in Stationen, am Ende essen alle zusammen. Programm und Abendessen in einem. Der Haken: dauert einen ganzen Abend und ist pro Kopf selten günstig.</p>
+        <p class="idee__fuer"><b>Passt für:</b> 8 bis 25 Personen.</p>
+      </article>
+      <article class="card occ">
+        <h3>12. Cocktail- oder Barista-Kurs</h3>
+        <p>Kurzweilig, gesellig und in zwei Stunden vorbei. Jeder nimmt etwas mit, das er zu Hause nachmachen kann. Der Haken: Beim Cocktailkurs braucht ihr eine gute alkoholfreie Variante für alle, die nicht trinken.</p>
+        <p class="idee__fuer"><b>Passt für:</b> 6 bis 20 Personen nach Feierabend.</p>
+      </article>
+      <article class="card occ">
+        <h3>13. Krimi-Dinner</h3>
+        <p>Zwischen den Gängen wird ein Mordfall gelöst, mit Schauspielern oder mit verteilten Rollen aus der Spielebox. Der Haken: Nicht jeder mag Rollenspiele – zwingt niemanden in eine Hauptrolle.</p>
+        <p class="idee__fuer"><b>Passt für:</b> 8 bis 60 Personen, die gern lange sitzen.</p>
+      </article>
+      <article class="card occ">
+        <h3>14. Graffiti- oder Mal-Workshop</h3>
+        <p>Das Team gestaltet gemeinsam eine große Leinwand, die danach im Büro hängt. Bleibt sichtbar, lange nachdem der Tag vorbei ist. Der Haken: Wer sich für unkreativ hält, braucht eine klare Aufgabe.</p>
+        <p class="idee__fuer"><b>Passt für:</b> 8 bis 30 Personen.</p>
+      </article>
+    </div>
+
+    <p class="occasions__label">Im Büro &amp; mit kleinem Budget</p>
+    <div class="occasions">
+      <article class="card occ">
+        <h3>15. Pub-Quiz</h3>
+        <p>Gemischte Teams, vier Runden, eine davon nur über die eigene Firma. Fragen schreibt ihr selbst oder nehmt eine Vorlage. Der Haken: Jemand muss moderieren – am besten eine Person, die das gern macht.</p>
+        <p class="idee__fuer"><b>Passt für:</b> 10 bis 100 Personen, überall.</p>
+      </article>
+      <article class="card occ">
+        <h3>16. Spieleabend</h3>
+        <p>Jeder bringt sein liebstes Brett- oder Kartenspiel mit, die Firma bestellt Pizza. Nach jeder Runde wechseln die Tische. Kostet fast nichts und lässt sich monatlich wiederholen.</p>
+        <p class="idee__fuer"><b>Passt für:</b> kleine Teams bis 20 Personen.</p>
+      </article>
+      <article class="card occ">
+        <h3>17. Sozialer Tag</h3>
+        <p>Einen Spielplatz streichen, im Tierheim helfen, Bäume pflanzen: Das Team packt gemeinsam an und sieht abends ein Ergebnis. Der Haken: Braucht Vorlauf und einen Partner, der eine Gruppe sinnvoll beschäftigen kann.</p>
+        <p class="idee__fuer"><b>Passt für:</b> 6 bis 50 Personen, einen ganzen Tag.</p>
+      </article>
+      <article class="card occ">
+        <h3>18. Lunch-Roulette</h3>
+        <p>Einmal im Monat lost ein Zufallsgenerator Vierergruppen aus, die zusammen Mittag essen. Kein Event im engeren Sinn, wirkt aber über das Jahr mehr als ein einzelner großer Ausflug.</p>
+        <p class="idee__fuer"><b>Passt für:</b> Firmen ab etwa 20 Personen, dauerhaft.</p>
+      </article>
+    </div>
+
+    <p class="notice ideen__nach"><svg><use href="#i-check"/></svg><span><strong>Indoor oder draußen?</strong> Entscheidet nach Planbarkeit, nicht nach Jahreszeit. Jede Outdoor-Idee braucht einen Plan B, sonst sagt ihr am Morgen ab oder steht im Regen. Indoor-Ideen wie 1 bis 5 und 11 bis 16 lassen sich Wochen im Voraus fest zusagen.</span></p>
+  </div>
+</section>
+
+
+<section class="section" aria-labelledby="groesse-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="groesse-title">Ideen für Gruppenaktivitäten: <span class="hl">welche Teamgröße zu welcher Idee passt.</span></h2>
+      <p class="lead">Viele Vorschläge für Teamevents scheitern an einer simplen Zahl. Was mit acht Leuten wunderbar läuft, zerfällt mit vierzig in Grüppchen. So sortiert ihr die Liste nach Köpfen:</p>
+    </div>
+    <div class="occasions">
+      <article class="card occ">
+        <h3>Bis 12 Personen: alle gleichzeitig</h3>
+        <p>Kleine Teams brauchen keine Agentur. Wählt etwas, bei dem alle zur selben Zeit dabei sind: Escape Room, Kochkurs, Spieleabend – oder ein Kart-Battle, bei dem bis zu 12 Karts gemeinsam auf der Strecke stehen.</p>
+      </article>
+      <article class="card occ">
+        <h3>13 bis 30 Personen: in Teams gegeneinander</h3>
+        <p>Ab dieser Größe braucht ihr Mannschaften und eine Wertung. Quiz, Bowling, Olympiade oder Wechsel-Rennen im Kart: Während eine Gruppe fährt, feuert die andere von der Lounge aus an.</p>
+      </article>
+      <article class="card occ">
+        <h3>30 bis 100 Personen: Stationen und Zeitplan</h3>
+        <p>Jetzt entscheidet die Organisation. Plant feste Gruppen, einen Ablauf mit Uhrzeiten und eine Person, die den Überblick hat. Rallyes, Quizshows und Turniere mit mehreren Durchgängen skalieren am besten.</p>
+      </article>
+      <article class="card occ">
+        <h3>Über 100 Personen: exklusiv buchen</h3>
+        <p>Für die ganze Firma lohnt sich ein Ort, den ihr allein nutzt. Fragt früh an, klärt Anreise und Verpflegung getrennt vom Programm und rechnet mit einem halben Tag statt zwei Stunden.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<section class="section section--alt" aria-labelledby="spiele-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="spiele-title">Außergewöhnliche Teamevents: <span class="hl">sieben Spiele, die man fährt.</span></h2>
+      <p class="lead">BattleKart ist kein Rennen im Kreis, sondern ein Videospiel, in dem ihr selbst im Kart sitzt. Pro Buchung wählt ihr bis zu drei der sieben Spielmodi. Fürs Team eignen sich besonders BattleColor, BattleVirus und BattleFoot, weil dort niemand allein gewinnt:</p>
+    </div>
+    <div class="modes">
+      <article class="mode mode--neu">
+        <img src="/img/battlewanted.webp" alt="BattleWanted: Karts auf der projizierten Western-Spielfläche mit Dynamit und Geldsack, um ein Kart leuchtet ein grüner Zielkreis" width="1200" height="600" loading="lazy" decoding="async">
+        <span class="mode__tag">Neu</span>
+        <h3>BattleWanted</h3>
+        <p>Das Fangspiel auf der Bahn: Ziel jagen, Belohnung kassieren, Dynamit ausweichen.</p>
+      </article>
+      <article class="mode">
+        <img src="/img/battlekart-strecke.webp" alt="Mehrere E-Karts im BattleRace-Modus auf der projizierten Strecke" width="1200" height="800" loading="lazy" decoding="async">
+        <span class="mode__tag">Speed</span>
+        <h3>BattleRace</h3>
+        <p>Rennen mit Raketen, Nitro und Ölflecken. Der Klassiker zum Einstieg – und die Gelegenheit, die Teamleitung ganz offiziell abzuschießen.</p>
+      </article>
+      <article class="mode">
+        <img src="/img/battlecolor.webp" alt="BattleColor: Spieler färbt mit dem Kart Felder auf dem Boden ein" width="1200" height="800" loading="lazy" decoding="async">
+        <span class="mode__tag">Taktik</span>
+        <h3>BattleColor</h3>
+        <p>Ihr färbt mit euren Karts möglichst viele Felder in der eigenen Farbe ein – im Team oder jeder für sich. Übersicht schlägt Tempo, ideal für gemischte Abteilungen.</p>
+      </article>
+      <article class="mode">
+        <img src="/img/battlesnake.webp" alt="BattleSnake: Lachender Fahrer im Kart, beleuchtet von der Projektion" width="768" height="384" loading="lazy" decoding="async">
+        <span class="mode__tag">Reaktion</span>
+        <h3>BattleSnake</h3>
+        <p>Snake in Hallengröße: Früchte sammeln, die eigene Schlange wachsen lassen und den anderen den Weg abschneiden. Wer das Handyspiel kennt, ist sofort drin.</p>
+      </article>
+      <article class="mode">
+        <img src="/img/battlevirus.webp" alt="BattleVirus: Spielerin feuert im Kart eine Rakete ab, ihr Team folgt ihr" width="1024" height="512" loading="lazy" decoding="async">
+        <span class="mode__tag">Teamwork</span>
+        <h3>BattleVirus</h3>
+        <p>Alle gegen ein wachsendes Virus, das sich nur als Team stoppen lässt. Wer nicht miteinander redet, verliert.</p>
+      </article>
+      <article class="mode">
+        <img src="/img/battlefoot.webp" alt="BattleFoot: Mehrere Karts spielen Fußball mit einem projizierten Ball" width="1200" height="800" loading="lazy" decoding="async">
+        <span class="mode__tag">Team vs. Team</span>
+        <h3>BattleFoot</h3>
+        <p>Fußball mit Karts, Team gegen Team – zum Beispiel Vertrieb gegen Technik.</p>
+      </article>
+      <article class="mode">
+        <img src="/img/battlepool.webp" alt="BattlePool: Spieler im Kart zielt auf eine riesige projizierte Kugel" width="1200" height="800" loading="lazy" decoding="async">
+        <span class="mode__tag">Präzision</span>
+        <h3>BattlePool</h3>
+        <p>Billard mit Karts: riesige Kugeln mit dem Kart einlochen.</p>
+      </article>
+    </div>
+    <p class="modes__note"><svg><use href="#i-star"/></svg><span>Wer einen Slot zuerst bucht, legt die Spielmodi fest. Ob euer Wunschtermin noch frei ist, seht ihr in der Buchung.</span></p>
+    <p class="lead modes__vor">Drei Ideen, mit denen aus den Spielen ein Teamevent mit Wertung wird:</p>
+    <div class="steps" style="margin-top:24px">
+      <article class="step">
+        <div class="step__icon"><svg><use href="#i-trophy"/></svg></div>
+        <h3>Der Abteilungs-Cup</h3>
+        <p>Jede Abteilung stellt ein Team, gefahren werden drei Spielmodi. Nach jedem Spiel steht die Platzierung auf dem Bildschirm, die Punkte rechnet ihr zusammen. Der Pokal wandert ins Büro der Sieger.</p>
+      </article>
+      <article class="step">
+        <div class="step__icon"><svg><use href="#i-kart"/></svg></div>
+        <h3>Gemischte Teams per Los</h3>
+        <p>Wer Abteilungen mischen will, lost die Teams erst vor Ort aus. Im BattleColor oder BattleVirus müssen sich Leute absprechen, die sonst nur per E-Mail miteinander zu tun haben.</p>
+      </article>
+      <article class="step">
+        <div class="step__icon"><svg><use href="#i-star"/></svg></div>
+        <h3>Neue gegen alte Hasen</h3>
+        <p>Azubis und neue Kollegen fahren gegen die, die am längsten dabei sind. Im Kart zählt die Betriebszugehörigkeit nichts – ein besserer Einstieg ins Team als jede Vorstellungsrunde.</p>
+      </article>
+    </div>
+    <p class="notice"><svg><use href="#i-check"/></svg><span><strong>Kein Simulator, keine VR-Brille.</strong> Das Kart fährt wirklich. Ihr gebt Gas, bremst und lenkt selbst über die virtuelle Strecke – ganz ohne Schwindelgefühl.</span></p>
+  </div>
+</section>
+
+
+<section class="section" aria-labelledby="programm-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="programm-title">Teamevent nach Feierabend: <span class="hl">ein Beispiel für zweieinhalb Stunden.</span></h2>
+      <p class="lead">Die meisten guten Teamevents folgen demselben Muster: ankommen, gemeinsam etwas erleben, danach darüber reden. So sieht das als Zeitplan aus – hier mit dem Kart-Battle, das Muster passt aber zu fast jeder Idee von oben.</p>
+    </div>
+    <ol class="zeitplan">
+      <li>
+        <span class="zeitplan__zeit">16:30 Uhr</span>
+        <div>
+          <h3>Ankommen, einchecken &amp; kurze Einweisung</h3>
+          <p>Ihr parkt kostenlos direkt vor der Halle in Ratingen oder kommt gemeinsam vom Büro. Jacken und Taschen bleiben in der Lounge, dann erklärt das Team in wenigen Minuten Kart und Spielregeln.</p>
+        </div>
+      </li>
+      <li>
+        <span class="zeitplan__zeit">17:00 Uhr</span>
+        <div>
+          <h3>2 bis 3 Spiele auf der Strecke (inkl. Bonusrunde)</h3>
+          <p>Zum Aufwärmen ein BattleRace, danach BattleColor in gelosten Teams und zum Schluss die Revanche. Wichtig für die Planung: Vor dem Fahren gilt 0,0 Promille.</p>
+        </div>
+      </li>
+      <li>
+        <span class="zeitplan__zeit">18:00 Uhr</span>
+        <div>
+          <h3>Siegerehrung &amp; Getränke in der Lounge</h3>
+          <p>Hinter der Glasfront mit Blick auf die Bahn stoßt ihr an, macht das Gruppenfoto und spielt noch eine Runde Kicker oder Airhockey. Hier entstehen die Gespräche, für die das Event eigentlich gedacht war.</p>
+        </div>
+      </li>
+      <li>
+        <span class="zeitplan__zeit">19:00 Uhr</span>
+        <div>
+          <h3>Feierabend – oder weiter zum Essen</h3>
+          <p>Wer nach Hause muss, ist um sieben fertig. Alle anderen ziehen weiter: Restaurants in Ratingen erreicht ihr in wenigen Minuten, die Düsseldorfer Altstadt in rund 15 bis 20 Minuten.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+
+<section class="section section--alt" aria-labelledby="location-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="location-title">Idee 1 im Detail: <span class="hl">was ihr in der Halle bekommt – und was nicht.</span></h2>
+      <p class="lead">Unsere Halle in Ratingen wurde im Oktober 2026 eröffnet. Sie ist eine Aktivität mit Lounge, kein Tagungshotel. Damit ihr richtig plant, hier die ehrliche Übersicht. Firmenformate, Ablauf im Arbeitstag und Exklusivbuchung stehen ausführlich auf der Seite zum <a href="/teamevent/">Teamevent in Düsseldorf</a>.</p>
+    </div>
+    <div class="halle">
+      <article class="card halle__punkt">
+        <img src="/img/ratingen-arena.webp" alt="Blick auf die projizierte BattleKart-Strecke in der neuen Halle in Ratingen bei Düsseldorf" width="1200" height="800" loading="lazy" decoding="async">
+        <div class="halle__text">
+          <h3>Programm statt Raummiete</h3>
+          <p>Ihr bucht Spiele pro Person, keinen Raum. Das macht das Event planbar: Bei zwölf Leuten und drei Spielen wisst ihr vorher auf den Euro genau, was der Nachmittag kostet.</p>
+        </div>
+      </article>
+      <article class="card halle__punkt">
+        <img src="/img/ratingen-bar-glasfront.webp" alt="Bar- und Lounge-Bereich mit direktem Blick durch die Glasfront auf die BattleKart-Strecke" width="1200" height="800" loading="lazy" decoding="async">
+        <div class="halle__text">
+          <h3>Zuschauen kostet nichts</h3>
+          <p>Wer nicht fahren möchte oder kann, sitzt in der Lounge hinter der Glasfront, sieht die gesamte Strecke und ist trotzdem mittendrin. Niemand steht abseits.</p>
+        </div>
+      </article>
+      <article class="card halle__punkt">
+        <img src="/img/ratingen-kicker.webp" alt="Kicker-Tisch in der Lounge der Halle in Ratingen für die Zeit vor und nach dem Rennen" width="1200" height="800" loading="lazy" decoding="async">
+        <div class="halle__text">
+          <h3>Lounge mit Bar, Kicker und Airhockey</h3>
+          <p>Vor und nach dem Rennen sitzt ihr in der Lounge zusammen. Dort gibt es kalte und heiße Getränke – für ein gemeinsames Abendessen zieht ihr danach in ein Restaurant weiter.</p>
+        </div>
+      </article>
+    </div>
+    <ul class="info-list info-list--zwei">
+      <li>
+        <svg><use href="#i-shield"/></svg>
+        <div><h3>Kein Helm, kein Umziehen</h3><p>Die Karts fahren elektrisch, leise und ohne Abgase. Normale Alltagskleidung genügt, nur die Schuhe müssen fest und geschlossen sein. Mitfahren kann jeder ab 1,45 m Körpergröße.</p></div>
+      </li>
+      <li>
+        <svg><use href="#i-cal"/></svg>
+        <div><h3>Erst tagen, dann fahren</h3><p>Wer Meeting und Teamevent verbinden will, legt den Arbeitsteil ins Büro oder ins Tagungshotel und kommt für den aktiven Teil zu uns. So endet der Tag mit dem, worüber am Montag alle reden.</p></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+
+<section class="section" id="preise" aria-labelledby="preise-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="preise-title">Was kostet das Teamevent <span class="hl">pro Person?</span></h2>
+      <p class="lead">Ihr zahlt pro Person und Spiel (15 Minuten inkl. Ein- und Ausstieg) – ein festes Paket braucht ihr nicht. Ab 20 Personen rechnet der Shop automatisch den Gruppentarif. Für große Teams oder eine Exklusivbuchung nutzt ihr direkt das Anfrageformular.</p>
+    </div>
+    <div class="pricing">
+      <div class="pricing__links">
+        <div class="card prices">
+          <h3>Preis pro Person (Standardtarif)</h3>
+          <ul class="price-list">
+            <li><span>1. Spiel (15 Min.)</span><b>22 €</b></li>
+            <li><span>2. Spiel <em class="save">+ Bonusrunde</em></span><b>20 €</b></li>
+            <li><span>Jedes weitere Spiel</span><b>17 €</b></li>
+          </ul>
+          <p class="prices__note">2 Spiele = 42 € p. P. (inkl. 1 Zusatzrunde BattleRace, wenn dieselben Spieler direkt nacheinander fahren). 3 Spiele = 59 € p. P. Ab 20 Personen gilt automatisch der Gruppentarif im Buchungsshop.</p>
+          <a class="btn btn--book btn--block js-book js-track" data-cta="preise_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1" style="margin-top:18px"><svg><use href="#i-cal"/></svg>Direkt online buchen</a>
+          <p class="prices__note" style="text-align:center"><a class="prices__link js-track" data-cta="preise_center" href="https://www.battlekart.com/de/duesseldorf-ratingen#practical-info">Alle aktuellen Tarife &amp; Öffnungszeiten auf battlekart.com</a></p>
+        </div>
+
+        <div class="card gruppen" aria-label="Beispielrechnungen für typische Teamevents">
+          <h3>Teamevent im Kart. <span class="hl">Drei Beispielrechnungen.</span></h3>
+          <ul class="gruppen__liste">
+            <li>
+              <b>Kleines Team (8 Personen · 2 Spiele)</b>
+              <p>Alle fahren gemeinsam in einem Slot · 42 € p. P. · 336 € gesamt · ca. 45–60 Min. Aufenthalt inkl. Einweisung.</p>
+              <a class="link js-book js-track" data-cta="beispiel_klein" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1">Jetzt buchen <svg><use href="#i-arrow"/></svg></a>
+            </li>
+            <li>
+              <b>Abteilung (12 Personen · 3 Spiele)</b>
+              <p>Abteilungs-Cup mit drei Spielmodi · 59 € p. P. · 708 € gesamt · ca. 75–90 Min. inkl. kurzer Pause &amp; Siegerehrung.</p>
+              <a class="link js-book js-track" data-cta="beispiel_abteilung" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1">Jetzt buchen <svg><use href="#i-arrow"/></svg></a>
+            </li>
+            <li>
+              <b>Ganze Firma (20+ Personen)</b>
+              <p>Wechsel-Rennen in mehreren Gruppen, automatischer Gruppentarif im Shop oder die Halle exklusiv auf Anfrage.</p>
+              <a class="link js-track" data-cta="beispiel_gross" href="#anfrage">Angebot anfragen <svg><use href="#i-arrow"/></svg></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      
+      <form class="card anfrage" id="anfrage" data-seite="teamevent-ideen" aria-labelledby="anfrage-title" action="mailto:info@duesseldorf-ratingen.battlekart.com?subject=Teamevent-Anfrage%20BattleKart%20Ratingen" method="post" enctype="text/plain">
+        <h3 id="anfrage-title">Teamevent oder Exklusivbuchung anfragen</h3>
+        <p class="anfrage__intro">Ihr plant mit einem größeren Team, wollt die Halle für euch allein oder zuerst einen Wunschtermin klären? Schickt uns kurz die Eckdaten – wir melden uns innerhalb von 48 Stunden.</p>
+        <div class="anfrage__felder">
+          <label class="feld feld--breit"><span>E-Mail</span><input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+          <label class="feld"><span>Anzahl Spieler</span><input name="spieler" type="number" inputmode="numeric" min="1" max="500" step="1" placeholder="z. B. 10" required></label>
+          <label class="feld"><span>Runden pro Spieler</span><select name="runden" required><option value="1">1 Runde (15 Min.)</option><option value="2" selected>2 Runden (30 Min.)</option><option value="3">3 Runden (45 Min.)</option><option value="4">4 Runden (60 Min.)</option><option value="5">5 Runden (75 Min.)</option><option value="6">6 Runden (90 Min.)</option></select></label>
+          <label class="feld"><span>Wunschdatum</span><input name="datum" type="date" required></label>
+          <label class="feld"><span>Startzeit</span><select name="start" required><option value="10:00">10:00 Uhr</option><option value="10:30">10:30 Uhr</option><option value="11:00">11:00 Uhr</option><option value="11:30">11:30 Uhr</option><option value="12:00">12:00 Uhr</option><option value="12:30">12:30 Uhr</option><option value="13:00">13:00 Uhr</option><option value="13:30">13:30 Uhr</option><option value="14:00">14:00 Uhr</option><option value="14:30">14:30 Uhr</option><option value="15:00">15:00 Uhr</option><option value="15:30">15:30 Uhr</option><option value="16:00" selected>16:00 Uhr</option><option value="16:30">16:30 Uhr</option><option value="17:00">17:00 Uhr</option><option value="17:30">17:30 Uhr</option><option value="18:00">18:00 Uhr</option><option value="18:30">18:30 Uhr</option><option value="19:00">19:00 Uhr</option><option value="19:30">19:30 Uhr</option><option value="20:00">20:00 Uhr</option><option value="20:30">20:30 Uhr</option><option value="21:00">21:00 Uhr</option><option value="21:30">21:30 Uhr</option></select></label>
+        </div>
+        <div class="anfrage__falle" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <p class="anfrage__fehler" id="anfrage-fehler" role="alert" hidden></p>
+        <button class="btn btn--block btn--book js-track" data-cta="anfrage_senden" type="submit"><svg><use href="#i-arrow"/></svg><span>Anfrage senden</span></button>
+        <p class="anfrage__hinweis">Wir nutzen eure Angaben nur für die Antwort auf eure Teamevent-Anfrage. Mehr dazu im <a href="/datenschutz/#anfrageformular">Datenschutz</a>.</p>
+      </form>
+    </div>
+
+    <dialog class="danke" id="anfrage-danke" aria-labelledby="danke-title">
+      <h3 id="danke-title">Anfrage ist raus!</h3>
+      <p id="danke-text">Danke für eure Teamevent-Anfrage. Wir melden uns innerhalb von 48 Stunden bei euch.</p>
+      <p class="danke__mail" id="danke-mail" hidden><a class="btn btn--ghost" id="danke-mail-link" href="mailto:info@duesseldorf-ratingen.battlekart.com">Mailprogramm öffnen</a></p>
+      <p class="danke__zusatz">Bis dahin: schon mal überlegen, wer gegen die Teamleitung antritt.</p>
+      <form method="dialog"><button class="btn btn--book" type="submit">Alles klar</button></form>
+    </dialog>
+  </div>
+</section>
+
+
+<section class="section section--alt" id="anfahrt" aria-labelledby="ort-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="ort-title">In Ratingen, östlich des Rheins – <span class="hl">schnell aus Düsseldorf, Essen &amp; Duisburg.</span></h2>
+      <p class="lead">BattleKart Düsseldorf-Ratingen liegt in Ratingen, direkt nordöstlich von Düsseldorf. Aus der Düsseldorfer Innenstadt, vom Flughafen sowie aus Essen, Mülheim, Duisburg und Wuppertal ist euer Team ohne Rheinbrücke in wenigen Minuten vor Ort. Praktisch, wenn die Kolleginnen und Kollegen von verschiedenen Standorten anreisen.</p>
+    </div>
+    <div class="anfahrt">
+      
+      <figure class="card karte">
+        <svg viewBox="0 0 360 300" role="img" aria-label="Schematische Karte: Lage der Halle in Ratingen zu Düsseldorf, Duisburg, Mülheim, Essen und Wuppertal, mit Fahrzeiten.">
+          <rect class="karte__land" x="0" y="0" width="360" height="300" rx="12"/>
+          <path class="karte__links" d="M0 0 H75.5 L81.2 40.5 L86.3 72.9 L71.1 119.4 L89.4 169.2 L91.5 210 L102.5 229 L91.5 248 L130.9 279.6 L152.6 300 H0 Z"/>
+          <text class="karte__links-name" x="8" y="285">linke Rheinseite</text>
+          <path class="karte__rhein" d="M75.5 0 L81.2 40.5 L86.3 72.9 L71.1 119.4 L89.4 169.2 L91.5 210 L102.5 229 L91.5 248 L130.9 279.6 L152.6 300"/>
+          <text class="karte__rhein-name" transform="translate(60 152) rotate(-90)">Rhein</text>
+          
+          <line class="karte__linie" x1="116.8" y1="234" x2="140" y2="165"/>
+          <line class="karte__linie" x1="105.3" y1="58" x2="140" y2="165"/>
+          <line class="karte__linie" x1="163" y1="63" x2="140" y2="165"/>
+          <line class="karte__linie" x1="231.2" y1="39.7" x2="140" y2="165"/>
+          <line class="karte__linie" x1="303.2" y1="205.5" x2="140" y2="165"/>
+          
+          <circle class="karte__stadt" cx="116.8" cy="234" r="4.5"/>
+          <text class="karte__name" x="126" y="247">Düsseldorf</text>
+          <text class="karte__zeit" x="126" y="260">Altstadt ca. 15–20 Min.</text>
+          <circle class="karte__stadt" cx="105.3" cy="58" r="4.5"/>
+          <text class="karte__name" x="91" y="34">Duisburg</text>
+          <text class="karte__zeit" x="91" y="47">ca. 20 Min.</text>
+          <circle class="karte__stadt" cx="163" cy="63" r="4.5"/>
+          <text class="karte__name" x="157" y="36">Mülheim</text>
+          <text class="karte__zeit" x="157" y="49">ca. 15 Min.</text>
+          <circle class="karte__stadt" cx="231.2" cy="39.7" r="4.5"/>
+          <text class="karte__name" x="241" y="37">Essen</text>
+          <text class="karte__zeit" x="241" y="50">ca. 20 Min.</text>
+          <circle class="karte__stadt" cx="303.2" cy="205.5" r="4.5"/>
+          <text class="karte__name" x="303.2" y="226" text-anchor="middle">Wuppertal</text>
+          <text class="karte__zeit" x="303.2" y="239" text-anchor="middle">ca. 25 Min.</text>
+          
+          <circle class="karte__ziel-ring" cx="140" cy="165" r="15"/>
+          <circle class="karte__ziel" cx="140" cy="165" r="8"/>
+          <text class="karte__ziel-name" x="166" y="156">BattleKart Ratingen</text>
+        </svg>
+      </figure>
+      <div>
+        <ul class="fahrzeiten" aria-label="Ungefähre Fahrzeiten mit dem Auto oder Taxi">
+          <li><b>Düsseldorf Flughafen</b><span>ca. 10 Min.</span></li>
+          <li><b>Düsseldorf Altstadt</b><span>ca. 15–20 Min.</span></li>
+          <li><b>Mülheim an der Ruhr</b><span>ca. 15 Min.</span></li>
+          <li><b>Essen (über A52)</b><span>ca. 20 Min.</span></li>
+          <li><b>Duisburg</b><span>ca. 20 Min.</span></li>
+          <li><b>Wuppertal</b><span>ca. 25 Min.</span></li>
+        </ul>
+        <p class="fahrzeiten__hinweis">Mit dem Auto oder Taxi, ungefähr und ohne Stau.</p>
+        <div class="card map-card">
+          <address>
+            <b>BattleKart Düsseldorf-Ratingen</b>
+            Halskestraße 18<br>40880 Ratingen
+          </address>
+          <p class="meta"><svg width="18" height="18" style="vertical-align:-3px"><use href="#i-car"/></svg> Gratis parken direkt vor der Halle.</p>
+          <p class="meta">Fragen zum Teamevent? <a class="js-track" data-cta="ort_phone" href="tel:+492102445500">02102&nbsp;445500</a> oder <a href="mailto:info@duesseldorf-ratingen.battlekart.com">info@duesseldorf-ratingen.battlekart.com</a></p>
+          <div class="row">
+            <a class="btn btn--ghost js-track" data-cta="ort_route" href="https://www.google.com/maps/dir/?api=1&amp;destination=51.305046,6.836556" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Route planen</a>
+            <a class="btn btn--book js-book js-track" data-cta="ort_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1"><svg><use href="#i-cal"/></svg>Slot buchen</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="anfahrt__text">
+      <p>Die Halle wurde im Oktober 2026 neu eröffnet. Kostenlose Parkplätze stehen direkt vor der Tür. Kommt ihr ohne Auto, erreicht ihr uns per Taxi oder Uber ab der Altstadt oder über die S-Bahn-Haltestelle Ratingen Ost bzw. Ratingen West plus kurze Bus- oder Taxifahrt.</p>
+      <p>Alle Details zum Center, zu Öffnungszeiten und freien Slots stehen bei <a href="https://www.battlekart.com/de/duesseldorf-ratingen">BattleKart Düsseldorf-Ratingen</a> auf battlekart.com.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt vertrauen" aria-labelledby="vertrauen-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="vertrauen-title">5,0 Sterne bei Google.</h2>
+      <p class="lead">80 Bewertungen, drei davon:</p>
+    </div>
+    <div class="stimmen">
+      <blockquote class="card stimme"><p>„Wir waren als Team gestern bei Battle Kart Ratingen und wir haben ein super Event geboten bekommen. […] Das Personal ist unschlagbar und haben den Abend perfekt gemacht.“</p><footer>Sonja B., November 2026</footer></blockquote>
+      <blockquote class="card stimme"><p>„Wir waren mit unserem Team dort und hatten richtig viel Spaß! […] Deshalb haben wir direkt wieder gebucht – diesmal für unsere Weihnachtsfeier!“</p><footer>Mo G., Oktober 2026</footer></blockquote>
+      <blockquote class="card stimme"><p>„Was ein riesen Spaß. Sehr zu empfehlen als Team-, Mannschafts- oder Firmenevent.“</p><footer>Steffen F., November 2026</footer></blockquote>
+    </div>
+    <p class="vertrauen__fuss"><a class="js-track" data-cta="vertrauen_google" href="https://www.google.com/maps/place/?q=place_id:ChIJm8oliZbJuEcRxrACm8RJ8fE" target="_blank" rel="noopener">Alle Bewertungen bei Google lesen</a></p>
+    <div class="reels">
+      <h3 class="reels__titel">Folgt uns auf Instagram, TikTok und Facebook.</h3>
+      <ul class="reels__liste">
+        <li><a class="reel js-track" data-cta="reel_instagram" href="https://www.instagram.com/p/Df4OQ3cAHiO/" target="_blank" rel="noopener"><img src="/img/reels/7709446378258189601.webp" width="540" height="960" alt="Video auf Instagram: Deine Firmenfeier bei BattleKart in Ratingen - ich denke das Video spricht für sich!" loading="lazy" decoding="async"><span class="reel__play"><svg><use href="#i-play"/></svg></span></a></li>
+        <li><a class="reel js-track" data-cta="reel_tiktok" href="https://www.tiktok.com/@battlekart_dus_ratingen/video/7703972529785834785" target="_blank" rel="noopener"><img src="/img/reels/7703972529785834785.webp" width="540" height="960" alt="Video auf TikTok: Welcher Fahrer bist du?" loading="lazy" decoding="async"><span class="reel__play"><svg><use href="#i-play"/></svg></span></a></li>
+        <li><a class="reel js-track" data-cta="reel_instagram" href="https://www.instagram.com/p/DfXZVJYivX0/" target="_blank" rel="noopener"><img src="/img/reels/7704715695711407393.webp" width="540" height="960" alt="Video auf Instagram: Erwartung vs. Realität - jeder kennt's" loading="lazy" decoding="async"><span class="reel__play"><svg><use href="#i-play"/></svg></span></a></li>
+        <li><a class="reel js-track" data-cta="reel_instagram" href="https://www.instagram.com/p/DfxKVvxilvF/" target="_blank" rel="noopener"><img src="/img/reels/7708428932520971553.webp" width="540" height="960" alt="Video auf Instagram: Wer ist für mehr solcher Videos?" loading="lazy" decoding="async"><span class="reel__play"><svg><use href="#i-play"/></svg></span></a></li>
+      </ul>
+      <ul class="reels__kanaele">
+        <li><a class="btn btn--ghost js-track" data-cta="social_instagram" href="https://www.instagram.com/battlekart_dus_ratingen/" target="_blank" rel="noopener"><svg><use href="#i-instagram"/></svg>Instagram</a></li>
+        <li><a class="btn btn--ghost js-track" data-cta="social_tiktok" href="https://www.tiktok.com/@battlekart_dus_ratingen" target="_blank" rel="noopener"><svg><use href="#i-tiktok"/></svg>TikTok</a></li>
+        <li><a class="btn btn--ghost js-track" data-cta="social_facebook" href="https://www.facebook.com/profile.php?id=61594739951197" target="_blank" rel="noopener"><svg><use href="#i-facebook"/></svg>Facebook</a></li>
+      </ul>
+    </div>
+    <p class="vertrauen__betreiber">BattleKart Düsseldorf-Ratingen ist ein Center der belgischen Marke BattleKart. Betrieben wird es von der BattleKart Ratingen GmbH. Dahinter steht das Team von Sven Mußmann, das in Minden auch die Spielewelt Mindocino und den Trampolinpark MegaBounce führt. <a href="/ueber-uns/">Wer hinter der Halle steht</a></p>
+  </div>
+</section>
+
+
+<section class="section" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="section__head section__head--center">
+      <h2 id="faq-title">Häufige Fragen zu Teamevent-Ideen</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Welche Teamevent-Ideen funktionieren für gemischte Teams?</summary>
+        <p>Ideen, bei denen Kraft, Ausdauer und Vorwissen keine Rolle spielen: Quiz, Kochkurs, Stadtrallye oder ein Kart-Battle. Dort wird mit Power-ups statt reiner Bestzeit gespielt, Einsteiger haben also dieselben Chancen wie geübte Fahrer. Wichtig ist, dass Zuschauen angenehm ist und niemand vorgeführt wird.</p>
+      </details>
+      <details>
+        <summary>Was kann man als Teamevent machen, wenn nur zwei Stunden Zeit sind?</summary>
+        <p>Wählt eine Idee ohne Umziehen und ohne lange Anreise: Bowling, Escape Room, Pub-Quiz oder ein Kart-Battle. Zwei bis drei Spiele mit Einweisung und Siegerehrung dauern bei uns etwa 75 bis 90 Minuten, danach bleibt noch Zeit für ein Getränk in der Lounge.</p>
+      </details>
+      <details>
+        <summary>Welche Teamevents eignen sich bei schlechtem Wetter?</summary>
+        <p>Alle Indoor-Ideen: Escape Room, Bowling, Lasertag, Kochkurs, Krimi-Dinner, Quiz oder das Kart-Battle in der Halle. Sie lassen sich Wochen im Voraus fest zusagen. Für jede Outdoor-Idee solltet ihr einen Plan B haben.</p>
+      </details>
+      <details>
+        <summary>Was sind außergewöhnliche Teamevents, die noch nicht jeder kennt?</summary>
+        <p>Alles, was es nicht an jeder Ecke gibt: Floßbau, ein sozialer Tag, ein Graffiti-Workshop – oder BattleKart, ein Videospiel, in dem ihr mit echten Elektro-Karts durch eine projizierte Spielwelt fahrt. Die Halle in Ratingen wurde im Oktober 2026 eröffnet.</p>
+      </details>
+      <details>
+        <summary>Was kostet ein Teamevent bei BattleKart pro Person?</summary>
+        <p>Das erste Spiel (15 Minuten inkl. Ein- und Ausstieg) kostet 22 € pro Person, das zweite 20 € (42 € für zwei Spiele inkl. Bonusrunde BattleRace) und jedes weitere 17 € (59 € für drei Spiele). Ab 20 Personen berechnet der Shop automatisch den Gruppentarif.</p>
+      </details>
+      <details>
+        <summary>Für wie viele Personen eignet sich das Kart-Battle?</summary>
+        <p>Bis zu 12 Spieler fahren gleichzeitig auf der Strecke. Größere Teams verteilen sich auf mehrere Spiele im Wechsel, so nehmen auch über 100 Personen teil. Ab 20 Personen gilt im Buchungsshop automatisch der Gruppenpreis. Die exklusive Nutzung der Halle fragt ihr über das Anfrageformular oder telefonisch unter 02102 445500 an.</p>
+      </details>
+      <details>
+        <summary>Müssen alle mitfahren?</summary>
+        <p>Nein. Wer nicht fahren möchte oder kann, schaut kostenlos aus der Lounge hinter der Glasfront zu. Schwangere können aus Sicherheitsgründen nicht selbst fahren, sind als Zuschauerinnen aber willkommen. Zum Fahren zählt nur die Körpergröße von mindestens 1,45 m.</p>
+      </details>
+      <details>
+        <summary>Braucht jemand Erfahrung oder einen Führerschein?</summary>
+        <p>Nein. Die Steuerung ist einfach und wird vor dem Start kurz erklärt. Einen Helm braucht ihr nicht, normale Alltagskleidung und feste, geschlossene Schuhe genügen.</p>
+      </details>
+      <details>
+        <summary>Gibt es vor Ort Essen und Getränke?</summary>
+        <p>In der Lounge mit Blick auf die Strecke gibt es kalte und heiße Getränke. Für ein gemeinsames Abendessen plant ihr am besten anschließend ein Restaurant in Ratingen oder Düsseldorf ein. Vor und während der Fahrt gilt 0,0 Promille.</p>
+      </details>
+      <details>
+        <summary>Bekommen wir als Firma eine Rechnung?</summary>
+        <p>Ja, für Firmen gibt es eine Rechnung mit ausgewiesener Umsatzsteuer. Kleine Teams buchen direkt online, größere Gruppen und Exklusivbuchungen klärt ihr am einfachsten über das Anfrageformular.</p>
+      </details>
+      <details>
+        <summary>Wie früh sollten wir ein Teamevent buchen?</summary>
+        <p>Je größer die Gruppe und je beliebter der Termin, desto früher – das gilt besonders für den späten Nachmittag, das Wochenende und die Wochen vor Weihnachten. Freie Zeiten seht ihr direkt in der Onlinebuchung. Auf Anfragen für große Teams oder die exklusive Nutzung antworten wir innerhalb von 48 Stunden.</p>
+      </details>
+      <details>
+        <summary>Wo liegt die Halle und wie kommen wir hin?</summary>
+        <p>Die Halle liegt in der Halskestraße 18 in Ratingen, östlich des Rheins und direkt nordöstlich von Düsseldorf. Vom Flughafen sind es etwa 10 Minuten, aus der Düsseldorfer Altstadt rund 15 bis 20 Minuten. Kostenlose Parkplätze stehen direkt vor der Halle.</p>
+      </details>
+    </div>
+    <p class="book-hint" style="text-align:center">Weitere Antworten stehen in den <a href="https://www.battlekart.com/de/duesseldorf-ratingen#faqs">Fragen und Antworten auf der Center-Seite</a> oder im <a href="/ratgeber/vor-dem-ersten-rennen/">Ratgeber vor dem ersten Rennen</a>.</p>
+  </div>
+</section>
+
+
+<section class="section section--alt" aria-labelledby="mehr-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="mehr-title">Auch für</h2>
+      <p class="lead">Alle Anlässe und Spielmodi im Überblick findet ihr auf der <a href="/">Startseite</a>.</p>
+    </div>
+    <div class="occasions occasions--more">
+      <article class="card occ">
+        <h3>Teamevent</h3>
+        <p>Firmenevent, Betriebsausflug oder Weihnachtsfeier in Düsseldorf, vom kleinen Team bis über 100 Teilnehmer.</p>
+        <a class="link" href="/teamevent/">Teamevent planen <svg><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card occ">
+        <h3>Geburtstag</h3>
+        <p>Vom 18. bis zum runden Geburtstag: Das Geburtstagskind wählt die Spielmodi.</p>
+        <a class="link" href="/geburtstag/">Geburtstag feiern <svg><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card occ">
+        <h3>Gutschein</h3>
+        <p>Als Prämie oder Dankeschön fürs Team: Gutscheine gibt es online oder vor Ort in der Halle.</p>
+        <a class="link" href="/gutschein/">Gutschein verschenken <svg><use href="#i-arrow"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<section class="section final final--halle" aria-labelledby="final-title">
+  <picture class="final__bild">
+    <source media="(max-width: 720px)" srcset="/img/ratingen-halle-panorama-mobil.webp" width="750" height="1000">
+    <img src="/img/ratingen-halle-panorama.webp" alt="Panoramablick in die BattleKart-Halle in Ratingen" width="1800" height="634" loading="lazy" decoding="async">
+  </picture>
+  <div class="wrap">
+    <h2 id="final-title">Idee gefunden? <span class="hl">Dann fehlt nur noch der Termin.</span></h2>
+    <p class="lead">Sichert euch den Slot für euer Teamevent in der Halle in Ratingen – direkt online oder als Anfrage für große Teams und Exklusivbuchungen.</p>
+    <div class="final__knoepfe">
+      <a class="btn btn--book js-book js-track" data-cta="final_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1"><svg><use href="#i-cal"/></svg>Jetzt buchen</a>
+      <a class="btn btn--ghost js-track" data-cta="final_anfrage" href="#anfrage">Teamevent anfragen</a>
+    </div>
+    <div class="kontakt-zeile">
+      <p>BattleKart Düsseldorf-Ratingen · Halskestraße 18, 40880 Ratingen · <a class="js-track" data-cta="final_phone" href="tel:+492102445500">02102&nbsp;445500</a></p>
+      <div class="row">
+        <a class="btn btn--ghost js-track" data-cta="final_route" href="https://www.google.com/maps/dir/?api=1&amp;destination=51.305046,6.836556" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Route planen</a>
+      </div>
+    </div>
+  </div>
+</section>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Welche Teamevent-Ideen funktionieren für gemischte Teams?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ideen, bei denen Kraft, Ausdauer und Vorwissen keine Rolle spielen: Quiz, Kochkurs, Stadtrallye oder ein Kart-Battle. Dort wird mit Power-ups statt reiner Bestzeit gespielt, Einsteiger haben also dieselben Chancen wie geübte Fahrer. Wichtig ist, dass Zuschauen angenehm ist und niemand vorgeführt wird."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was kann man als Teamevent machen, wenn nur zwei Stunden Zeit sind?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Wählt eine Idee ohne Umziehen und ohne lange Anreise: Bowling, Escape Room, Pub-Quiz oder ein Kart-Battle. Zwei bis drei Spiele mit Einweisung und Siegerehrung dauern bei uns etwa 75 bis 90 Minuten, danach bleibt noch Zeit für ein Getränk in der Lounge."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Welche Teamevents eignen sich bei schlechtem Wetter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Alle Indoor-Ideen: Escape Room, Bowling, Lasertag, Kochkurs, Krimi-Dinner, Quiz oder das Kart-Battle in der Halle. Sie lassen sich Wochen im Voraus fest zusagen. Für jede Outdoor-Idee solltet ihr einen Plan B haben."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was sind außergewöhnliche Teamevents, die noch nicht jeder kennt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Alles, was es nicht an jeder Ecke gibt: Floßbau, ein sozialer Tag, ein Graffiti-Workshop – oder BattleKart, ein Videospiel, in dem ihr mit echten Elektro-Karts durch eine projizierte Spielwelt fahrt. Die Halle in Ratingen wurde im Oktober 2026 eröffnet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was kostet ein Teamevent bei BattleKart pro Person?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Das erste Spiel (15 Minuten inkl. Ein- und Ausstieg) kostet 22 € pro Person, das zweite 20 € (42 € für zwei Spiele inkl. Bonusrunde BattleRace) und jedes weitere 17 € (59 € für drei Spiele). Ab 20 Personen berechnet der Shop automatisch den Gruppentarif."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Für wie viele Personen eignet sich das Kart-Battle?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bis zu 12 Spieler fahren gleichzeitig auf der Strecke. Größere Teams verteilen sich auf mehrere Spiele im Wechsel, so nehmen auch über 100 Personen teil. Ab 20 Personen gilt im Buchungsshop automatisch der Gruppenpreis. Die exklusive Nutzung der Halle fragt ihr über das Anfrageformular oder telefonisch unter 02102 445500 an."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Müssen alle mitfahren?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Wer nicht fahren möchte oder kann, schaut kostenlos aus der Lounge hinter der Glasfront zu. Schwangere können aus Sicherheitsgründen nicht selbst fahren, sind als Zuschauerinnen aber willkommen. Zum Fahren zählt nur die Körpergröße von mindestens 1,45 m."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Braucht jemand Erfahrung oder einen Führerschein?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Die Steuerung ist einfach und wird vor dem Start kurz erklärt. Einen Helm braucht ihr nicht, normale Alltagskleidung und feste, geschlossene Schuhe genügen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Gibt es vor Ort Essen und Getränke?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In der Lounge mit Blick auf die Strecke gibt es kalte und heiße Getränke. Für ein gemeinsames Abendessen plant ihr am besten anschließend ein Restaurant in Ratingen oder Düsseldorf ein. Vor und während der Fahrt gilt 0,0 Promille."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bekommen wir als Firma eine Rechnung?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja, für Firmen gibt es eine Rechnung mit ausgewiesener Umsatzsteuer. Kleine Teams buchen direkt online, größere Gruppen und Exklusivbuchungen klärt ihr am einfachsten über das Anfrageformular."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie früh sollten wir ein Teamevent buchen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Je größer die Gruppe und je beliebter der Termin, desto früher – das gilt besonders für den späten Nachmittag, das Wochenende und die Wochen vor Weihnachten. Freie Zeiten seht ihr direkt in der Onlinebuchung. Auf Anfragen für große Teams oder die exklusive Nutzung antworten wir innerhalb von 48 Stunden."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wo liegt die Halle und wie kommen wir hin?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Die Halle liegt in der Halskestraße 18 in Ratingen, östlich des Rheins und direkt nordöstlich von Düsseldorf. Vom Flughafen sind es etwa 10 Minuten, aus der Düsseldorfer Altstadt rund 15 bis 20 Minuten. Kostenlose Parkplätze stehen direkt vor der Halle."
+      }
+    }
+  ]
+}
+</script>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="wrap">
+    <p>BattleKart Düsseldorf-Ratingen, Halskestraße 18, 40880 Ratingen</p>
+    <nav class="footer__anlaesse" aria-label="Anlässe">
+      <a href="/jga/">JGA</a>
+      <a href="/teamevent/">Teamevent</a>
+      <a href="/geburtstag/">Geburtstag</a>
+      <a href="/gutschein/">Gutschein</a>
+      <a href="/ueber-uns/">Über uns</a>
+      <a href="/ratgeber/">Ratgeber</a>
+    </nav>
+    <!-- Seit 30.11.2026 eigenes Impressum und eigener Datenschutz (Betreiber BattleKart Ratingen GmbH, Angaben von Johannes 03.12.2026), AGB der Buchung bleiben bei battlekart.com. -->
+    <nav aria-label="Rechtliches">
+      <a href="/impressum/">Impressum</a>
+      <a href="/datenschutz/">Datenschutz</a>
+      <a href="https://www.battlekart.com/de/terms" target="_blank" rel="noopener">AGB</a>
+      <a href="#" data-consent-open>Cookie-Einstellungen</a>
+      <a href="https://www.battlekart.com/de/duesseldorf-ratingen">BattleKart Düsseldorf-Ratingen auf battlekart.com</a>
+      <!-- Rücklink Pflicht für den Eintrag bei alles-zur-freizeit.de (ID 3702, Ben 03.12.2026). Nicht entfernen. -->
+      <a href="https://www.alles-zur-freizeit.de/betrieb/battlekart-duesseldorf-ratingen-3702">BattleKart bei Alles zur Freizeit</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- ================= MOBILE BUCHUNGSLEISTE ================= -->
+<div class="bookbar" id="bookbar">
+  <a class="icon-btn js-track" data-cta="bar_phone" href="tel:+492102445500" aria-label="Anrufen"><svg><use href="#i-phone"/></svg></a>
+  <button type="button" class="icon-btn infos-knopf" aria-controls="infos-feld" aria-expanded="false" aria-label="Quick Infos"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.01"/></g></svg></button>
+  <a class="btn btn--book js-book js-track" data-cta="bar_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1"><svg><use href="#i-cal"/></svg>Jetzt buchen</a>
+</div>
+
+<script>
+/* =========================================================
+   BattleKart Düsseldorf-Ratingen – Unterseiten
+   Wie index.html: Klick-IDs an Buchungslinks, dataLayer, eigener Zähler mit Bereich/Kanal (ohne Google-Ads-Tag),
+   Header + Buchungsleiste, Öffnungszeiten. Bewusst NICHT: Preisrechner, Preis-Tabs,
+   Anlass-Varianten (?anlass=), Hero-Video, Event-Hinweis.
+   Der Inhalt kommt frei von Tamy, deshalb prüft jeder Teil, ob seine Elemente da sind.
+   ========================================================= */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var q = new URLSearchParams(location.search);
+  var seite = location.pathname;   // z. B. "/gutschein/"
+
+  /* ---------- Google-Ads-Klick-IDs & UTMs an die Buchungsseite weiterreichen ---------- */
+  var KEEP = ['gclid', 'gbraid', 'wbraid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+  var pass = KEEP.filter(function (k) { return q.get(k); });
+  if (pass.length) {
+    document.querySelectorAll('a.js-book').forEach(function (a) {
+      try {
+        var u = new URL(a.href);
+        pass.forEach(function (k) { u.searchParams.set(k, q.get(k)); });
+        a.href = u.toString();
+      } catch (e) {}
+    });
+  }
+
+  /* ---------- Klick-Events in den dataLayer (welcher Knopf, welche Seite) ---------- */
+  window.dataLayer = window.dataLayer || [];
+  document.querySelectorAll('.js-track').forEach(function (a) {
+    a.addEventListener('click', function () {
+      window.dataLayer.push({ event: 'lp_cta_click', lp_cta: a.dataset.cta || '', lp_seite: seite });
+    });
+  });
+
+
+  /* ---------- Eigener Zähler ohne Cookies (Dashboard reports.plaseo.de/battlekart) ----------
+     Wie index.html: speichert nichts im Browser, schickt keine Klick-ID, der Server legt nur Summen je Tag ab.
+     SEITE: Die Annahmestelle (reports.plaseo.de/eingang/klick) hat kein Feld für die Seite. Sie unterscheidet
+     nur über »anlass« (leer = Startseite, sonst die ?anlass=-Variante der Anzeige). Unterseiten schicken deshalb
+     ihren Pfad als anlass, z. B. "/gutschein/", und landen so nicht in den Zahlen der Startseite. */
+  var ZAEHLER = 'https://reports.plaseo.de/eingang/klick';
+  function quelle() {
+    if (q.get('utm_source')) return q.get('utm_source');
+    if (q.get('gclid') || q.get('gbraid') || q.get('wbraid')) return 'google';
+    var r = document.referrer;
+    if (!r) return 'direkt';
+    try { r = new URL(r).hostname; } catch (e) { return 'verweis'; }
+    if (/(^|\.)google\./.test(r)) return 'google-suche';
+    if (/instagram|facebook|tiktok/.test(r)) return 'social';
+    if (/battlekart\.com$/.test(r)) return 'battlekart.com';
+    return r === location.hostname ? 'intern' : 'verweis';
+  }
+  var herkunft = quelle();
+  /* Echtheit: automatisierte Browser zählen nicht. Jede Aktion zählt höchstens einmal je Seitenaufruf. */
+  var robot = navigator.webdriver === true, schonGezaehlt = {};
+  var M = window.BK_MESSUNG || {};   /* aus /js/kanal.js */
+  function zaehle(art, cta) {
+    if (robot || schonGezaehlt[art]) return;
+    schonGezaehlt[art] = true;
+    try {
+      var d = JSON.stringify({ art: art, cta: cta || '', quelle: herkunft, kampagne: q.get('utm_campaign') || '',
+        gruppe: q.get('utm_content') || '', keyword: q.get('utm_term') || '', anlass: seite,
+        gclid: (q.get('gclid') || q.get('gbraid') || q.get('wbraid')) ? 1 : 0,
+        bereich: M.bereich, seite: M.seite, kanal: M.kanal });
+      if (navigator.sendBeacon) navigator.sendBeacon(ZAEHLER, new Blob([d], { type: 'text/plain' }));
+      else fetch(ZAEHLER, { method: 'POST', body: d, keepalive: true, mode: 'no-cors' });
+    } catch (e) {}
+  }
+  zaehle('besuch');
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || !e.isTrusted) return;
+    var href = a.getAttribute('href') || '', art = null;
+    if (a.classList.contains('js-book')) art = 'buchen';
+    else if (href.indexOf('tel:') === 0) art = 'anruf';
+    else if (href.indexOf('formulier-b2b') > -1) art = 'anfrage';
+    else if (href.indexOf('google.com/maps') > -1) art = 'route';
+    else if (href.indexOf('giftcards') > -1) art = 'gutschein';
+    else if (href.indexOf('mailto:') === 0) art = 'mail';
+    if (art) zaehle(art, a.dataset.cta);
+  });
+  document.addEventListener('bk:anfrage', function (e) {
+    zaehle('anfrage', (e.detail && e.detail.cta) || 'anfrage_senden');
+  });
+
+  /* ---------- Menü auf schmalen Bildschirmen auf- und zuklappen ---------- */
+  var navToggle = $('nav-toggle'), kopf = $('header');
+  if (navToggle && kopf) navToggle.addEventListener('click', function () {
+    navToggle.setAttribute('aria-expanded', String(kopf.classList.toggle('nav-open')));
+  });
+
+  /* ---------- Header + mobile Buchungsleiste ---------- */
+  /* Ohne Hero erscheint die Leiste nach einer halben Bildschirmhöhe. Hat der Inhalt einen #hero-cta
+     (wie die Startseite), erscheint sie wie dort, sobald diese Buttons aus dem Bild gescrollt sind. */
+  var header = $('header'), bar = $('bookbar'), heroCta = $('hero-cta');
+  function onScroll() {
+    if (header) header.classList.toggle('is-solid', window.scrollY > 24);
+    if (bar) bar.classList.toggle('is-visible', heroCta ? heroCta.getBoundingClientRect().bottom < 0 : window.scrollY > window.innerHeight * 0.5);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  onScroll();
+})();
+
+/* ---------- Öffnungszeiten: "Heute geöffnet bis …" (Uhrzeit Europe/Berlin) ----------
+   Füllt im Inhalt <span id="today-open"></span> bzw. <span id="hero-open"></span>, wenn vorhanden (wie index.html). */
+(function () {
+  // 0 = Sonntag … 6 = Samstag: [öffnet, schließt] in Stunden (Google-Profil, Stand 01.12.2026; gleiche Zeiten in /js/infos.js)
+  var OPEN = { 0: [10, 21], 1: null, 2: [15, 21], 3: [15, 21], 4: [15, 21], 5: [15, 22], 6: [10, 22] };
+  var a = document.getElementById('hero-open'), b = document.getElementById('today-open');
+  if (!a && !b) return;
+  var now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Berlin' }));
+  var o = OPEN[now.getDay()], h = now.getHours() + now.getMinutes() / 60, txt = '';
+  if (o && h >= o[0] && h < o[1]) txt = 'Heute geöffnet bis ' + o[1] + ' Uhr · ';
+  else if (o && h < o[0]) txt = 'Heute ab ' + o[0] + ' Uhr geöffnet · ';
+  if (!txt) return;
+  if (a) a.textContent = txt;
+  if (b) { b.textContent = txt.replace(' · ', '') + ' · '; b.style.fontWeight = '800'; }
+})();
+</script>
+
+<script>
+/* ---------- Video im Seitenkopf (<div class="kopf__video" data-video="…">, seit 30.11.2026) ----------
+   Wie auf den Ads-Seiten: lädt nur, wenn das Gerät es verträgt (kein Datensparmodus, kein 2G, keine reduzierte Bewegung).
+   Breite Bildschirme starten sofort, schmale nach dem ersten Scrollen; der Knopf startet immer, Tippen pausiert. */
+(function () {
+  var box = document.querySelector('.kopf__video[data-video]');
+  if (!box) return;
+  var c = navigator.connection || {};
+  var sparen = c.saveData || /(^|-)2g$/.test(c.effectiveType || '') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var btn = box.querySelector('.clip-play'), v = null;
+  function abspielen() {
+    if (v) { if (v.paused) v.play().catch(function () {}); return; }
+    var img = box.querySelector('img'), bild = box.querySelector('picture') || img;
+    v = document.createElement('video');
+    v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline', '');
+    v.setAttribute('aria-hidden', 'true'); v.preload = 'auto'; if (img) v.poster = img.currentSrc || img.src;
+    var breit = !matchMedia('(max-width: 720px)').matches && box.getAttribute('data-video-breit');
+    v.src = breit || box.getAttribute('data-video');
+    v.addEventListener('canplay', function () { if (bild) bild.replaceWith(v); v.play().catch(function () {}); }, { once: true });
+    var symbol = btn && btn.querySelector('use');
+    v.addEventListener('playing', function () { box.classList.add('is-playing'); if (btn) btn.setAttribute('aria-label', 'Video pausieren'); if (symbol) symbol.setAttribute('href', '#i-pause'); });
+    v.addEventListener('pause', function () { box.classList.remove('is-playing'); if (btn) btn.setAttribute('aria-label', 'Video abspielen'); if (symbol) symbol.setAttribute('href', '#i-play'); });
+    v.load();
+  }
+  /* Knopf schaltet um: Tastatur-Nutzer können das laufende Video so auch anhalten */
+  if (btn) btn.addEventListener('click', function (e) { e.stopPropagation(); if (v && !v.paused) v.pause(); else abspielen(); });
+  box.addEventListener('click', function () { if (v && !v.paused) v.pause(); });
+  if (sparen) return;
+  if (!matchMedia('(max-width: 720px)').matches) { abspielen(); return; }
+  function onScroll() {
+    if (window.scrollY < 40) return;
+    window.removeEventListener('scroll', onScroll);
+    abspielen();
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+
+<script>
+/* ---------- Startseite (seit 30.11.2026): mitlaufende Anlass-Leiste, Gruppenplaner, Spielmodi-Wähler ----------
+   Jeder Teil prüft, ob seine Elemente da sind. Ohne JavaScript bleibt alles lesbar (Leiste = Sprunglinks,
+   Planer = Faustregel im Text, Spielmodi = alle sechs untereinander). */
+(function () {
+  /* Anlass-Leiste: markiert den Abschnitt, der gerade im Bild ist */
+  var leiste = document.querySelector('.anlass-leiste');
+  if (leiste && 'IntersectionObserver' in window) {
+    var links = {};
+    leiste.querySelectorAll('a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+    var beob = new IntersectionObserver(function (eintraege) {
+      eintraege.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        Object.keys(links).forEach(function (k) { links[k].removeAttribute('aria-current'); });
+        var a = links[e.target.id];
+        if (a) a.setAttribute('aria-current', 'true');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    Object.keys(links).forEach(function (id) { var el = document.getElementById(id); if (el) beob.observe(el); });
+  }
+
+  /* Gruppenplaner: bis 12 Fahrer pro Rennen, 15 Minuten pro Spiel. Keine Preise. */
+  var personen = document.getElementById('planer-personen');
+  if (personen) {
+    var $ = function (id) { return document.getElementById(id); };
+    function zeit(min) { var h = Math.floor(min / 60), m = min % 60; return h ? h + ' Std.' + (m ? ' ' + m + ' Min.' : '') : m + ' Min.'; }
+    function rechnen() {
+      var p = +personen.value, sp = +(document.querySelector('input[name="planer-spiele"]:checked') || { value: 2 }).value;
+      var gruppen = Math.ceil(p / 12), groesse = Math.ceil(p / gruppen);
+      $('planer-personen-wert').textContent = p;
+      $('planer-gruppen').textContent = gruppen;
+      $('planer-gruppen-text').textContent = gruppen === 1 ? 'Gruppe, alle fahren zusammen' : 'Gruppen à bis zu ' + groesse + ' Fahrer, abwechselnd';
+      $('planer-fahrzeit').textContent = zeit(sp * 15);
+      $('planer-gesamt').textContent = zeit(gruppen * sp * 15);
+      $('planer-balken').style.width = Math.min(100, Math.max(8, gruppen * sp * 15 / 1.8)) + '%';
+      $('planer-hinweis').textContent = sp >= 2
+        ? 'Fahren dieselben Spieler zwei Spiele direkt nacheinander, gibt es eine Runde BattleRace dazu.'
+        : (gruppen > 1 ? 'Wer gerade nicht fährt, schaut hinter der Glasfront zu oder spielt Airhockey und Kicker.' : 'Mit zwei oder drei Spielen kommt jeder Modus einmal dran.');
+      var gross = p > 36;
+      /* Ein Hauptknopf, daneben ein schlichter Link (wie im Seitenkopf): bis 36 Personen Buchen, darüber Anfrage */
+      $('planer-book').className = 'js-book js-track ' + (gross ? 'planer__link' : 'btn btn--book ist-haupt');
+      $('planer-anfrage').className = 'js-track ' + (gross ? 'btn btn--book ist-haupt' : 'planer__link');
+    }
+    personen.addEventListener('input', rechnen);
+    document.querySelectorAll('input[name="planer-spiele"]').forEach(function (r) { r.addEventListener('change', rechnen); });
+    rechnen();
+  }
+
+  /* Spielmodi-Wähler: Tabs mit Pfeiltasten */
+  var modi = document.getElementById('modi');
+  if (modi) {
+    var tabs = [].slice.call(modi.querySelectorAll('[role="tab"]'));
+    function zeige(tab, fokus) {
+      tabs.forEach(function (t) {
+        var an = t === tab, panel = document.getElementById(t.getAttribute('aria-controls'));
+        t.setAttribute('aria-selected', String(an)); t.tabIndex = an ? 0 : -1;
+        if (panel) panel.hidden = !an;
+        if (an && panel) { var img = panel.querySelector('img'); if (img) img.loading = 'eager'; }
+      });
+      if (fokus) tab.focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { zeige(t); });
+      t.addEventListener('keydown', function (e) {
+        var n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (n) { e.preventDefault(); zeige(tabs[(i + n + tabs.length) % tabs.length], true); }
+      });
+    });
+    modi.classList.add('modi--js');
+    zeige(tabs[0]);
+  }
+})();
+</script>
+
+<script>
+/* ---------- Hero-Video der Startseite, 1:1 wie /ga/kart/: lädt nur, wenn das Gerät es verträgt.
+   Desktop: Hintergrund im Hero, startet sofort. Handy: eigener Block unter dem Hero mit Play-Knopf;
+   startet nach einem kleinen Scroll von selbst oder sofort per Knopf, Tippen aufs laufende Video pausiert. ---------- */
+(function () {
+  var hero = document.getElementById('hero-media'), clip = document.getElementById('hero-clip');
+  if (!hero && !clip) return;
+  var c = navigator.connection || {};
+  var sparen = c.saveData || /(^|-)2g$/.test(c.effectiveType || '') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function start(box, src) {
+    var img = box.querySelector('img'), v = document.createElement('video');
+    v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline', '');
+    v.setAttribute('aria-hidden', 'true'); v.preload = 'auto'; if (img) v.poster = img.currentSrc || img.src;
+    v.src = src;
+    v.addEventListener('canplay', function () { if (img) img.replaceWith(v); else box.insertBefore(v, box.firstChild); v.play().catch(function () {}); }, { once: true });
+    v.load();
+    return v;
+  }
+  if (!matchMedia('(max-width: 720px)').matches) {
+    var hsrc = hero && hero.getAttribute('data-video');
+    if (hero && hsrc && !sparen) start(hero, hsrc);
+    return;
+  }
+  if (!clip) return;
+  var frame = clip.querySelector('.hero-clip__frame'), btn = document.getElementById('clip-play');
+  var src = clip.getAttribute('data-video'), v = null;
+  function abspielen() {
+    if (!v) {
+      v = start(frame, src);
+      v.addEventListener('playing', function () { clip.classList.add('is-playing'); btn.setAttribute('aria-label', 'Video pausieren'); });
+      v.addEventListener('pause', function () { clip.classList.remove('is-playing'); btn.setAttribute('aria-label', 'Video abspielen'); });
+    } else if (v.paused) {
+      v.play().catch(function () {});
+    }
+  }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); if (v && !v.paused) v.pause(); else abspielen(); });
+  frame.addEventListener('click', function () { if (v && !v.paused) v.pause(); });
+  if (sparen) return;
+  function onScroll() {
+    if (window.scrollY < 40) return;
+    window.removeEventListener('scroll', onScroll);
+    abspielen();
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+
+<script src="/js/posthog-seo.js"></script>
+<script src="/js/infos.js" defer></script>
+<script src="/js/anfrage.js" defer></script>
+<!-- ================= COOKIE-BANNER (beide Knöpfe gleich stark, wie von Datenschutzbehörden gefordert) ================= -->
+<div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Cookie-Einstellungen" hidden>
+  <p>Dürfen wir mit Cookies von Google Analytics messen, wie ihr diese Seite nutzt und ob ihr danach bucht? <a href="/datenschutz/#google-analytics">Mehr</a></p>
+  <div class="consent__btns">
+    <button type="button" data-consent="denied">Ablehnen</button>
+    <button type="button" data-consent="granted">Akzeptieren</button>
+  </div>
+</div>
+<script>
+(function () {
+  var box = document.getElementById('consent');
+  if (!box) return;
+  var ga = window.bkGa4;   /* aus /js/ga4.js */
+  if (ga && ga.braucheWahl()) box.hidden = false;
+  box.querySelectorAll('[data-consent]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.getAttribute('data-consent');
+      if (ga) ga.wahl(v);
+      box.hidden = true;
+    });
+  });
+  document.querySelectorAll('[data-consent-open]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); box.hidden = false; });
+  });
+})();
+</script>
+</body>
+</html>
