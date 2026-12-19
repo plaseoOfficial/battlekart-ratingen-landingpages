@@ -3,19 +3,41 @@
 
 <main>
 <!-- ================= SEITENKOPF ================= -->
-<section class="kopf" aria-labelledby="kopf-title">
-  <div class="wrap">
-    <div>
-      <h1 id="kopf-title">JGA &amp; Junggesellenabschied bei Düsseldorf: <span class="hl">das Videospiel, in dem ihr selbst fahrt.</span></h1>
-      <p class="lead">Ob Männer-JGA oder Junggesellinnenabschied: Bei BattleKart Düsseldorf-Ratingen fahrt ihr echte Elektro-Karts durch eine Spielwelt, die direkt auf den Hallenboden projiziert wird. Mit Raketen, Nitro und Ölflecken – 100 % Indoor, ohne Helm, ohne Führerschein und nur rund 15 bis 20 Minuten von der Düsseldorfer Altstadt entfernt.</p>
-      <div class="kopf__cta" id="hero-cta">
-        <a class="btn btn--book js-book js-track" data-cta="kopf_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1"><svg><use href="#i-cal"/></svg>Jetzt buchen</a>
-        <a class="js-track" data-cta="kopf_anfrage" href="#anfrage">Gruppenanfrage senden</a>
-        <a class="js-track" data-cta="kopf_preise" href="#preise">Preise ansehen</a>
-      </div>
-    </div>
+<section class="hero hero--jga" aria-labelledby="kopf-title">
+  <div class="hero__media" id="hero-media" data-video="/img/hero-ratingen.mp4">
     <img src="/img/ratingen-arena.webp" alt="Blick auf die projizierte BattleKart-Strecke in der neuen Halle in Ratingen bei Düsseldorf" width="1200" height="800" fetchpriority="high">
-    <ul class="facts" aria-label="Das Wichtigste für euren JGA auf einen Blick">
+  </div>
+  <div class="wrap">
+    <div class="hero__content">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span><span>Macht euren JGA unvergesslich · Ratingen bei Düsseldorf</span></p>
+      <h1 id="kopf-title">Der <span class="hl">einzig wahre</span> Junggesellen&shy;abschied <span class="hero__ort">in Düsseldorf</span></h1>
+      <p class="hero__sub">Bevor das Ja-Wort fällt, wird noch einmal richtig Vollgas gegeben! Erlebt die einzigartige Kombination aus echtem Kartfahren und virtuellem Gaming. Mit Raketen, Nitro, verrückten Spielwelten und jeder Menge Spaß mit euren besten Freunden.</p>
+      <p class="hero__sub hero__sub--stark">Kein gewöhnliches Kartfahren. Kein gewöhnlicher JGA. Sondern ein gemeinsames Erlebnis, das euch in Erinnerung bleibt.</p>
+      <p class="jga-mallorca"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>Ihr müsst nicht ganz bis nach Mallorca fliegen: Von der Düsseldorfer Altstadt seid ihr in <b>15–20 Minuten</b> bei uns. <a href="#karte">Karte ansehen</a></span></p>
+      <div class="hero__cta" id="hero-cta">
+        <a class="btn btn--book js-book js-track" data-cta="kopf_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1"><svg><use href="#i-cal"/></svg>Jetzt buchen</a>
+        <a class="hero__link js-track" data-cta="kopf_anfrage" href="#anfrage">Gruppenanfrage senden</a>
+        <a class="hero__link js-track" data-cta="kopf_preise" href="#preise">Preise ansehen</a>
+      </div>
+      <p class="hero__hint"><span id="hero-open"></span>Freitage und Samstage in der JGA-Saison sind schnell voll.</p>
+    </div>
+  </div>
+</section>
+
+
+<div class="hero-clip" id="hero-clip" data-video="/img/hero-ratingen-mobil.mp4">
+  <div class="wrap">
+    <div class="hero-clip__frame">
+      <img src="/img/hero-ratingen-mobil.webp" alt="E-Karts fahren über die projizierte Spielstrecke bei BattleKart" width="640" height="360" loading="lazy" decoding="async">
+      <button type="button" class="clip-play" id="clip-play" aria-label="Video abspielen"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<div class="factbar">
+  <div class="wrap">
+    <ul class="facts facts--6" aria-label="Das Wichtigste für euren JGA auf einen Blick">
+      <li class="facts__sterne"><a href="#vertrauen-title"><b>5,0 ★</b><span>bei Google, 80 Bewertungen</span></a></li>
       <li><b>Bis 12</b><span>Fahrer gleichzeitig pro Rennen</span></li>
       <li><b>Ab 22 €</b><span>pro Spiel, Gruppentarif ab 20</span></li>
       <li><b>15–20 Min.</b><span>bis zur Düsseldorfer Altstadt</span></li>
@@ -23,7 +45,7 @@
       <li><b>100 % Indoor</b><span>wetterfest, ohne Helm &amp; Abgase</span></li>
     </ul>
   </div>
-</section>
+</div>
 
 <!-- ================= MÄNNER-JGA & JUNGGESELLINNENABSCHIED ================= -->
 <section class="section section--alt" aria-labelledby="gruppen-title">
@@ -35,15 +57,34 @@
     </div>
     <div class="occasions">
       <article class="card occ">
+        <img class="occ__bild" src="/img/jga-gruppe-ratingen.webp" alt="Männer-JGA: Gruppe fährt E-Karts über die projizierte Spielfläche in der BattleKart-Halle Ratingen" width="1200" height="675" loading="lazy" decoding="async">
         <h3>Männer-JGA: Wettkampf, Raketen &amp; Drinks</h3>
         <p>Statt planlos durch die Gassen zu ziehen, startet ihr euren Junggesellenabschied mit echtem Renn-Wettkampf: 12 E-Karts auf einer Strecke, Live-Punktewertung und jede Menge Revanche-Potenzial. Danach warten kalte Getränke, Kicker und Airhockey in der Lounge mit Blick auf die Strecke – bevor es weiter in die Altstadt geht.</p>
       </article>
       <article class="card occ">
-        <h3>Frauen-JGA &amp; Junggesellinnenabschied: Action ohne Helm</h3>
+        <img class="occ__bild" src="/img/jga-maedels-battlecolor.webp" alt="JGA mit den Mädels: Fahrerinnen in E-Karts im Spielmodus BattleColor" width="1200" height="675" loading="lazy" decoding="async">
+        <h3>Junggesellinnenabschied: Einzigartige Momente mit den Mädels</h3>
         <p>Keine Lust auf klassisches Basteln, aber auch keine Lust auf schwere Helme und Benzingeruch? Bei uns fahrt ihr leise Elektro-Karts ohne Helm und ohne Abgase – eure Frisur und euer JGA-Outfit bleiben heil. Vorkenntnisse oder Führerschein braucht niemand: Gas, Bremse, Lenkrad, fertig.</p>
       </article>
     </div>
     <p class="notice"><svg><use href="#i-check"/></svg><span><strong>Perfekt für gemischte Gruppen:</strong> Weil die Karts mit Power-ups statt reiner Bestzeit gespielt werden, haben Anfänger genauso gute Chancen auf den Sieg wie geübte Kartfahrer.</span></p>
+    <div class="card vs">
+      <p class="vs__titel">Der übliche JGA <em>vs.</em> euer Junggesellenabschied bei BattleKart</p>
+      <ul class="vs__liste" aria-label="Der Klassiker im Vergleich mit BattleKart">
+        <li class="vs__kopf" aria-hidden="true">Der Klassiker</li>
+        <li class="vs__kopf vs__kopf--bk" aria-hidden="true">Bei uns</li>
+        <li class="vs__alt"><span>Bauchladen-Verkauf an genervte Passanten</span></li>
+        <li class="vs__neu"><span>Raketen auf den Bräutigam – völlig legal</span></li>
+        <li class="vs__alt"><span>Bollerwagen im Nieselregen</span></li>
+        <li class="vs__neu"><span>100 % Indoor, die Frisur bleibt heil</span></li>
+        <li class="vs__alt"><span>Peinliche Spiele vor wildfremden Leuten</span></li>
+        <li class="vs__neu"><span>Peinlich wird’s nur für den Letzten</span></li>
+        <li class="vs__alt"><span>„Und woher kennst du eigentlich die Braut?“</span></li>
+        <li class="vs__neu"><span>Nach 15 Minuten beste Rivalen</span></li>
+        <li class="vs__alt"><span>Um 15 Uhr der erste Sektkater</span></li>
+        <li class="vs__neu"><span>Erst Vollgas, dann Sekt – genau in der Reihenfolge</span></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -57,22 +98,22 @@
     </div>
     <div class="modes">
       <article class="mode">
-        <img src="/img/battlekart-strecke.webp" alt="Mehrere E-Karts im BattleRace-Modus auf der projizierten Strecke" width="1200" height="800" loading="lazy" decoding="async">
+        <img src="/img/battlerace-gruppe.webp" alt="Mehrere E-Karts im BattleRace-Modus auf der projizierten Strecke" width="1200" height="800" loading="lazy" decoding="async">
         <h3>BattleRace</h3>
         <p>Rennen mit Raketen, Nitro und Ölflecken. Der Klassiker, wenn die ganze Gruppe die Braut oder den Bräutigam über die Strecke jagt.</p>
       </article>
       <article class="mode">
-        <img src="/img/battlefoot.webp" alt="BattleFoot: Mehrere Karts spielen Fußball mit einem projizierten Ball" width="1200" height="800" loading="lazy" decoding="async">
+        <img src="/img/battlefoot-spiel.webp" alt="BattleFoot: Mehrere Karts spielen Fußball mit einem projizierten Ball" width="1200" height="800" loading="lazy" decoding="async">
         <h3>BattleFoot</h3>
         <p>Fußball mit Karts, Team gegen Team. Ideal für größere JGA-Truppen und perfekt, um neue Freundeskreise sofort zusammenzuschweißen.</p>
       </article>
       <article class="mode">
-        <img src="/img/battlevirus.webp" alt="BattleVirus: Spielerin feuert im Kart eine Rakete ab, ihr Team folgt ihr" width="1024" height="512" loading="lazy" decoding="async">
+        <img src="/img/battlevirus-spiel.webp" alt="BattleVirus: Fahrer im E-Kart weicht dem projizierten grünen Virus aus" width="1200" height="800" loading="lazy" decoding="async">
         <h3>BattleVirus</h3>
         <p>Alle gegen ein wachsendes Virus – ein echtes Kooperationsspiel, bei dem die ganze Gruppe zusammenarbeiten muss, um zu gewinnen.</p>
       </article>
     </div>
-    <p class="modes__note"><svg><use href="#i-star"/></svg><span>Außerdem wählbar: <strong>BattleColor</strong> (Felder einfärben), <strong>BattleSnake</strong> (Lichtschweif verlängern), <strong>BattlePool</strong> (Billard mit Karts) und <strong>BattleWanted</strong> (Fangspiel auf der Bahn). Wer einen Slot zuerst bucht, legt die Spielmodi fest.</span></p>
+    <p class="modes__note"><svg><use href="#i-star"/></svg><span>Außerdem wählbar: <span class="modus-tipp" tabindex="0" aria-describedby="tipp-battlecolor"><strong>BattleColor</strong><span class="modus-tipp__karte" id="tipp-battlecolor" role="tooltip"><img src="/img/battlecolor.webp" alt="BattleColor: Spielszene bei BattleKart" width="1200" height="800" loading="lazy" decoding="async"><b>BattleColor</b><span>Fahrt über die Felder und färbt sie in eurer Farbe ein. Wer am Ende die meiste Fläche hat, liegt vorn.</span></span></span> (Felder einfärben), <span class="modus-tipp" tabindex="0" aria-describedby="tipp-battlesnake"><strong>BattleSnake</strong><span class="modus-tipp__karte" id="tipp-battlesnake" role="tooltip"><img src="/img/battlesnake.webp" alt="BattleSnake: Spielszene bei BattleKart" width="768" height="384" loading="lazy" decoding="async"><b>BattleSnake</b><span>Sammelt Punkte und verlängert euren Lichtschweif – wie das Handyspiel, nur im Kart.</span></span></span> (Lichtschweif verlängern), <span class="modus-tipp" tabindex="0" aria-describedby="tipp-battlepool"><strong>BattlePool</strong><span class="modus-tipp__karte" id="tipp-battlepool" role="tooltip"><img src="/img/battlepool.webp" alt="BattlePool: Spielszene bei BattleKart" width="1200" height="800" loading="lazy" decoding="async"><b>BattlePool</b><span>Billard mit Karts: Schiebt die Kugeln mit dem Kart in die Löcher.</span></span></span> (Billard mit Karts) und <span class="modus-tipp" tabindex="0" aria-describedby="tipp-battlewanted"><strong>BattleWanted</strong><span class="modus-tipp__karte" id="tipp-battlewanted" role="tooltip"><img src="/img/battlewanted.webp" alt="BattleWanted: Spielszene bei BattleKart" width="1200" height="600" loading="lazy" decoding="async"><b>BattleWanted</b><span>Fangspiel auf der Bahn: Wer gesucht wird, muss den anderen entkommen.</span></span></span> (Fangspiel auf der Bahn). Wer einen Slot zuerst bucht, legt die Spielmodi fest.</span></p>
     <div class="steps" style="margin-top:24px">
       <article class="step">
         <div class="step__icon"><svg><use href="#i-star"/></svg></div>
@@ -90,6 +131,73 @@
         <p>Direkt nach dem letzten Rennen gibt es die offizielle Platzierung auf dem Bildschirm – der perfekte Moment für Gruppenfoto, Schärpe und Siegerrede.</p>
       </article>
     </div>
+    <figure class="jga-foto-breit">
+      <img src="/img/ratingen-rangliste.webp" alt="Platzierung nach dem Rennen: Namen der Fahrer auf der Hallenwand bei BattleKart Ratingen" width="2100" height="700" loading="lazy" decoding="async">
+    </figure>
+    
+    <div class="card wuerfel">
+      <input type="radio" name="wuerfel" id="wuerfel-a" class="wuerfel__a">
+      <input type="radio" name="wuerfel" id="wuerfel-b" class="wuerfel__b">
+      <div>
+        <p class="wuerfel__titel">Der <em>Aufgaben-Würfel</em> für Braut &amp; Bräutigam</p>
+        <p class="wuerfel__sub">Wer die Hauptperson im BattleRace überholt, darf würfeln. Probiert schon mal aus, was euch erwartet:</p>
+        <label for="wuerfel-a" class="btn btn--ghost wuerfel__knopf wuerfel__knopf--a"><span class="wuerfel__erst">🎲 Würfeln</span><span class="wuerfel__nochmal">🎲 Nochmal würfeln</span></label>
+        <label for="wuerfel-b" class="btn btn--ghost wuerfel__knopf wuerfel__knopf--b">🎲 Nochmal würfeln</label>
+      </div>
+      <div class="wuerfel__feld" aria-live="polite">
+        <p class="wuerfel__leer">Noch nicht gewürfelt. Traut ihr euch?</p>
+        <ul class="wuerfel__roll" aria-hidden="true">
+          <li>Hält die Siegerrede – in Reimform.</li>
+          <li>Beendet bis Mitternacht jeden Satz mit „Vollgas!“.</li>
+          <li>Darf beim nächsten Spiel den Modus nicht mitbestimmen.</li>
+          <li>Muss den Sieger zur Airhockey-Revanche herausfordern.</li>
+          <li>Stellt fürs Gruppenfoto die Siegerpose des Gewinners nach.</li>
+          <li>Erzählt in 30 Sekunden, wie das mit der großen Liebe angefangen hat.</li>
+          <li>Heißt in der Altstadt ab sofort nur noch „Ölfleck“.</li>
+          <li>Steht beim Kicker im Tor – die ganze Runde.</li>
+          <li>Bedankt sich per Sprachnachricht beim Schatz für die Freigabe.</li>
+          <li>Fährt die nächste Runde als Gejagte·r: alle gegen die Hauptperson.</li>
+          <li>Hält die Siegerrede – in Reimform.</li>
+          <li>Beendet bis Mitternacht jeden Satz mit „Vollgas!“.</li>
+          <li>Darf beim nächsten Spiel den Modus nicht mitbestimmen.</li>
+          <li>Muss den Sieger zur Airhockey-Revanche herausfordern.</li>
+          <li>Stellt fürs Gruppenfoto die Siegerpose des Gewinners nach.</li>
+          <li>Erzählt in 30 Sekunden, wie das mit der großen Liebe angefangen hat.</li>
+          <li>Heißt in der Altstadt ab sofort nur noch „Ölfleck“.</li>
+          <li>Steht beim Kicker im Tor – die ganze Runde.</li>
+          <li>Bedankt sich per Sprachnachricht beim Schatz für die Freigabe.</li>
+          <li>Fährt die nächste Runde als Gejagte·r: alle gegen die Hauptperson.</li>
+        </ul>
+        <div class="wuerfel__ziel wuerfel__ziel--a">
+          <ul class="wuerfel__liste wuerfel__liste--a">
+            <li>Hält die Siegerrede – in Reimform.</li>
+            <li>Beendet bis Mitternacht jeden Satz mit „Vollgas!“.</li>
+            <li>Darf beim nächsten Spiel den Modus nicht mitbestimmen.</li>
+            <li>Muss den Sieger zur Airhockey-Revanche herausfordern.</li>
+            <li>Stellt fürs Gruppenfoto die Siegerpose des Gewinners nach.</li>
+            <li>Erzählt in 30 Sekunden, wie das mit der großen Liebe angefangen hat.</li>
+            <li>Heißt in der Altstadt ab sofort nur noch „Ölfleck“.</li>
+            <li>Steht beim Kicker im Tor – die ganze Runde.</li>
+            <li>Bedankt sich per Sprachnachricht beim Schatz für die Freigabe.</li>
+            <li>Fährt die nächste Runde als Gejagte·r: alle gegen die Hauptperson.</li>
+          </ul>
+        </div>
+        <div class="wuerfel__ziel wuerfel__ziel--b">
+          <ul class="wuerfel__liste wuerfel__liste--b">
+            <li>Muss den Sieger zur Airhockey-Revanche herausfordern.</li>
+            <li>Stellt fürs Gruppenfoto die Siegerpose des Gewinners nach.</li>
+            <li>Erzählt in 30 Sekunden, wie das mit der großen Liebe angefangen hat.</li>
+            <li>Heißt in der Altstadt ab sofort nur noch „Ölfleck“.</li>
+            <li>Steht beim Kicker im Tor – die ganze Runde.</li>
+            <li>Bedankt sich per Sprachnachricht beim Schatz für die Freigabe.</li>
+            <li>Fährt die nächste Runde als Gejagte·r: alle gegen die Hauptperson.</li>
+            <li>Hält die Siegerrede – in Reimform.</li>
+            <li>Beendet bis Mitternacht jeden Satz mit „Vollgas!“.</li>
+            <li>Darf beim nächsten Spiel den Modus nicht mitbestimmen.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
     <p class="notice"><svg><use href="#i-check"/></svg><span><strong>Kein Simulator, keine VR-Brille.</strong> Das Kart fährt wirklich. Ihr gebt Gas, bremst und lenkt selbst über die virtuelle Strecke – ganz ohne Schwindelgefühl.</span></p>
   </div>
 </section>
@@ -102,6 +210,39 @@
       <h2 id="preise-title">Was kostet euer JGA bei Düsseldorf?</h2>
       <p class="lead">Transparente Preise pro Person und Spiel (15 Minuten inkl. Ein- und Ausstieg). Ab 20 Personen rechnet der Shop automatisch den Gruppentarif. Für große Truppen oder Exklusivbuchungen nutzt ihr direkt unser Anfrageformular.</p>
     </div>
+    
+    <div class="planer jga-planer" id="planer">
+      <p class="jga-planer__titel">Was kostet der Spaß für eure <em>JGA-Truppe</em>?</p>
+      <div class="planer__box card">
+        <div class="planer__eingabe">
+          <label class="planer__feld" for="planer-personen">
+            <span>Personen</span>
+            <output id="planer-personen-wert" for="planer-personen">10</output>
+          </label>
+          <input type="range" id="planer-personen" min="2" max="60" value="10" step="1">
+          <fieldset class="planer__spiele">
+            <legend>Spiele pro Person</legend>
+            <label><input type="radio" name="planer-spiele" value="1"><span>1</span></label>
+            <label><input type="radio" name="planer-spiele" value="2" checked><span>2</span></label>
+            <label><input type="radio" name="planer-spiele" value="3"><span>3</span></label>
+          </fieldset>
+        </div>
+        <div class="planer__ergebnis" aria-live="polite">
+          <div class="planer__wert jga-planer__preis"><b><span class="pp pp-1">22 €</span><span class="pp pp-2">42 €</span><span class="pp pp-3">59 €</span></b><span>pro Person (Standardtarif), ab 20 Personen rechnet der Shop den Gruppentarif</span></div>
+          <div class="planer__wert"><b id="planer-gruppen">1</b><span id="planer-gruppen-text">Gruppe, alle fahren zusammen</span></div>
+          <div class="planer__wert"><b id="planer-fahrzeit">30 Min.</b><span>Spielzeit für jeden</span></div>
+          <div class="planer__wert"><b id="planer-gesamt">30 Min.</b><span>Rennen insgesamt, plus Ankommen und Einweisung</span></div>
+          <div class="planer__balken" aria-hidden="true"><span id="planer-balken"></span></div>
+          <p class="planer__hinweis" id="planer-hinweis">Fahren dieselben Spieler zwei Spiele direkt nacheinander, gibt es eine Runde BattleRace dazu.</p>
+          <div class="planer__cta">
+            <a class="btn btn--book js-book js-track" data-cta="planer_book" id="planer-book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1"><svg><use href="#i-cal"/></svg>Jetzt buchen</a>
+            <a class="planer__link js-track" data-cta="planer_anfrage" id="planer-anfrage" href="#anfrage">Gruppe anfragen</a>
+          </div>
+          <a class="jga-wa js-track" data-cta="jga_planer_whatsapp" href="https://wa.me/?text=Idee%20f%C3%BCr%20den%20Junggesellenabschied%3A%20BattleKart%20Ratingen%20bei%20D%C3%BCsseldorf%20%E2%80%93%20E-Karts%20mitten%20im%20Videospiel.%20Wer%20ist%20dabei%3F%20https%3A%2F%2Fbattlekart-ratingen.de%2Fjga%2F%3Futm_source%3Dwhatsapp%26utm_medium%3Dshare%26utm_campaign%3Djga" target="_blank" rel="noopener">An die JGA-Gruppe schicken</a>
+        </div>
+      </div>
+    </div>
+
     <div class="pricing" id="preise">
       <div class="card prices">
         <h3>Preis pro Person (Standardtarif)</h3>
@@ -116,14 +257,18 @@
           <div class="beispiel">
             <b>Kleine JGA-Gruppe (8 Personen · 2 Spiele)</b>
             <span>Alle fahren gemeinsam in einem Slot · 42 € p. P. · 336 € gesamt · ca. 45–60 Min. Aufenthalt inkl. Einweisung.</span>
+            <a class="beispiel__knopf js-book js-track" data-cta="jga_bsp_klein" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1">Slot buchen</a>
           </div>
-          <div class="beispiel">
+          <div class="beispiel ist-beliebt">
+            <span class="beispiel__marke">JGA-Favorit</span>
             <b>Volles Starterfeld (12 Personen · 3 Spiele)</b>
             <span>Maximale Action mit 12 Karts gleichzeitig · 59 € p. P. · 708 € gesamt · ca. 75–90 Min. inkl. kurzer Pause &amp; Siegerehrung.</span>
+            <a class="beispiel__knopf js-book js-track" data-cta="jga_bsp_voll" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1">Slot buchen</a>
           </div>
           <div class="beispiel">
             <b>Großer JGA (20+ Personen oder Exklusivbuchung)</b>
             <span>Wechsel-Rennen in zwei Gruppen, automatischer Gruppentarif im Shop oder komplette Halle exklusiv auf Anfrage.</span>
+            <a class="beispiel__knopf js-track" data-cta="jga_bsp_gross" href="#anfrage">Anfragen</a>
           </div>
         </div>
 
@@ -222,9 +367,9 @@
       <h2 id="ablauf-title">Worauf ihr vor Ort achten solltet.</h2>
     </div>
     <ul class="info-list">
-      <li>
+      <li class="ist-dringend">
         <svg><use href="#i-cal"/></svg>
-        <div><h3>Am Wochenende rechtzeitig buchen</h3><p>Freitagnachmittage und Samstage sind in der JGA-Saison (März bis September) schnell voll. Sichert euch euren Wunsch-Slot am besten einige Wochen vorher online oder per Anfrage.</p></div>
+        <div><h3>Am Wochenende rechtzeitig buchen</h3><p>Freitagnachmittage und Samstage sind in der JGA-Saison (März bis September) schnell voll. Sichert euch euren Wunsch-Slot am besten einige Wochen vorher online oder per Anfrage.</p><a class="info-list__link js-book js-track" data-cta="jga_wochenende_slots" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1">Freie Slots ansehen <svg><use href="#i-arrow"/></svg></a></div>
       </li>
       <li>
         <svg><use href="#i-kart"/></svg>
@@ -250,6 +395,70 @@
     <div class="section__head">
       <span class="kicker">Lage &amp; Anreise</span>
       <h2 id="ort-title">In Ratingen, östlich des Rheins – schnell aus Düsseldorf &amp; dem Ruhrgebiet.</h2>
+    </div>
+    <div class="card karte" id="karte">
+      
+      <figure class="karte__grafik">
+        <svg viewBox="0 0 360 360" role="img" aria-labelledby="lage-title" class="lage">
+          
+          <rect class="lage__land" x="0" y="0" width="360" height="360" rx="12"/>
+          <path class="lage__links" d="M0 0 H19.8 L27.6 55.4 L30.8 76 L21.2 105.6 L32.8 137.3 L34.1 163.2 L41.1 175.3 L34.1 187.4 L59.1 207.5 L74.3 221.8 L75.9 245.5 L95.7 264 L110.5 285.1 L110.5 308.9 L107.6 327.4 L115.5 360 H0 Z"/>
+          <text class="lage__links-name" x="8" y="292">linke Rheinseite</text>
+          <path class="lage__rhein" d="M19.8 0 L27.6 55.4 L30.8 76 L21.2 105.6 L32.8 137.3 L34.1 163.2 L41.1 175.3 L34.1 187.4 L59.1 207.5 L74.3 221.8 L75.9 245.5 L95.7 264 L110.5 285.1 L110.5 308.9 L107.6 327.4 L115.5 360"/>
+          <text class="lage__rhein-name" transform="translate(124 316) rotate(-90)">Rhein</text>
+          
+          <line class="lage__linie" x1="50.2" y1="178.5" x2="64.9" y2="134.6"/>
+          <line class="lage__linie" x1="42.9" y1="66.5" x2="64.9" y2="134.6"/>
+          <line class="lage__linie" x1="79.5" y1="69.7" x2="64.9" y2="134.6"/>
+          <line class="lage__linie" x1="122.8" y1="54.9" x2="64.9" y2="134.6"/>
+          <line class="lage__linie" x1="190.1" y1="41.2" x2="64.9" y2="134.6"/>
+          <line class="lage__linie" x1="272.3" y1="24.5" x2="64.9" y2="134.6"/>
+          <line class="lage__linie" x1="99" y1="328.4" x2="64.9" y2="134.6"/>
+          <line class="lage__linie" x1="17.2" y1="191.1" x2="64.9" y2="134.6"/>
+          
+          <circle class="lage__stadt" cx="50.2" cy="178.5" r="4.5"/>
+          <text class="lage__name" x="59.2" y="191.5">Düsseldorf</text>
+          <text class="lage__zeit" x="59.2" y="204.5">ca. 10 Min.</text>
+          <circle class="lage__stadt" cx="42.9" cy="66.5" r="4.5"/>
+          <text class="lage__name" x="42.9" y="41.5" text-anchor="middle">Duisburg</text>
+          <text class="lage__zeit" x="42.9" y="54.5" text-anchor="middle">ca. 25 Min.</text>
+          <circle class="lage__stadt" cx="79.5" cy="69.7" r="4.5"/>
+          <text class="lage__name" x="87.5" y="85.7">Mülheim</text>
+          <text class="lage__zeit" x="87.5" y="98.7">ca. 22 Min.</text>
+          <circle class="lage__stadt" cx="122.8" cy="54.9" r="4.5"/>
+          <text class="lage__name" x="122.8" y="29.9" text-anchor="middle">Essen</text>
+          <text class="lage__zeit" x="122.8" y="42.9" text-anchor="middle">ca. 24 Min.</text>
+          <circle class="lage__stadt" cx="190.1" cy="41.2" r="4.5"/>
+          <text class="lage__name" x="190.1" y="16.2" text-anchor="middle">Bochum</text>
+          <text class="lage__zeit" x="190.1" y="29.2" text-anchor="middle">ca. 33 Min.</text>
+          <circle class="lage__stadt" cx="272.3" cy="24.5" r="4.5"/>
+          <text class="lage__name" x="281.3" y="29.5">Dortmund</text>
+          <text class="lage__zeit" x="281.3" y="42.5">ca. 45 Min.</text>
+          <circle class="lage__stadt" cx="99" cy="328.4" r="4.5"/>
+          <text class="lage__name" x="90" y="333.4" text-anchor="end">Köln</text>
+          <text class="lage__zeit" x="90" y="346.4" text-anchor="end">ca. 42 Min.</text>
+          <circle class="lage__stadt" cx="17.2" cy="191.1" r="4.5"/>
+          <text class="lage__name" x="8.2" y="217.1">Neuss</text>
+          <text class="lage__zeit" x="8.2" y="230.1">ca. 25 Min.</text>
+          
+          <path class="lage__alt-route" d="M45.5 181 Q78 175 64.9 134.6"/>
+          <circle class="lage__alt" cx="45.5" cy="181" r="3.5"/>
+          <text class="lage__alt-name" x="59.2" y="219.5">Altstadt ca. 15–20 Min.</text>
+          <text class="lage__mallorca" x="352" y="334" text-anchor="end">↓ Mallorca: rund 1.300 km</text>
+          <text class="lage__mallorca-zusatz" x="352" y="349" text-anchor="end">Muss nicht sein.</text>
+          
+          <circle class="lage__ziel-ring" cx="64.9" cy="134.6" r="15"/>
+          <circle class="lage__ziel" cx="64.9" cy="134.6" r="8"/>
+          <text class="lage__ziel-name" x="85.9" y="150.6">BattleKart Ratingen</text>
+        </svg>
+      </figure>
+      <div class="karte__text">
+        <p class="karte__titel">Ihr müsst nicht ganz bis nach <em>Mallorca</em> fliegen.</p>
+        <p>Ratingen liegt direkt nordöstlich von Düsseldorf: ca. 10 Minuten vom Flughafen, 15–20 Minuten von der Altstadt, ohne Rheinbrücke.</p>
+        <p>Nachmittags bei uns Vollgas, abends zurück in die Altstadt – schneller als jeder Check-in.</p>
+        <a class="info-list__link js-track" data-cta="karte_route" href="https://www.google.com/maps/dir/?api=1&amp;destination=51.305046,6.836556" target="_blank" rel="noopener">Route planen <svg><use href="#i-arrow"/></svg></a>
+        <small>Schematische Karte, nicht maßstabsgetreu.</small>
+      </div>
     </div>
     <div class="onsite">
       <div class="text">
@@ -375,14 +584,24 @@
 </section>
 
 <!-- ================= ABSCHLUSS ================= -->
-<section class="section final" aria-labelledby="final-title">
+<section class="section final final--foto" aria-labelledby="final-title">
   <div class="wrap">
+    <p class="gedicht__intro">Wenn wir euch immer noch nicht überzeugen konnten, den JGA bei uns zu feiern, folgt nun noch ein Gedicht:</p>
+    <blockquote class="gedicht">
+      <p>Ein letztes Mal in Freiheit zieh’n,<br>
+      <span class="hl">drum lasst bei uns die Korken flieh’n.</span><br>
+      Ein letztes Mal wird aufgedreht,<br>
+      <span class="hl">bevor’s danach zum Traualtar geht.</span><br>
+      Bevor die Ehe richtig startet,<br>
+      <span class="gedicht__schluss">wird auf der Kartbahn ausgeartet.</span></p>
+    </blockquote>
     <h2 id="final-title">Wer zuerst bucht, <span class="hl">wählt die Spiele.</span></h2>
     <p class="lead">Sichert euch euren JGA-Slot in Ratingen bei Düsseldorf – direkt online oder als Gruppenanfrage für große Runden.</p>
     <div class="kopf__cta" style="justify-content:center">
       <a class="btn btn--book js-book js-track" data-cta="final_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1"><svg><use href="#i-cal"/></svg>Jetzt buchen</a>
       <a class="btn btn--ghost js-track" data-cta="final_anfrage" href="#anfrage">Gruppe anfragen</a>
     </div>
+    <p class="final__teilen"><a class="jga-wa js-track" data-cta="jga_final_whatsapp" href="https://wa.me/?text=Idee%20f%C3%BCr%20den%20Junggesellenabschied%3A%20BattleKart%20Ratingen%20bei%20D%C3%BCsseldorf%20%E2%80%93%20E-Karts%20mitten%20im%20Videospiel.%20Wer%20ist%20dabei%3F%20https%3A%2F%2Fbattlekart-ratingen.de%2Fjga%2F%3Futm_source%3Dwhatsapp%26utm_medium%3Dshare%26utm_campaign%3Djga" target="_blank" rel="noopener">Link an die JGA-Gruppe schicken</a></p>
   </div>
 </section>
 
