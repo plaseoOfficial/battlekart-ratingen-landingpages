@@ -1,0 +1,795 @@
+<head>
+<title>Teamevent Ratingen: Firmenevent &amp; Betriebsausflug | BattleKart</title>
+<meta name="description" content="Teamevent in Ratingen: Firmenevent, Betriebsausflug oder Weihnachtsfeier als Videospiel zum Selberfahren. Indoor, ab 22 € pro Person, kostenlos parken.">
+
+<!-- =====================================================================
+     /teamevent/ratingen/ (Ortsseite, Notion BK-179; Gestaltung wie /ga/ratingen/, Ben 17.12.2026).
+     Hauptbegriff »teamevent ratingen« mit »firmenevent ratingen«, »teambuilding ratingen«,
+     »betriebsausflug ratingen«, »weihnachtsfeier ratingen«, »eventlocation ratingen«.
+     »teamevent düsseldorf« bleibt bei /teamevent/, diese Seite verlinkt dorthin.
+     Bausteine und Stilblock wie /geburtstag/ (Werte aus ga/ratingen).
+     Kein Skript in der Quelle: Hero-Video und Anfrageformular (js/anfrage.js) kommen aus dem Gerüst.
+     Erzeugt aus der Rohdatei mit werkzeuge/ideen-seite.py (BK SEO, 21.12.2026).
+     ===================================================================== -->
+<style>
+/* Hero läuft wie auf /ga/ratingen/ hinter die Kopfzeile. bauen.mjs setzt diesen Stilblock vor den Hero,
+   deshalb greift die Regel mit :has(.hero:first-child) aus css/seite.css hier nicht.
+   Achtung: in diesem Block keine Tag-Namen in spitzen Klammern schreiben, bauen.mjs sucht den Inhalt danach. */
+main { padding-top: 0; }
+.hero h1 { font-size: clamp(2rem, 8.4vw, 2.5rem); }
+.hero h1 .hl { display: inline; }
+@media (min-width: 900px) { .hero h1 { font-size: clamp(2.6rem, 4.2vw, 3.8rem); } }
+.hero__meta--klein { margin-top: 14px; font-size: .95rem; color: var(--muted); }
+.hero__meta--klein b { font-size: 1.15rem; }
+
+/* ---------- Die Halle: drei Punkte mit Foto ---------- */
+.halle { display: grid; gap: 14px; }
+.halle__punkt { overflow: hidden; }
+.halle__punkt img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.halle__text { padding: 18px 20px 22px; }
+.halle__text h3 { font-size: 1.35rem; }
+.halle__text p { margin-top: 8px; color: var(--muted); }
+.info-list--zwei { margin-top: 14px; }
+
+/* ---------- Anfahrt: Grafik, Fahrzeiten, Adresse ---------- */
+.anfahrt { display: grid; gap: 14px; }
+.karte { margin: 0; padding: 12px; }
+.karte svg { display: block; width: 100%; height: auto; }
+.karte__land { fill: rgba(255, 255, 255, .035); }
+.karte__links { fill: rgba(0, 0, 0, .28); }
+.karte__rhein { fill: none; stroke: #4C8DDB; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.karte__rhein-name { fill: #9CC3F0; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.karte__links-name { fill: var(--muted); font-size: 10px; }
+.karte__linie { stroke: var(--line-strong); stroke-width: 1.5; stroke-dasharray: 4 5; }
+.karte__stadt { fill: var(--text); }
+.karte__name { fill: var(--text); font-size: 12.5px; font-weight: 800; }
+.karte__zeit { fill: var(--muted); font-size: 10.5px; }
+.karte__ziel { fill: var(--orange); }
+.karte__ziel-ring { fill: none; stroke: var(--orange); stroke-width: 2; opacity: .5; }
+.karte__ziel-name { fill: #fff; font-family: var(--font-display); font-size: 15px; }
+.karte__name, .karte__zeit, .karte__ziel-name { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.anfahrt .fahrzeiten { margin: 0; grid-template-columns: 1fr; gap: 8px; }
+.anfahrt .fahrzeiten li { padding: 12px 16px; border-bottom: 0; border-radius: var(--radius-sm); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-size: 1rem; }
+.anfahrt .fahrzeiten b { font-weight: 800; }
+.anfahrt .fahrzeiten span { color: var(--muted); font-weight: 400; }
+.fahrzeiten__hinweis { margin: 8px 0 0; color: var(--muted); font-size: .88rem; }
+.anfahrt > * { min-width: 0; }
+.anfahrt .map-card { gap: 12px; margin-top: 14px; }
+.anfahrt .map-card .meta { overflow-wrap: anywhere; }
+.anfahrt__text { margin-top: 24px; max-width: 860px; display: grid; gap: 12px; color: var(--muted); }
+.anfahrt__text a { color: var(--text); font-weight: 800; }
+
+/* ---------- Spielmodi: Bildkarten mit Schlagwort wie /ga/ratingen/ ---------- */
+.mode { position: relative; isolation: isolate; min-height: 340px; padding: 22px; justify-content: flex-end; }
+.mode img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; transition: transform .5s ease; }
+/* Verlauf etwas kräftiger als auf /ga/ratingen/, weil die Texte hier länger sind und höher ins Bild reichen */
+.mode::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(13,10,24,.08) 0%, rgba(13,10,24,.62) 42%, rgba(13,10,24,.94) 100%); }
+.mode:hover img { transform: scale(1.04); }
+.mode__tag { align-self: flex-start; font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; background: rgba(0,0,0,.45); box-shadow: inset 0 0 0 1px var(--line-strong); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.mode h3 { margin: 12px 0 0; font-size: clamp(1.6rem, 2.4vw, 2rem); text-shadow: 0 2px 12px rgba(13,10,24,.7); }
+.mode p { margin: 6px 0 0; color: #DCD8EA; text-shadow: 0 1px 8px rgba(13,10,24,.8); }
+.mode--neu .mode__tag { background: var(--orange); box-shadow: none; }
+@media (min-width: 901px) { .mode--neu { grid-column: 1 / -1; min-height: 300px; } }
+.modes__vor { margin-top: 40px; }
+
+/* ---------- Preise: links Preistabelle + Beispiele, rechts Anfrage (bleibt am Desktop sichtbar) ---------- */
+.pricing__links { display: grid; gap: 20px; align-content: start; min-width: 0; }
+@media (min-width: 901px) { .pricing .anfrage { position: sticky; top: calc(var(--header-h) + 16px); } }
+.gruppen { padding: 24px 26px; }
+.gruppen h3 { font-size: 1.5rem; }
+.gruppen__liste { list-style: none; margin: 12px 0 0; padding: 0; }
+.gruppen__liste li { padding: 14px 0; border-top: 1px dashed var(--line-strong); }
+.gruppen__liste li:first-child { border-top: 0; padding-top: 4px; }
+.gruppen__liste li:last-child { padding-bottom: 0; }
+.gruppen__liste b { display: block; font-weight: 800; font-size: 1.05rem; }
+.gruppen__liste p { margin-top: 4px; color: var(--muted); font-size: .95rem; }
+.gruppen__liste a.link { margin-top: 6px; font-weight: 800; text-decoration: none; color: var(--orange-hi); display: inline-flex; align-items: center; gap: 6px; }
+.gruppen__liste a.link:hover { text-decoration: underline; }
+.gruppen__liste a.link svg { width: 16px; height: 16px; }
+
+/* ---------- Gutschein: eigener, schmaler Block mit Kartenbild ---------- */
+.section--kompakt { padding: clamp(40px, 6vw, 72px) 0; }
+.gutschein { display: grid; grid-template-columns: 120px 1fr; gap: 18px; align-items: center; padding: 20px; }
+.gutschein__bild { display: block; width: 100%; height: auto; }
+.gutschein__text h2 { margin-top: 0; font-size: clamp(1.6rem, 3.4vw, 2.4rem); }
+.gutschein__text p { margin-top: 8px; color: var(--muted); }
+.gutschein__text .btn { margin-top: 14px; }
+@media (max-width: 480px) { .gutschein { grid-template-columns: 1fr; } .gutschein__bild { width: 150px; } }
+@media (min-width: 900px) { .gutschein { grid-template-columns: 200px 1fr; gap: 36px; padding: 26px 40px; } }
+
+/* ---------- Abschluss: Panorama der Halle hinter Überschrift, Knöpfen und Kontakt ---------- */
+.final--halle { position: relative; }
+.final__bild { position: absolute; inset: 0; z-index: -2; }
+.final__bild img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: .38;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 60%, transparent 90%);
+          mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 60%, transparent 90%); }
+.final--halle::before { background: radial-gradient(60% 80% at 50% 120%, rgba(234, 88, 26, .45) 0%, rgba(234, 88, 26, 0) 70%); }
+.final__knoepfe { margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 14px; }
+.final .final__knoepfe .btn, .final .kontakt-zeile .btn { margin-top: 0; }
+.kontakt-zeile { margin-top: 26px; color: var(--muted); }
+.kontakt-zeile a { color: var(--text); }
+.kontakt-zeile .row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 14px; }
+.final--halle .kontakt-zeile p { text-shadow: 0 1px 10px rgba(13, 10, 24, .9); }
+
+@media (min-width: 900px) {
+  .anfahrt { grid-template-columns: 1.15fr 1fr; align-items: start; }
+  .halle { grid-template-columns: repeat(3, 1fr); }
+  .info-list--zwei { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- Ideen-Seiten: Ideenkarten mit Eignungszeile ---------- */
+.occ .idee__fuer { flex: none; font-size: .86rem; color: var(--text); }
+.occ .idee__fuer b { color: var(--orange-hi); font-weight: 800; }
+.occasions + .occasions__label { margin-top: 34px; }
+.occasions__label + .occasions { margin-top: 12px; }
+.ideen__nach { margin-top: 24px; }
+</style>
+</head>
+
+<main>
+<!-- ================= EINSTIEG (Video hinter dem Text wie /ga/ratingen/) ================= -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__media" id="hero-media" data-video="/img/hero-ratingen.mp4">
+    <img src="/img/battlekart-strecke.webp" alt="Kolleginnen und Kollegen in E-Karts auf der projizierten, neonfarbenen Spielstrecke in der Halle in Ratingen" width="1200" height="800" fetchpriority="high">
+  </div>
+  <div class="wrap">
+    <div class="hero__content">
+      <h1 id="hero-title">Teamevent in Ratingen: <span class="hl">raus aus dem Büro, rein ins Videospiel.</span></h1>
+      <p class="hero__sub">Ihr sucht ein Teamevent in Ratingen, für das niemand erst nach Düsseldorf oder ins Ruhrgebiet fahren muss? In unserer Halle in Ratingen-West fährt euer Team mit echten Elektro-Karts durch eine Spielwelt auf dem Hallenboden – nach Feierabend, als Betriebsausflug oder als Weihnachtsfeier.</p>
+      <div class="hero__cta" id="hero-cta">
+        <a class="btn btn--book js-book js-track" data-cta="hero_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1"><svg><use href="#i-cal"/></svg>Jetzt buchen</a>
+        <a class="hero__link js-track" data-cta="hero_anfrage" href="#anfrage">Firmenevent anfragen</a>
+      </div>
+      <p class="hero__meta hero__meta--klein"><b>ab 22 €</b> <span>pro Person</span> · <span>15 Min. pro Spiel</span> · <span>bis zu 12 Fahrer</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VIDEO HANDY (nur bis 720 px Breite), wie Startseite und /ga/ratingen/ ================= -->
+<div class="hero-clip" id="hero-clip" data-video="/img/hero-ratingen-mobil.mp4">
+  <div class="wrap">
+    <div class="hero-clip__frame">
+      <img src="/img/hero-ratingen-mobil.webp" alt="E-Karts fahren über die projizierte Spielstrecke bei BattleKart" width="640" height="360" loading="lazy" decoding="async">
+      <button type="button" class="clip-play" id="clip-play" aria-label="Video abspielen"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= KURZ-FAKTEN ================= -->
+<div class="factbar">
+  <div class="wrap">
+    <ul class="facts" aria-label="Das Wichtigste für euer Teamevent in Ratingen auf einen Blick">
+      <li><b>Ratingen-West</b><span>an A3, A44 und A52</span></li>
+      <li><b>Bis 12</b><span>Fahrer gleichzeitig pro Rennen</span></li>
+      <li><b>Ab 22 €</b><span>pro Person und Spiel</span></li>
+      <li><b>100 % Indoor</b><span>planbar bei jedem Wetter</span></li>
+      <li><b>Gratis</b><span>parken direkt vor der Halle</span></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ================= WARUM VOR ORT ================= -->
+<section class="section" aria-labelledby="warum-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="warum-title">Firmenevent in Ratingen: <span class="hl">warum der kurze Weg den Unterschied macht.</span></h2>
+      <p class="lead">Wer in Ratingen arbeitet, plant das Teamevent oft automatisch in der Düsseldorfer Altstadt oder im Ruhrgebiet. Das kostet Zeit: Anreise, Parkplatzsuche, Rückweg. Bleibt ihr in der Stadt, wird aus einem halben Tag ein Termin von zwei Stunden – und es kommen mehr Leute mit.</p>
+    </div>
+    <ul class="info-list info-list--zwei">
+      <li>
+        <svg><use href="#i-clock"/></svg>
+        <div><h3>Zwei Stunden statt eines ganzen Tages</h3><p>Ob euer Büro in Ratingen-Ost, Tiefenbroich, Lintorf, Homberg oder in der Innenstadt liegt: Ihr bleibt im Stadtgebiet. Zwei bis drei Spiele mit Einweisung und Siegerehrung dauern etwa 75 bis 90 Minuten. Wer danach die Kinder abholen muss, schafft das.</p></div>
+      </li>
+      <li>
+        <svg><use href="#i-check"/></svg>
+        <div><h3>Fest zusagen, auch im November</h3><p>Die Halle ist komplett überdacht. Ihr könnt den Termin Wochen vorher in den Kalender schreiben, ohne am Morgen auf die Wetter-App zu schauen. Das ist der Unterschied zu Outdoor-Angeboten für Teambuilding in Ratingen, die einen Plan B brauchen.</p></div>
+      </li>
+      <li>
+        <svg><use href="#i-shield"/></svg>
+        <div><h3>Niemand braucht Kondition</h3><p>Gefahren wird im Sitzen, die Steuerung erklärt das Team vor dem Start. Power-ups wie Raketen und Ölflecken zählen mehr als Bestzeiten. Deshalb gewinnt nicht automatisch, wer privat schon oft im Kart saß.</p></div>
+      </li>
+      <li>
+        <svg><use href="#i-trophy"/></svg>
+        <div><h3>Der Preis steht vorher fest</h3><p>Ihr zahlt pro Person und Spiel. Bei zwölf Leuten und zwei Spielen sind das 504 € – das lässt sich ohne Angebot, Rückfrage und Wartezeit in jede Budgetfreigabe schreiben.</p></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= ANLÄSSE ================= -->
+<section class="section section--alt" id="anlaesse" aria-labelledby="anlaesse-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="anlaesse-title">Vom Betriebsausflug bis zur Weihnachtsfeier: <span class="hl">sechs Anlässe, ein Ort in Ratingen.</span></h2>
+      <p class="lead">Das Programm bleibt gleich, der Rahmen ändert sich. So nutzen Firmen aus Ratingen und Umgebung die Halle:</p>
+    </div>
+    <div class="occasions">
+      <article class="card occ is-active">
+        <h3>After-Work mit der Abteilung</h3>
+        <p>Der Klassiker: Treffen am späten Nachmittag, zwei Spiele, danach ein Getränk in der Lounge. Lässt sich ohne großen Vorlauf organisieren und funktioniert auch viermal im Jahr.</p>
+        <p class="idee__fuer"><b>Passt für:</b> bis 12 Personen, rund 90 Minuten.</p>
+        <a class="link js-track" data-cta="anlass_preise" href="#preise">Preise &amp; Beispiele ansehen <svg><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card occ">
+        <h3>Betriebsausflug in Ratingen</h3>
+        <p>Mittags gemeinsam essen, nachmittags auf die Strecke, zum Feierabend sind alle zu Hause. Kein Bus, keine lange Anreise, kein Plan B für Regen. Ein Beispiel-Zeitplan steht weiter unten.</p>
+        <p class="idee__fuer"><b>Passt für:</b> 12 bis 40 Personen, einen halben Tag.</p>
+      </article>
+      <article class="card occ">
+        <h3>Weihnachtsfeier in Ratingen</h3>
+        <p>Erst das Programm, dann das Essen: Ihr fahrt am Nachmittag gegeneinander und zieht danach weiter ins Restaurant. So haben alle schon ein Gesprächsthema, bevor die Vorspeise kommt.</p>
+        <p class="idee__fuer"><b>Passt für:</b> kleine Teams bis zur ganzen Firma.</p>
+      </article>
+      <article class="card occ">
+        <h3>Sommerfest mit Regen-Garantie</h3>
+        <p>Wer im Sommer grillt, braucht eine Alternative für schlechtes Wetter. Die Halle ist diese Alternative – oder gleich der erste Programmpunkt, bevor es zum Grillen auf das Firmengelände geht.</p>
+        <p class="idee__fuer"><b>Passt für:</b> jede Größe, auch als fester Plan B.</p>
+      </article>
+      <article class="card occ">
+        <h3>Onboarding &amp; Azubi-Tag</h3>
+        <p>Neue Kolleginnen und Kollegen lernen das Team schneller kennen, wenn sie gemeinsam etwas erleben. Im BattleColor in gelosten Mannschaften redet nach fünf Minuten jeder mit jedem.</p>
+        <p class="idee__fuer"><b>Passt für:</b> gemischte Gruppen, die sich kaum kennen.</p>
+      </article>
+      <article class="card occ">
+        <h3>Kunden- und Partner-Event</h3>
+        <p>Ein Termin, den Geschäftspartner nicht schon dreimal erlebt haben. Vom Flughafen Düsseldorf sind es rund zehn Minuten – praktisch, wenn Gäste von außerhalb anreisen.</p>
+        <p class="idee__fuer"><b>Passt für:</b> 8 bis 24 Personen, exklusiv auf Anfrage.</p>
+      </article>
+    </div>
+    <p class="notice ideen__nach"><svg><use href="#i-check"/></svg><span><strong>Euer Team sitzt in Düsseldorf?</strong> Formate, Ablauf im Arbeitstag und alle Infos für HR und Assistenz stehen auf der Seite zum <a href="/teamevent/">Teamevent in Düsseldorf</a>. Diese Seite hier richtet sich an Firmen, die in Ratingen und direkt nebenan arbeiten.</span></p>
+  </div>
+</section>
+
+<!-- ================= SPIELMODI (sieben Bildkarten wie /ga/ratingen/) & TURNIER-IDEEN ================= -->
+<section class="section" aria-labelledby="spiele-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="spiele-title">Teambuilding in Ratingen: <span class="hl">sieben Spiele statt Vertrauensübungen.</span></h2>
+      <p class="lead">Hier fährt niemand stumpf im Kreis. Die Strecke wird auf den Hallenboden projiziert, jedes Kart ist Teil eines Videospiels. Pro Buchung wählt ihr bis zu drei der sieben Spielmodi. Für Firmengruppen eignen sich besonders BattleColor, BattleVirus und BattleFoot, weil dort Absprache mehr bringt als Tempo:</p>
+    </div>
+    <div class="modes">
+      <article class="mode mode--neu">
+        <img src="/img/battlewanted.webp" alt="BattleWanted: Karts auf der projizierten Western-Spielfläche mit Dynamit und Geldsack, um ein Kart leuchtet ein grüner Zielkreis" width="1200" height="600" loading="lazy" decoding="async">
+        <span class="mode__tag">Neu</span>
+        <h3>BattleWanted</h3>
+        <p>Das Fangspiel auf der Bahn: Ziel jagen, Belohnung kassieren, Dynamit ausweichen.</p>
+      </article>
+      <article class="mode">
+        <img src="/img/battlekart-strecke.webp" alt="Mehrere E-Karts im BattleRace-Modus auf der projizierten Strecke" width="1200" height="800" loading="lazy" decoding="async">
+        <span class="mode__tag">Speed</span>
+        <h3>BattleRace</h3>
+        <p>Das Rennen mit Raketen, Nitro und Ölflecken. Gut zum Aufwärmen – und die Gelegenheit, die Geschäftsführung ganz offiziell von der Strecke zu schießen.</p>
+      </article>
+      <article class="mode">
+        <img src="/img/battlecolor.webp" alt="BattleColor: Spieler färbt mit dem Kart Felder auf dem Boden ein" width="1200" height="800" loading="lazy" decoding="async">
+        <span class="mode__tag">Taktik</span>
+        <h3>BattleColor</h3>
+        <p>Zwei Mannschaften färben mit ihren Karts möglichst viele Felder in der eigenen Farbe ein. Wer den Überblick behält, schlägt die Schnellsten – ideal für gemischte Abteilungen.</p>
+      </article>
+      <article class="mode">
+        <img src="/img/battlesnake.webp" alt="BattleSnake: Lachender Fahrer im Kart, beleuchtet von der Projektion" width="768" height="384" loading="lazy" decoding="async">
+        <span class="mode__tag">Reaktion</span>
+        <h3>BattleSnake</h3>
+        <p>Snake in Hallengröße: Früchte sammeln, die eigene Schlange wachsen lassen und den anderen den Weg abschneiden. Wer das Handyspiel kennt, ist sofort drin.</p>
+      </article>
+      <article class="mode">
+        <img src="/img/battlevirus.webp" alt="BattleVirus: Spielerin feuert im Kart eine Rakete ab, ihr Team folgt ihr" width="1024" height="512" loading="lazy" decoding="async">
+        <span class="mode__tag">Teamwork</span>
+        <h3>BattleVirus</h3>
+        <p>Alle gegen ein wachsendes Virus, das sich nur als Team stoppen lässt. Wer nicht miteinander redet, verliert.</p>
+      </article>
+      <article class="mode">
+        <img src="/img/battlefoot.webp" alt="BattleFoot: Mehrere Karts spielen Fußball mit einem projizierten Ball" width="1200" height="800" loading="lazy" decoding="async">
+        <span class="mode__tag">Team vs. Team</span>
+        <h3>BattleFoot</h3>
+        <p>Fußball mit Karts, Team gegen Team – zum Beispiel Lager gegen Büro oder Standort gegen Standort.</p>
+      </article>
+      <article class="mode">
+        <img src="/img/battlepool.webp" alt="BattlePool: Spieler im Kart zielt auf eine riesige projizierte Kugel" width="1200" height="800" loading="lazy" decoding="async">
+        <span class="mode__tag">Präzision</span>
+        <h3>BattlePool</h3>
+        <p>Billard mit Karts: riesige Kugeln mit dem Kart einlochen.</p>
+      </article>
+    </div>
+    <p class="modes__note"><svg><use href="#i-star"/></svg><span>Wer einen Slot zuerst bucht, legt die Spielmodi fest. Ob euer Wunschtermin noch frei ist, seht ihr in der Buchung.</span></p>
+    <p class="lead modes__vor">Drei Formate, mit denen aus den Spielen ein Firmenevent mit Wertung wird:</p>
+    <div class="steps" style="margin-top:24px">
+      <article class="step">
+        <div class="step__icon"><svg><use href="#i-trophy"/></svg></div>
+        <h3>Das Standort-Duell</h3>
+        <p>Die Kolleginnen und Kollegen aus Ratingen fahren gegen die Niederlassung aus Düsseldorf, Essen oder Duisburg. Drei Spielmodi, die Punkte rechnet ihr zusammen. Der Pokal steht bis zur Revanche am Empfang der Sieger.</p>
+      </article>
+      <article class="step">
+        <div class="step__icon"><svg><use href="#i-kart"/></svg></div>
+        <h3>Gemischte Teams per Los</h3>
+        <p>Wer Abteilungen mischen will, lost die Mannschaften erst in der Halle aus. Im BattleColor oder BattleVirus müssen sich Leute absprechen, die sonst nur über Tickets und E-Mails miteinander zu tun haben.</p>
+      </article>
+      <article class="step">
+        <div class="step__icon"><svg><use href="#i-star"/></svg></div>
+        <h3>Die Quartals-Revanche</h3>
+        <p>Einmal pro Quartal derselbe Termin, dieselben Mannschaften, eine fortlaufende Tabelle im Pausenraum. Aus einem einzelnen Teamevent wird so eine Tradition, auf die sich das Team freut.</p>
+      </article>
+    </div>
+    <p class="notice"><svg><use href="#i-check"/></svg><span><strong>Kein Simulator, keine VR-Brille.</strong> Das Kart fährt wirklich. Ihr gebt Gas, bremst und lenkt selbst über die virtuelle Strecke – ganz ohne Schwindelgefühl.</span></p>
+  </div>
+</section>
+
+<!-- ================= ZEITPLAN BETRIEBSAUSFLUG ================= -->
+<section class="section section--alt" aria-labelledby="programm-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="programm-title">Betriebsausflug in Ratingen: <span class="hl">ein Beispiel für einen halben Tag.</span></h2>
+      <p class="lead">Ein Betriebsausflug muss kein ganzer Tag im Reisebus sein. So sieht ein Nachmittag für eine Gruppe mit 24 Personen aus, die in zwei Mannschaften im Wechsel fährt. Die Uhrzeiten sind ein Beispiel – freie Zeiten seht ihr in der Onlinebuchung.</p>
+    </div>
+    <ol class="zeitplan">
+      <li>
+        <span class="zeitplan__zeit">12:30 Uhr</span>
+        <div>
+          <h3>Gemeinsames Mittagessen</h3>
+          <p>Ihr startet in der Kantine oder in einem Restaurant in Ratingen. Wichtig für die Planung: Vor dem Fahren gilt 0,0 Promille, das Anstoßen kommt später.</p>
+        </div>
+      </li>
+      <li>
+        <span class="zeitplan__zeit">14:00 Uhr</span>
+        <div>
+          <h3>Ankommen, einchecken &amp; kurze Einweisung</h3>
+          <p>Ihr parkt kostenlos direkt vor der Halle. Jacken und Taschen bleiben in der Lounge, dann erklärt das Team in wenigen Minuten Kart und Spielregeln und ihr lost die Mannschaften aus.</p>
+        </div>
+      </li>
+      <li>
+        <span class="zeitplan__zeit">14:30 Uhr</span>
+        <div>
+          <h3>Drei Spiele im Wechsel</h3>
+          <p>Zwölf fahren, zwölf feuern hinter der Glasfront an, dann wird getauscht. Zum Einstieg ein BattleRace, danach BattleColor und zum Schluss BattleFoot als Finale.</p>
+        </div>
+      </li>
+      <li>
+        <span class="zeitplan__zeit">16:30 Uhr</span>
+        <div>
+          <h3>Siegerehrung &amp; Getränke in der Lounge</h3>
+          <p>Pokal übergeben, Gruppenfoto machen, eine Runde Kicker oder Airhockey spielen. Hier entstehen die Gespräche, für die der Ausflug eigentlich gedacht war.</p>
+        </div>
+      </li>
+      <li>
+        <span class="zeitplan__zeit">17:30 Uhr</span>
+        <div>
+          <h3>Feierabend – oder weiter zum Abendessen</h3>
+          <p>Wer nach Hause muss, ist pünktlich fertig. Alle anderen ziehen weiter in ein Restaurant in der Ratinger Innenstadt oder in die Düsseldorfer Altstadt.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= DIE HALLE (drei Fotokarten wie /ga/ratingen/) ================= -->
+<section class="section" aria-labelledby="location-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="location-title">Eventlocation in Ratingen? <span class="hl">Ehrlich gesagt: Programm statt Saal.</span></h2>
+      <p class="lead">Wer eine Eventlocation in Ratingen sucht, findet vor allem Säle, Höfe und Tagungsräume. Unsere Halle ist etwas anderes: eine Aktivität mit Lounge, eröffnet im Oktober 2026. Damit ihr richtig plant, hier die ehrliche Übersicht, was ihr bekommt und was nicht.</p>
+    </div>
+    <div class="halle">
+      <article class="card halle__punkt">
+        <img src="/img/ratingen-arena.webp" alt="Blick auf die projizierte Spielstrecke in der Halle in Ratingen-West" width="1200" height="800" loading="lazy" decoding="async">
+        <div class="halle__text">
+          <h3>Das Programm ist schon da</h3>
+          <p>Ihr müsst keinen Moderator, keine Technik und kein Spielmaterial buchen. Strecke, Karts und Wertung stehen bereit, die Platzierungen erscheinen nach jedem Spiel auf dem Bildschirm.</p>
+        </div>
+      </article>
+      <article class="card halle__punkt">
+        <img src="/img/ratingen-bar-glasfront.webp" alt="Bar und Lounge mit Blick durch die Glasfront auf die Strecke in der Halle in Ratingen" width="1200" height="800" loading="lazy" decoding="async">
+        <div class="halle__text">
+          <h3>Zuschauen kostet nichts</h3>
+          <p>Wer nicht fahren möchte oder kann, sitzt in der Lounge hinter der Glasfront und sieht die gesamte Strecke. So ist auch dabei, wer sonst bei sportlichen Teamevents absagt.</p>
+        </div>
+      </article>
+      <article class="card halle__punkt">
+        <img src="/img/ratingen-kicker.webp" alt="Kicker-Tisch in der Lounge der Halle in Ratingen für die Zeit zwischen den Rennen" width="1200" height="800" loading="lazy" decoding="async">
+        <div class="halle__text">
+          <h3>Lounge mit Bar, Kicker und Airhockey</h3>
+          <p>Vor und nach dem Rennen sitzt ihr zusammen. Es gibt kalte und heiße Getränke. Für ein gemeinsames Abendessen plant ihr danach am besten ein Restaurant ein.</p>
+        </div>
+      </article>
+    </div>
+    <ul class="info-list info-list--zwei">
+      <li>
+        <svg><use href="#i-eye"/></svg>
+        <div><h3>Was ihr nicht bekommt</h3><p>Einen Saal mit Bühne, ein Menü am Platz oder einen Tagungsraum mit Beamer. Wer Meeting und Teamevent verbinden will, legt den Arbeitsteil ins Büro und kommt für den aktiven Teil zu uns.</p></div>
+      </li>
+      <li>
+        <svg><use href="#i-cal"/></svg>
+        <div><h3>Die Halle für euch allein</h3><p>Für größere Firmengruppen ist die exklusive Nutzung auf Anfrage möglich. Nennt uns im Formular Teilnehmerzahl und Wunschtermin, wir melden uns innerhalb von 48 Stunden.</p></div>
+      </li>
+      <li>
+        <svg><use href="#i-shield"/></svg>
+        <div><h3>Kein Helm, kein Umziehen</h3><p>Die Karts fahren elektrisch, leise und ohne Abgase. Bürokleidung genügt, nur die Schuhe müssen fest und geschlossen sein. Mitfahren kann jeder ab 1,45 m Körpergröße.</p></div>
+      </li>
+      <li>
+        <svg><use href="#i-pin"/></svg>
+        <div><h3>Nicht nur für Firmen</h3><p>Wer privat nach Unternehmungen oder Indoor-Aktivitäten in Ratingen sucht, bucht dieselben Spiele einzeln. Ein <a href="/gutschein/">Gutschein</a> ist deshalb ein passendes Dankeschön für das Team – etwa als Preis für die Sieger.</p></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= PREISE + BEISPIELE + ANFRAGEFORMULAR (Aufbau wie /ga/ratingen/: links Preise, rechts Anfrage) ================= -->
+<section class="section section--alt" id="preise" aria-labelledby="preise-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="preise-title">Was kostet ein Teamevent in Ratingen <span class="hl">pro Person?</span></h2>
+      <p class="lead">Ihr zahlt pro Person und Spiel (15 Minuten inkl. kurzer Einweisung) – ein festes Paket braucht ihr nicht. Ab 20 Personen rechnet der Shop automatisch den Gruppentarif. Für große Teams oder eine Exklusivbuchung nutzt ihr direkt das Anfrageformular.</p>
+    </div>
+    <div class="pricing">
+      <div class="pricing__links">
+        <div class="card prices">
+          <h3>Preis pro Person (Standardtarif)</h3>
+          <ul class="price-list">
+            <li><span>1. Spiel (15 Min.)</span><b>22 €</b></li>
+            <li><span>2. Spiel <em class="save">+ Bonusrunde</em></span><b>20 €</b></li>
+            <li><span>Jedes weitere Spiel</span><b>17 €</b></li>
+          </ul>
+          <p class="prices__note">2 Spiele = 42 € p. P. (inkl. 1 Zusatzrunde BattleRace, wenn dieselben Spieler direkt nacheinander fahren). 3 Spiele = 59 € p. P. Ab 20 Personen gilt automatisch der Gruppentarif im Buchungsshop.</p>
+          <a class="btn btn--book btn--block js-book js-track" data-cta="preise_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1" style="margin-top:18px"><svg><use href="#i-cal"/></svg>Direkt online buchen</a>
+          <p class="prices__note" style="text-align:center"><a class="prices__link js-track" data-cta="preise_center" href="https://www.battlekart.com/de/duesseldorf-ratingen#practical-info">Alle aktuellen Tarife &amp; Öffnungszeiten auf battlekart.com</a></p>
+        </div>
+
+        <div class="card gruppen" aria-label="Beispielrechnungen für typische Firmenevents">
+          <h3>Firmenevent im Kart. <span class="hl">Drei Beispielrechnungen.</span></h3>
+          <ul class="gruppen__liste">
+            <li>
+              <b>After-Work (8 Personen · 2 Spiele)</b>
+              <p>Alle fahren gemeinsam in einem Slot · 42 € p. P. · 336 € gesamt · ca. 45–60 Min. Aufenthalt inkl. Einweisung.</p>
+              <a class="link js-book js-track" data-cta="beispiel_afterwork" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1">Jetzt buchen <svg><use href="#i-arrow"/></svg></a>
+            </li>
+            <li>
+              <b>Abteilung (12 Personen · 3 Spiele)</b>
+              <p>Standort-Duell mit drei Spielmodi · 59 € p. P. · 708 € gesamt · ca. 75–90 Min. inkl. kurzer Pause &amp; Siegerehrung.</p>
+              <a class="link js-book js-track" data-cta="beispiel_abteilung" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1">Jetzt buchen <svg><use href="#i-arrow"/></svg></a>
+            </li>
+            <li>
+              <b>Betriebsausflug (20+ Personen)</b>
+              <p>Wechsel-Rennen in mehreren Gruppen, automatischer Gruppentarif im Shop oder die Halle exklusiv auf Anfrage.</p>
+              <a class="link js-track" data-cta="beispiel_gross" href="#anfrage">Angebot anfragen <svg><use href="#i-arrow"/></svg></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Direktes Anfrageformular für Gruppen (Versand über Resend via /api/anfrage) -->
+      <form class="card anfrage" id="anfrage" data-seite="teamevent-ratingen" aria-labelledby="anfrage-title" action="mailto:info@duesseldorf-ratingen.battlekart.com?subject=Teamevent-Anfrage%20BattleKart%20Ratingen" method="post" enctype="text/plain">
+        <h3 id="anfrage-title">Firmenevent oder Exklusivbuchung anfragen</h3>
+        <p class="anfrage__intro">Ihr plant einen Betriebsausflug, eine Weihnachtsfeier oder wollt die Halle für euch allein? Schickt uns kurz die Eckdaten – wir melden uns innerhalb von 48 Stunden.</p>
+        <div class="anfrage__felder">
+          <label class="feld feld--breit"><span>E-Mail</span><input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+          <label class="feld"><span>Anzahl Spieler</span><input name="spieler" type="number" inputmode="numeric" min="1" max="500" step="1" placeholder="z. B. 10" required></label>
+          <label class="feld"><span>Runden pro Spieler</span><select name="runden" required><option value="1">1 Runde (15 Min.)</option><option value="2" selected>2 Runden (30 Min.)</option><option value="3">3 Runden (45 Min.)</option><option value="4">4 Runden (60 Min.)</option><option value="5">5 Runden (75 Min.)</option><option value="6">6 Runden (90 Min.)</option></select></label>
+          <label class="feld"><span>Wunschdatum</span><input name="datum" type="date" required></label>
+          <label class="feld"><span>Startzeit</span><select name="start" required><option value="10:00">10:00 Uhr</option><option value="10:30">10:30 Uhr</option><option value="11:00">11:00 Uhr</option><option value="11:30">11:30 Uhr</option><option value="12:00">12:00 Uhr</option><option value="12:30">12:30 Uhr</option><option value="13:00">13:00 Uhr</option><option value="13:30">13:30 Uhr</option><option value="14:00">14:00 Uhr</option><option value="14:30">14:30 Uhr</option><option value="15:00">15:00 Uhr</option><option value="15:30">15:30 Uhr</option><option value="16:00" selected>16:00 Uhr</option><option value="16:30">16:30 Uhr</option><option value="17:00">17:00 Uhr</option><option value="17:30">17:30 Uhr</option><option value="18:00">18:00 Uhr</option><option value="18:30">18:30 Uhr</option><option value="19:00">19:00 Uhr</option><option value="19:30">19:30 Uhr</option><option value="20:00">20:00 Uhr</option><option value="20:30">20:30 Uhr</option><option value="21:00">21:00 Uhr</option><option value="21:30">21:30 Uhr</option></select></label>
+        </div>
+        <div class="anfrage__falle" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <p class="anfrage__fehler" id="anfrage-fehler" role="alert" hidden></p>
+        <button class="btn btn--block btn--book js-track" data-cta="anfrage_senden" type="submit"><svg><use href="#i-arrow"/></svg><span>Anfrage senden</span></button>
+        <p class="anfrage__hinweis">Wir nutzen eure Angaben nur für die Antwort auf eure Anfrage. Mehr dazu im <a href="/datenschutz/#anfrageformular">Datenschutz</a>.</p>
+      </form>
+    </div>
+
+    <dialog class="danke" id="anfrage-danke" aria-labelledby="danke-title">
+      <h3 id="danke-title">Anfrage ist raus!</h3>
+      <p id="danke-text">Danke für eure Anfrage. Wir melden uns innerhalb von 48 Stunden bei euch.</p>
+      <p class="danke__mail" id="danke-mail" hidden><a class="btn btn--ghost" id="danke-mail-link" href="mailto:info@duesseldorf-ratingen.battlekart.com">Mailprogramm öffnen</a></p>
+      <p class="danke__zusatz">Bis dahin: schon mal überlegen, wer gegen die Geschäftsführung antritt.</p>
+      <form method="dialog"><button class="btn btn--book" type="submit">Alles klar</button></form>
+    </dialog>
+  </div>
+</section>
+
+<!-- ================= ANFAHRT (Grafik + Fahrzeiten + Adresse wie /ga/ratingen/) ================= -->
+<section class="section" id="anfahrt" aria-labelledby="ort-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="ort-title">In Ratingen, östlich des Rheins – <span class="hl">schnell aus Düsseldorf, Essen &amp; Duisburg.</span></h2>
+      <p class="lead">Die Halle liegt in Ratingen-West, nah an A3, A44 und A52. Für Firmen aus Ratingen ist das ein Weg innerhalb der Stadt. Kolleginnen und Kollegen von anderen Standorten kommen aus der Düsseldorfer Innenstadt in rund 15 Minuten, aus Essen und Duisburg in etwa 20 Minuten. Kostenlose Parkplätze liegen direkt vor der Halle.</p>
+    </div>
+    <div class="anfahrt">
+      <!-- Vereinfachte Grafik, keine echte Karte: Lage nach Koordinaten, Rheinverlauf geglättet (Vorlage: ga/ratingen, hier näher herangezogen).
+           Beschriftung über aria-label statt Titel-Element: bauen.mjs entfernt Titel-Elemente aus dem Inhalt. -->
+      <figure class="card karte">
+        <svg viewBox="0 0 360 300" role="img" aria-label="Schematische Karte: Lage der Halle in Ratingen zu Düsseldorf, Duisburg, Mülheim, Essen und Wuppertal, mit Fahrzeiten.">
+          <rect class="karte__land" x="0" y="0" width="360" height="300" rx="12"/>
+          <path class="karte__links" d="M0 0 H75.5 L81.2 40.5 L86.3 72.9 L71.1 119.4 L89.4 169.2 L91.5 210 L102.5 229 L91.5 248 L130.9 279.6 L152.6 300 H0 Z"/>
+          <text class="karte__links-name" x="8" y="285">linke Rheinseite</text>
+          <path class="karte__rhein" d="M75.5 0 L81.2 40.5 L86.3 72.9 L71.1 119.4 L89.4 169.2 L91.5 210 L102.5 229 L91.5 248 L130.9 279.6 L152.6 300"/>
+          <text class="karte__rhein-name" transform="translate(60 152) rotate(-90)">Rhein</text>
+          <!-- Verbindungen zur Halle -->
+          <line class="karte__linie" x1="116.8" y1="234" x2="140" y2="165"/>
+          <line class="karte__linie" x1="105.3" y1="58" x2="140" y2="165"/>
+          <line class="karte__linie" x1="163" y1="63" x2="140" y2="165"/>
+          <line class="karte__linie" x1="231.2" y1="39.7" x2="140" y2="165"/>
+          <line class="karte__linie" x1="303.2" y1="205.5" x2="140" y2="165"/>
+          <!-- Städte -->
+          <circle class="karte__stadt" cx="116.8" cy="234" r="4.5"/>
+          <text class="karte__name" x="126" y="247">Düsseldorf</text>
+          <text class="karte__zeit" x="126" y="260">Altstadt ca. 15–20 Min.</text>
+          <circle class="karte__stadt" cx="105.3" cy="58" r="4.5"/>
+          <text class="karte__name" x="91" y="34">Duisburg</text>
+          <text class="karte__zeit" x="91" y="47">ca. 20 Min.</text>
+          <circle class="karte__stadt" cx="163" cy="63" r="4.5"/>
+          <text class="karte__name" x="157" y="36">Mülheim</text>
+          <text class="karte__zeit" x="157" y="49">ca. 15 Min.</text>
+          <circle class="karte__stadt" cx="231.2" cy="39.7" r="4.5"/>
+          <text class="karte__name" x="241" y="37">Essen</text>
+          <text class="karte__zeit" x="241" y="50">ca. 20 Min.</text>
+          <circle class="karte__stadt" cx="303.2" cy="205.5" r="4.5"/>
+          <text class="karte__name" x="303.2" y="226" text-anchor="middle">Wuppertal</text>
+          <text class="karte__zeit" x="303.2" y="239" text-anchor="middle">ca. 25 Min.</text>
+          <!-- Halle -->
+          <circle class="karte__ziel-ring" cx="140" cy="165" r="15"/>
+          <circle class="karte__ziel" cx="140" cy="165" r="8"/>
+          <text class="karte__ziel-name" x="166" y="156">BattleKart Ratingen</text>
+        </svg>
+      </figure>
+      <div>
+        <ul class="fahrzeiten" aria-label="Ungefähre Fahrzeiten mit dem Auto oder Taxi">
+          <li><b>Düsseldorf Flughafen</b><span>ca. 10 Min.</span></li>
+          <li><b>Düsseldorf Altstadt</b><span>ca. 15–20 Min.</span></li>
+          <li><b>Mülheim an der Ruhr</b><span>ca. 15 Min.</span></li>
+          <li><b>Essen (über A52)</b><span>ca. 20 Min.</span></li>
+          <li><b>Duisburg</b><span>ca. 20 Min.</span></li>
+          <li><b>Wuppertal</b><span>ca. 25 Min.</span></li>
+        </ul>
+        <p class="fahrzeiten__hinweis">Mit dem Auto oder Taxi, ungefähr und ohne Stau.</p>
+        <div class="card map-card">
+          <address>
+            <b>BattleKart Düsseldorf-Ratingen</b>
+            Halskestraße 18<br>40880 Ratingen
+          </address>
+          <p class="meta"><svg width="18" height="18" style="vertical-align:-3px"><use href="#i-car"/></svg> Gratis parken direkt vor der Halle.</p>
+          <p class="meta">Fragen zum Firmenevent? <a class="js-track" data-cta="ort_phone" href="tel:+492102445500">02102&nbsp;445500</a> oder <a href="mailto:info@duesseldorf-ratingen.battlekart.com">info@duesseldorf-ratingen.battlekart.com</a></p>
+          <div class="row">
+            <a class="btn btn--ghost js-track" data-cta="ort_route" href="https://www.google.com/maps/dir/?api=1&amp;destination=51.305046,6.836556" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Route planen</a>
+            <a class="btn btn--book js-book js-track" data-cta="ort_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1"><svg><use href="#i-cal"/></svg>Slot buchen</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="anfahrt__text">
+      <p>Die Halle wurde im Oktober 2026 neu eröffnet. Kostenlose Parkplätze stehen direkt vor der Tür. Kommt ihr ohne Auto, erreicht ihr uns per Taxi oder Uber ab der Altstadt oder über die S-Bahn-Haltestelle Ratingen Ost bzw. Ratingen West plus kurze Bus- oder Taxifahrt.</p>
+      <p>Alle Details zum Center, zu Öffnungszeiten und freien Slots stehen bei <a href="https://www.battlekart.com/de/duesseldorf-ratingen">BattleKart Düsseldorf-Ratingen</a> auf battlekart.com.</p>
+    </div>
+  </div>
+</section>
+
+<bk-vertrauen stimmen="team"></bk-vertrauen>
+
+<!-- ================= FRAGEN ================= -->
+<section class="section" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="section__head section__head--center">
+      <h2 id="faq-title">Häufige Fragen zum Teamevent in Ratingen</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Wo kann man in Ratingen ein Teamevent machen?</summary>
+        <p>In Ratingen gibt es Angebote im Grünen, Kreativ-Workshops und Agenturen, die mit ihrem Programm zu euch kommen. Wer etwas Wetterfestes ohne lange Planung sucht, fährt bei BattleKart Düsseldorf-Ratingen in Ratingen-West: ein Videospiel mit echten Elektro-Karts, komplett in der Halle und online buchbar.</p>
+      </details>
+      <details>
+        <summary>Was kostet ein Teamevent in Ratingen pro Person?</summary>
+        <p>Das erste Spiel (15 Minuten inkl. kurzer Einweisung) kostet 22 € pro Person, das zweite 20 € (42 € für zwei Spiele inkl. Bonusrunde BattleRace) und jedes weitere 17 € (59 € für drei Spiele). Ab 20 Personen berechnet der Shop automatisch den Gruppentarif.</p>
+      </details>
+      <details>
+        <summary>Für wie viele Personen eignet sich das Firmenevent?</summary>
+        <p>Bis zu 12 Spieler fahren gleichzeitig auf der Strecke. Größere Teams verteilen sich auf mehrere Spiele im Wechsel, so nehmen auch über 100 Personen teil. Die exklusive Nutzung der Halle fragt ihr über das Anfrageformular oder telefonisch unter 02102 445500 an.</p>
+      </details>
+      <details>
+        <summary>Wie lange dauert ein Teamevent bei euch?</summary>
+        <p>Ein Spiel dauert 15 Minuten inklusive kurzer Einweisung. Für ein kleines Team mit zwei bis drei Spielen reichen 60 bis 90 Minuten samt Getränk danach. Bei größeren Gruppen im Wechsel plant ihr am besten zwei bis drei Stunden ein.</p>
+      </details>
+      <details>
+        <summary>Eignet sich die Halle für einen Betriebsausflug in Ratingen?</summary>
+        <p>Ja. Der Ausflug ist wetterfest, für alle Fitness-Stufen machbar und lässt sich mit einem Mittag- oder Abendessen in Ratingen verbinden. Für Gruppen ab 20 Personen empfehlen wir eine Anfrage über das Formular, damit die Zeiten für alle Mannschaften zusammenpassen.</p>
+      </details>
+      <details>
+        <summary>Können wir unsere Weihnachtsfeier in Ratingen bei euch feiern?</summary>
+        <p>Ja, als Programmpunkt vor dem Essen. Ihr fahrt am Nachmittag oder frühen Abend gegeneinander, stoßt in der Lounge an und zieht danach in ein Restaurant weiter. Für Termine im November und Dezember empfehlen wir eine frühe Anfrage über das Formular.</p>
+      </details>
+      <details>
+        <summary>Ist die Halle eine Eventlocation, die man mieten kann?</summary>
+        <p>Die exklusive Nutzung der Halle ist auf Anfrage möglich. Einen klassischen Saal mit Bühne oder Tagungsraum gibt es nicht: Ihr bucht das Programm auf der Strecke und nutzt die Lounge mit Bar, Kicker und Airhockey.</p>
+      </details>
+      <details>
+        <summary>Müssen alle mitfahren?</summary>
+        <p>Nein. Wer nicht fahren möchte oder kann, schaut kostenlos aus der Lounge hinter der Glasfront zu. Schwangere können aus Sicherheitsgründen nicht selbst fahren, sind als Zuschauerinnen aber willkommen. Zum Fahren zählt nur die Körpergröße von mindestens 1,45 m.</p>
+      </details>
+      <details>
+        <summary>Braucht jemand Erfahrung, einen Führerschein oder besondere Kleidung?</summary>
+        <p>Nein. Die Steuerung ist einfach und wird vor dem Start kurz erklärt. Einen Helm braucht ihr nicht, normale Bürokleidung und feste, geschlossene Schuhe genügen.</p>
+      </details>
+      <details>
+        <summary>Gibt es vor Ort Getränke, und dürfen wir anstoßen?</summary>
+        <p>In der Lounge mit Blick auf die Strecke gibt es kalte und heiße Getränke. Vor und während der Fahrt gilt 0,0 Promille. Nach dem letzten Rennen könnt ihr in der Lounge anstoßen.</p>
+      </details>
+      <details>
+        <summary>Bekommen wir eine Rechnung auf den Firmennamen?</summary>
+        <p>Ja, für Firmen gibt es eine Rechnung mit ausgewiesener Umsatzsteuer auf den Firmennamen. Kleine Teams buchen direkt online, größere Gruppen und Exklusivbuchungen klärt ihr am einfachsten über das Anfrageformular.</p>
+      </details>
+      <details>
+        <summary>Wie kommen wir zur Halle, und wo parken wir?</summary>
+        <p>Die Halle liegt in der Halskestraße 18 in Ratingen-West, nah an A3, A44 und A52. Kostenlose Parkplätze stehen direkt vor der Halle. Aus der Düsseldorfer Innenstadt sind es rund 15 Minuten, aus Essen und Duisburg etwa 20 Minuten.</p>
+      </details>
+      <details>
+        <summary>Wie früh sollten wir anfragen?</summary>
+        <p>Je größer die Gruppe, desto früher. Kleine Teams sehen freie Zeiten direkt in der Onlinebuchung. Auf Anfragen für große Gruppen oder die exklusive Nutzung antworten wir innerhalb von 48 Stunden.</p>
+      </details>
+    </div>
+    <p class="book-hint" style="text-align:center">Weitere Antworten stehen in den <a href="https://www.battlekart.com/de/duesseldorf-ratingen#faqs">Fragen und Antworten auf der Center-Seite</a> oder im <a href="/ratgeber/vor-dem-ersten-rennen/">Ratgeber vor dem ersten Rennen</a>.</p>
+  </div>
+</section>
+
+<!-- ================= WEITERE ANLÄSSE ================= -->
+<section class="section section--alt" aria-labelledby="mehr-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="mehr-title">Auch für</h2>
+      <p class="lead">Alle Anlässe und Spielmodi im Überblick findet ihr auf der <a href="/">Startseite</a>.</p>
+    </div>
+    <div class="occasions occasions--more">
+      <article class="card occ">
+        <h3>Teamevent Düsseldorf</h3>
+        <p>Firmenevent, Teambuilding oder Kunden-Event für Teams aus Düsseldorf, mit allen Infos für HR und Assistenz.</p>
+        <a class="link" href="/teamevent/">Teamevent planen <svg><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card occ">
+        <h3>Geburtstag</h3>
+        <p>Vom 18. bis zum runden Geburtstag: Das Geburtstagskind wählt die Spielmodi.</p>
+        <a class="link" href="/geburtstag/">Geburtstag feiern <svg><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card occ">
+        <h3>Junggesellenabschied</h3>
+        <p>Der JGA als Battle: Trauzeugen gegen Bräutigam, Brautcrew gegen Braut.</p>
+        <a class="link" href="/jga/">JGA planen <svg><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card occ">
+        <h3>Gutschein</h3>
+        <p>Als Prämie oder Dankeschön fürs Team: sofort als PDF per E-Mail, Betrag frei wählbar.</p>
+        <a class="link" href="/gutschein/">Gutschein verschenken <svg><use href="#i-arrow"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABSCHLUSS (Panorama der Halle als Hintergrund wie /ga/ratingen/) =================
+     Öffnungszeiten stehen bewusst nicht als Text hier: Sie kommen aus dem Gerüst (js/infos.js). -->
+<section class="section final final--halle" aria-labelledby="final-title">
+  <picture class="final__bild">
+    <source media="(max-width: 720px)" srcset="/img/ratingen-halle-panorama-mobil.webp" width="750" height="1000">
+    <img src="/img/ratingen-halle-panorama.webp" alt="Panoramablick in die BattleKart-Halle in Ratingen" width="1800" height="634" loading="lazy" decoding="async">
+  </picture>
+  <div class="wrap">
+    <h2 id="final-title">Teamevent in Ratingen? <span class="hl">Dann fehlt nur noch der Termin.</span></h2>
+    <p class="lead">Sichert euch den Slot für euer Firmenevent in der Halle in Ratingen-West – direkt online oder als Anfrage für große Teams und Exklusivbuchungen.</p>
+    <div class="final__knoepfe">
+      <a class="btn btn--book js-book js-track" data-cta="final_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1"><svg><use href="#i-cal"/></svg>Jetzt buchen</a>
+      <a class="btn btn--ghost js-track" data-cta="final_anfrage" href="#anfrage">Firmenevent anfragen</a>
+    </div>
+    <div class="kontakt-zeile">
+      <p>BattleKart Düsseldorf-Ratingen · Halskestraße 18, 40880 Ratingen · <a class="js-track" data-cta="final_phone" href="tel:+492102445500">02102&nbsp;445500</a></p>
+      <div class="row">
+        <a class="btn btn--ghost js-track" data-cta="final_route" href="https://www.google.com/maps/dir/?api=1&amp;destination=51.305046,6.836556" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Route planen</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Wo kann man in Ratingen ein Teamevent machen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In Ratingen gibt es Angebote im Grünen, Kreativ-Workshops und Agenturen, die mit ihrem Programm zu euch kommen. Wer etwas Wetterfestes ohne lange Planung sucht, fährt bei BattleKart Düsseldorf-Ratingen in Ratingen-West: ein Videospiel mit echten Elektro-Karts, komplett in der Halle und online buchbar."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was kostet ein Teamevent in Ratingen pro Person?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Das erste Spiel (15 Minuten inkl. kurzer Einweisung) kostet 22 € pro Person, das zweite 20 € (42 € für zwei Spiele inkl. Bonusrunde BattleRace) und jedes weitere 17 € (59 € für drei Spiele). Ab 20 Personen berechnet der Shop automatisch den Gruppentarif."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Für wie viele Personen eignet sich das Firmenevent?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bis zu 12 Spieler fahren gleichzeitig auf der Strecke. Größere Teams verteilen sich auf mehrere Spiele im Wechsel, so nehmen auch über 100 Personen teil. Die exklusive Nutzung der Halle fragt ihr über das Anfrageformular oder telefonisch unter 02102 445500 an."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie lange dauert ein Teamevent bei euch?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ein Spiel dauert 15 Minuten inklusive kurzer Einweisung. Für ein kleines Team mit zwei bis drei Spielen reichen 60 bis 90 Minuten samt Getränk danach. Bei größeren Gruppen im Wechsel plant ihr am besten zwei bis drei Stunden ein."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Eignet sich die Halle für einen Betriebsausflug in Ratingen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Der Ausflug ist wetterfest, für alle Fitness-Stufen machbar und lässt sich mit einem Mittag- oder Abendessen in Ratingen verbinden. Für Gruppen ab 20 Personen empfehlen wir eine Anfrage über das Formular, damit die Zeiten für alle Mannschaften zusammenpassen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Können wir unsere Weihnachtsfeier in Ratingen bei euch feiern?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja, als Programmpunkt vor dem Essen. Ihr fahrt am Nachmittag oder frühen Abend gegeneinander, stoßt in der Lounge an und zieht danach in ein Restaurant weiter. Für Termine im November und Dezember empfehlen wir eine frühe Anfrage über das Formular."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ist die Halle eine Eventlocation, die man mieten kann?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Die exklusive Nutzung der Halle ist auf Anfrage möglich. Einen klassischen Saal mit Bühne oder Tagungsraum gibt es nicht: Ihr bucht das Programm auf der Strecke und nutzt die Lounge mit Bar, Kicker und Airhockey."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Müssen alle mitfahren?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Wer nicht fahren möchte oder kann, schaut kostenlos aus der Lounge hinter der Glasfront zu. Schwangere können aus Sicherheitsgründen nicht selbst fahren, sind als Zuschauerinnen aber willkommen. Zum Fahren zählt nur die Körpergröße von mindestens 1,45 m."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Braucht jemand Erfahrung, einen Führerschein oder besondere Kleidung?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Die Steuerung ist einfach und wird vor dem Start kurz erklärt. Einen Helm braucht ihr nicht, normale Bürokleidung und feste, geschlossene Schuhe genügen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Gibt es vor Ort Getränke, und dürfen wir anstoßen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In der Lounge mit Blick auf die Strecke gibt es kalte und heiße Getränke. Vor und während der Fahrt gilt 0,0 Promille. Nach dem letzten Rennen könnt ihr in der Lounge anstoßen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bekommen wir eine Rechnung auf den Firmennamen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja, für Firmen gibt es eine Rechnung mit ausgewiesener Umsatzsteuer auf den Firmennamen. Kleine Teams buchen direkt online, größere Gruppen und Exklusivbuchungen klärt ihr am einfachsten über das Anfrageformular."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie kommen wir zur Halle, und wo parken wir?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Die Halle liegt in der Halskestraße 18 in Ratingen-West, nah an A3, A44 und A52. Kostenlose Parkplätze stehen direkt vor der Halle. Aus der Düsseldorfer Innenstadt sind es rund 15 Minuten, aus Essen und Duisburg etwa 20 Minuten."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie früh sollten wir anfragen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Je größer die Gruppe, desto früher. Kleine Teams sehen freie Zeiten direkt in der Onlinebuchung. Auf Anfragen für große Gruppen oder die exklusive Nutzung antworten wir innerhalb von 48 Stunden."
+      }
+    }
+  ]
+}
+</script>
+</main>
