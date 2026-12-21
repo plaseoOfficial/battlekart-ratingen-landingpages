@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kart-Gutschein verschenken | BattleKart Düsseldorf-Ratingen</title>
-<meta name="description" content="Gutschein fürs Kartfahren bei BattleKart Düsseldorf-Ratingen: Betrag frei wählen, sofort als PDF per E-Mail, mit persönlicher Nachricht.">
+<title>Gutschein Kartfahren: sofort als PDF verschenken | BattleKart</title>
+<meta name="description" content="Gutschein zum Kartfahren verschenken: Betrag frei wählen, sofort als PDF per E-Mail, mit persönlichem Gruß. Einlösbar in der Halle in Ratingen-West.">
 <!-- SEO-Seite Gutschein (Karte »Gutschein« MO-12 in »Arbeit«, Stand 11.11.2026). Wird indexiert. Die Ads-Fassung liegt unter /ga/gutscheine/ (noindex). -->
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://battlekart-ratingen.de/gutschein/">
 <meta name="theme-color" content="#0D0A18">
 <link rel="icon" type="image/png" href="/img/logo-bk.png">
-<meta property="og:title" content="Kart-Gutschein verschenken | BattleKart Düsseldorf-Ratingen">
+<meta property="og:title" content="Gutschein Kartfahren: sofort als PDF verschenken | BattleKart">
 <meta property="og:description" content="Echte E-Karts in einer virtuellen Spielwelt. Betrag frei wählen, sofort als PDF per E-Mail.">
 <meta property="og:url" content="https://battlekart-ratingen.de/gutschein/">
 <meta property="og:image" content="https://battlekart-ratingen.de/img/battlekart-strecke.webp">
@@ -82,10 +82,34 @@
   },
   {
    "@type": "Question",
-   "name": "Wo kann ich den Gutschein einlösen? Auch in Neuss?",
+   "name": "Wie viel Guthaben brauche ich für eine Gruppe?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Nur bei BattleKart Düsseldorf-Ratingen, Halskestraße 18 in Ratingen. In Neuss und anderen Centern gilt er nicht."
+    "text": "Rechne pro Person: ein Spiel 22 €, zwei Spiele 42 €, drei Spiele 59 €. Für vier Erwachsene mit je zwei Spielen sind das 168 €. Der Rechner auf dieser Seite rechnet es für bis zu 12 Personen aus."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Gibt es eine Vorlage zum Ausdrucken oder Basteln?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Eine Vorlage brauchst du nicht. Der Gutschein kommt als fertiges PDF mit deinem persönlichen Gruß. Du kannst ihn ausdrucken und zum Beispiel in eine Karte oder ein Spielzeugauto legen."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Eignet sich der Gutschein als Last-minute-Geschenk?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. Du kaufst online und hast das PDF sofort nach dem Kauf im Postfach. Auf eine Lieferung musst du nicht warten."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wo kann ich den Gutschein einlösen? Gilt er auch in anderen Centern?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nur bei BattleKart Düsseldorf-Ratingen, Halskestraße 18 in Ratingen. In anderen BattleKart-Centern gilt er nicht."
    }
   },
   {
@@ -101,7 +125,7 @@
    "name": "Wer darf fahren?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Jeder ab 1,45 m Körpergröße. Ein Mindestalter gibt es nicht, Führerschein oder Erfahrung braucht man auch nicht."
+    "text": "Jeder ab 1,45 m Körpergröße. Es zählt nur die Körpergröße, Führerschein oder Erfahrung braucht man nicht."
    }
   },
   {
@@ -607,6 +631,45 @@ section { position: relative; }
 /* SEO-Seite: H1 ist länger als auf den Ads-Seiten */
 .hero h1 { font-size: clamp(2.3rem, 4.6vw, 3.6rem); max-width: 15ch; }
 @media (max-width: 420px) { .btn--book:not(.btn--sm) { font-size: 1.3rem; } .bookbar .btn { font-size: 1.1rem; } .header .btn--book.btn--sm { font-size: 1rem; padding: 2px 16px 0; } }
+
+/* ---------- Ausbau 21.12.2026: Fließtext, Betragstabelle, Fotos, Abschluss ---------- */
+.hero__hint a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.prose { max-width: 780px; margin-top: clamp(28px, 4vw, 44px); }
+.prose h3 { font-family: var(--font-body); font-weight: 800; font-size: 1.2rem; line-height: 1.3; margin-top: 26px; }
+.prose h3:first-child { margin-top: 0; }
+.prose p { margin-top: 10px; color: var(--muted); }
+.prose ul { margin: 12px 0 0; padding-left: 20px; color: var(--muted); display: grid; gap: 8px; }
+.prose strong { color: var(--text); }
+.prose a:not(.btn) { color: var(--orange-hi); font-weight: 700; }
+.prose .btn { margin-top: 10px; }
+.betrag { margin-top: clamp(28px, 4vw, 44px); }
+.betrag h3 { font-size: 1.7rem; }
+.betrag > p { margin-top: 10px; color: var(--muted); max-width: 780px; }
+.betrag__rahmen { margin-top: 18px; overflow-x: auto; border-radius: var(--radius-sm); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.betrag table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: .98rem; }
+.betrag th, .betrag td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--line); }
+.betrag thead th { font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.betrag tbody th { font-weight: 700; }
+.betrag tbody td { color: var(--muted); white-space: nowrap; }
+.betrag tbody td:last-child { font-family: var(--font-display); font-size: 1.35rem; color: var(--text); }
+.betrag tbody tr:last-child th, .betrag tbody tr:last-child td { border-bottom: 0; }
+.betrag .betrag__tipp { color: var(--text); }
+.ueberreichen { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(20px, 4vw, 48px); align-items: center; margin-top: clamp(28px, 4vw, 44px); }
+.ueberreichen img { width: 100%; height: auto; max-width: 300px; margin: 0 auto; }
+.ueberreichen .prose { margin-top: 0; }
+.fotos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 0; }
+.fotos figure { margin: 0; border-radius: var(--radius); overflow: hidden; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.fotos img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.fotos figcaption { padding: 12px 16px 14px; color: var(--muted); font-size: .92rem; }
+.final { position: relative; }
+.final .wrap { display: block; }
+.final__mehr { margin-top: 18px; color: var(--muted); }
+.final__mehr a { color: var(--text); font-weight: 700; }
+@media (max-width: 720px) {
+  .ueberreichen { grid-template-columns: minmax(0, 1fr); }
+  .ueberreichen img { max-width: 200px; }
+  .fotos { grid-template-columns: minmax(0, 1fr); }
+}
 </style>
 <!-- Menü (Kopfzeile wie battlekart.com, Fuß mit den eigenen Seiten), gemeinsam mit dem Gerüst der anderen Seiten -->
 <link rel="stylesheet" href="/css/nav.css">
@@ -675,7 +738,7 @@ section { position: relative; }
   </div>
   <div class="wrap">
     <div class="hero__content">
-      <h1 id="hero-title"><span id="h1-a">Gutschein fürs Kartfahren</span> <span class="hl" id="h1-b">bei BattleKart Düsseldorf-Ratingen</span></h1>
+      <h1 id="hero-title"><span id="h1-a">Gutschein zum Kartfahren:</span> <span class="hl" id="h1-b">sofort als PDF verschenken</span></h1>
       <p class="hero__sub" id="hero-sub">Verschenk das Videospiel, in dem man selbst fährt: echte Elektro-Karts in einer virtuellen Spielwelt, direkt bei Düsseldorf. Betrag frei wählen, der Gutschein kommt sofort als PDF per E-Mail.</p>
 
       <p class="hero__meta"><b>1 Spiel 22 €</b> <span>pro Person</span> · <span>Betrag frei wählbar</span></p>
@@ -686,7 +749,7 @@ section { position: relative; }
         </a>
         <a class="hero__link js-track" data-cta="hero_calc" href="#preise">Preise ansehen</a>
       </div>
-      <p class="hero__hint">Gilt bei BattleKart Düsseldorf-Ratingen, Halskestraße 18 in Ratingen.</p>
+      <p class="hero__hint">Einlösbar bei <a href="https://www.battlekart.com/de/duesseldorf-ratingen">BattleKart Düsseldorf-Ratingen</a>, Halskestraße 18 in Ratingen.</p>
     </div>
   </div>
 </section>
@@ -708,7 +771,7 @@ section { position: relative; }
       <li><b>Sofort</b><span>als PDF per E-Mail</span></li>
       <li><b>Frei</b><span>wählbarer Betrag</span></li>
       <li><b>80 Zeichen</b><span>für deinen persönlichen Gruß</span></li>
-      <li><b>ab 1,45 m</b><span>Körpergröße, kein Mindestalter</span></li>
+      <li><b>ab 1,45 m</b><span>Körpergröße, mehr zählt nicht</span></li>
       <li><b>0</b><span>Führerschein oder Erfahrung nötig</span></li>
     </ul>
   </div>
@@ -766,6 +829,11 @@ section { position: relative; }
       </article>
     </div>
     <p class="notice"><svg><use href="#i-eye"/></svg><span><strong>Kein Simulator, keine VR-Brille.</strong> Das Kart fährt wirklich – man gibt Gas, bremst und lenkt selbst über die virtuelle Rennstrecke.</span></p>
+    <div class="prose">
+      <h3>Was hinter dem Gutschein zum Kartfahren steckt</h3>
+      <p>Ein Gutschein zum Kartfahren bedeutet hier nicht ein paar schnelle Runden im Kreis. Der Beschenkte sitzt in einem echten Elektro-Kart und fährt durch eine Spielwelt, die auf den Hallenboden projiziert wird: Er sammelt Extras ein, schießt Raketen ab, weicht Ölflecken aus, und am Ende steht fest, wer gewonnen hat. Sieben Spielmodi stehen zur Wahl, vom Rennen BattleRace bis zum Kart-Fußball BattleFoot.</p>
+      <p>Deshalb passt der Kart-Gutschein auch für Menschen, die mit Motorsport wenig anfangen können. Es gewinnt nicht automatisch, wer am schnellsten fährt, sondern wer seine Extras im richtigen Moment einsetzt. Vorkenntnisse braucht niemand: Vor dem ersten Spiel gibt es eine kurze Einweisung, dann geht es los.</p>
+    </div>
   </div>
 </section>
 
@@ -834,6 +902,27 @@ section { position: relative; }
         <p class="calc__more">Den Betrag gibst du im Shop selbst ein.</p>
       </div>
     </div>
+
+    <div class="betrag">
+      <h3>Welcher Betrag passt zu welchem Geschenk?</h3>
+      <p>Der Gutschein ist ein Wertgutschein: Du legst im Shop einen Betrag fest, keine feste Zahl an Spielen. Diese Beispiele für Erwachsene helfen beim Rechnen. Das erste Spiel kostet 22&nbsp;€, das zweite 20&nbsp;€ und jedes weitere 17&nbsp;€ pro Person.</p>
+      <div class="betrag__rahmen">
+        <table>
+          <thead>
+            <tr><th scope="col">Geschenk</th><th scope="col">So rechnest du</th><th scope="col">Betrag</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Zum Reinschnuppern: 1 Person, 1 Spiel</th><td>22&nbsp;€</td><td>22&nbsp;€</td></tr>
+            <tr><th scope="row">Der Klassiker: 1 Person, 2 Spiele</th><td>22&nbsp;€ + 20&nbsp;€</td><td>42&nbsp;€</td></tr>
+            <tr><th scope="row">Ausgiebig: 1 Person, 3 Spiele</th><td>22&nbsp;€ + 20&nbsp;€ + 17&nbsp;€</td><td>59&nbsp;€</td></tr>
+            <tr><th scope="row">Für zwei: 2 Personen, je 2 Spiele</th><td>2 × 42&nbsp;€</td><td>84&nbsp;€</td></tr>
+            <tr><th scope="row">Für die Clique: 4 Personen, je 2 Spiele</th><td>4 × 42&nbsp;€</td><td>168&nbsp;€</td></tr>
+            <tr><th scope="row">Großes Geschenk: 4 Personen, je 3 Spiele</th><td>4 × 59&nbsp;€</td><td>236&nbsp;€</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="betrag__tipp"><strong>Tipp:</strong> Wer nicht allein fahren soll, bekommt am besten einen Betrag für zwei. Dann bringt der Beschenkte direkt jemanden mit, und im selben Rennen gegeneinander zu fahren macht schlicht mehr Spaß.</p>
+    </div>
   </div>
 </section>
 
@@ -860,11 +949,53 @@ section { position: relative; }
         <div><h3>Mehrere auf einmal</h3><p>Für die ganze Familie oder das Team: mehrere Gutscheine in einer Bestellung.</p></div>
       </li>
     </ul>
+    <div class="prose">
+      <h3>Last-minute-Geschenk ohne Lieferzeit</h3>
+      <p>Kein Paket, kein Warten auf die Post: Der Gutschein entsteht komplett online. Deshalb funktioniert er auch als Last-minute-Geschenk, wenn dir der Geburtstag erst am Morgen einfällt oder vor Weihnachten die Zeit zum Einkaufen fehlt. Du brauchst nur ein Postfach und, wenn du etwas in der Hand haben willst, einen Drucker.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ÜBERREICHEN (Ausbau 21.12.2026) ================= -->
+<section class="section section--alt" aria-labelledby="give-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="give-title">Gutschein zum Ausdrucken – <span class="hl">ohne Bastelvorlage.</span></h2>
+      <p class="lead">Viele suchen nach einer Vorlage, um einen Gutschein fürs Kartfahren selbst zu basteln. Die brauchst du hier nicht: Das PDF ist der fertige Gutschein, mit Code und deinem persönlichen Gruß.</p>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <h3>Betrag festlegen</h3>
+        <p>Im Shop gibst du den Betrag ein, den du verschenken willst. Der Rechner weiter oben zeigt, wie viel für ein, zwei oder drei Spiele reicht.</p>
+      </article>
+      <article class="step">
+        <h3>Gruß schreiben</h3>
+        <p>Bis zu 80 Zeichen passen auf den Gutschein. Das reicht für »Revanche fällig. Du gegen mich, ich zahle.« oder einen kurzen Glückwunsch.</p>
+      </article>
+      <article class="step">
+        <h3>Drucken oder weiterleiten</h3>
+        <p>Das PDF kommt per E-Mail. Druck es aus und leg es in eine Karte, oder schick es direkt per E-Mail oder Messenger weiter.</p>
+      </article>
+    </div>
+    <div class="ueberreichen">
+      <img src="/img/gutschein-karten.webp" alt="Zwei gelbe BattleKart-Gutscheinkarten mit roter Schleife" width="420" height="453" loading="lazy" decoding="async">
+      <div class="prose">
+        <h3>Drei Ideen fürs Überreichen</h3>
+        <p>Ein ausgedrucktes Blatt wirkt schnell nüchtern. Mit wenig Aufwand wird daraus ein Geschenk, das man gern auspackt:</p>
+        <ul>
+          <li><strong>Im Spielzeugauto:</strong> Gutschein klein falten und in ein Spielzeugauto oder unter ein Modell-Kart klemmen.</li>
+          <li><strong>Mit Zielflagge:</strong> Den Ausdruck in schwarz-weiß kariertes Papier wickeln oder ein Fähnchen dazustecken.</li>
+          <li><strong>Für Gamer:</strong> Den Gutschein in eine leere Spielehülle legen. Beim Öffnen liegt statt der Disc das nächste Level drin, diesmal in echt.</li>
+        </ul>
+        <p>Wer nichts ausdrucken möchte, leitet das PDF einfach weiter. Bei der Buchung zählt nur der Code auf dem Gutschein.</p>
+        <p><a class="btn btn--book js-gift js-track" data-cta="give_gift" href="https://www.battlekart.com/de/duesseldorf-ratingen/giftcards?confirmed=1"><svg><use href="#i-gift"/></svg>Gutschein kaufen</a></p>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- ================= EINLÖSEN ================= -->
-<section class="section section--alt" aria-labelledby="redeem-title">
+<section class="section" aria-labelledby="redeem-title">
   <div class="wrap">
     <div class="section__head">
       <h2 id="redeem-title">So wird der Gutschein <span class="hl">eingelöst.</span></h2>
@@ -873,7 +1004,7 @@ section { position: relative; }
     <ul class="info-list">
       <li>
         <svg><use href="#i-pin"/></svg>
-        <div><h3>Gilt in Düsseldorf-Ratingen</h3><p>Der Gutschein gilt nur bei BattleKart Düsseldorf-Ratingen in der Halskestraße 18, nicht in Neuss oder anderen BattleKart-Centern.</p></div>
+        <div><h3>Gilt in Düsseldorf-Ratingen</h3><p>Der Gutschein gilt nur bei BattleKart Düsseldorf-Ratingen in der Halskestraße 18, nicht in anderen BattleKart-Centern.</p></div>
       </li>
       <li>
         <svg><use href="#i-cal"/></svg>
@@ -884,6 +1015,44 @@ section { position: relative; }
         <div><h3>Rechnung beim Einlösen</h3><p>Die Rechnung mit Umsatzsteuer gibt es beim Einlösen, für Firmen auch mit Firmennamen.</p></div>
       </li>
     </ul>
+    <div class="prose">
+      <h3>Was der Beschenkte wissen sollte</h3>
+      <p>Mitfahren kann jeder ab 1,45&nbsp;m Körpergröße, ein Führerschein ist nicht nötig. Ein Spiel dauert 15 Minuten inklusive kurzer Einweisung, auf einer Bahn fahren 4 bis 12 Karts gleichzeitig. Wer zum ersten Mal kommt, findet im Ratgeber <a href="/ratgeber/vor-dem-ersten-rennen/">Vor dem ersten Rennen</a> alles zu Ablauf und Vorbereitung.</p>
+      <p>Den Termin sucht sich der Beschenkte selbst aus. Die freien Zeiten zeigt die Online-Buchung von <a href="https://www.battlekart.com/de/duesseldorf-ratingen">BattleKart Düsseldorf-Ratingen</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VOR ORT: ECHTE FOTOS AUS RATINGEN (Ausbau 21.12.2026) ================= -->
+<section class="section section--alt" aria-labelledby="live-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="live-title">Das erwartet den Beschenkten <span class="hl">in der Halle.</span></h2>
+      <p class="lead">Echte Fotos aus Ratingen: So sieht es aus, wenn der Gutschein eingelöst wird.</p>
+    </div>
+    <div class="fotos">
+      <figure>
+        <img src="/img/ratingen-arena.webp" alt="Blick auf die projizierte BattleKart-Strecke in der neuen Halle in Ratingen bei Düsseldorf" width="1200" height="800" loading="lazy" decoding="async">
+        <figcaption>Die Strecke entsteht aus Licht: Die Spielwelt liegt als Projektion auf dem Hallenboden.</figcaption>
+      </figure>
+      <figure>
+        <img src="/img/ratingen-bar-glasfront.webp" alt="Bar- und Lounge-Bereich mit direktem Blick durch die Glasfront auf die BattleKart-Strecke" width="1200" height="800" loading="lazy" decoding="async">
+        <figcaption>Bar und Lounge mit Blick durch die Glasfront auf die Strecke.</figcaption>
+      </figure>
+      <figure>
+        <img src="/img/ratingen-kicker.webp" alt="Kicker-Tisch in der Lounge von BattleKart Ratingen für die Zeit vor und nach dem Rennen" width="1200" height="800" loading="lazy" decoding="async">
+        <figcaption>Kicker in der Lounge für die Zeit zwischen den Spielen.</figcaption>
+      </figure>
+      <figure>
+        <img src="/img/ratingen-halle-panorama.webp" alt="Panoramablick in die BattleKart-Halle in Ratingen" width="1800" height="634" loading="lazy" decoding="async">
+        <figcaption>Die Halle in Ratingen-West im Überblick.</figcaption>
+      </figure>
+    </div>
+    <div class="prose">
+      <h3>Vom Ankommen bis zur Revanche</h3>
+      <p>Der Gutschein führt in eine Halle in Ratingen-West, etwa 15 Minuten vom Düsseldorfer Zentrum entfernt. Nach dem Ankommen gibt es eine kurze Einweisung, dann geht es ins Kart. Gefahren wird elektrisch, also ohne Abgase und Benzingeruch.</p>
+      <p>Zwischen den Spielen trifft man sich in Bar und Lounge, schaut durch die Glasfront den anderen beim Fahren zu oder spielt eine Runde Kicker. Es gibt kalte und heiße Getränke, Parken ist kostenlos. Begleitpersonen ohne eigenes Spiel können zuschauen und anfeuern. Mehr zur Halle steht auf der <a href="/">Startseite</a>.</p>
+    </div>
   </div>
 </section>
 
@@ -892,6 +1061,7 @@ section { position: relative; }
   <div class="wrap">
     <div class="section__head">
       <h2 id="idea-title">Geschenkidee für Gamer, <span class="hl">Freunde und Kollegen.</span></h2>
+      <p class="lead">Ein Erlebnis-Gutschein steht nicht im Regal herum. Er sorgt für einen Abend, über den man später noch redet.</p>
     </div>
     <div class="occasions occasions--more">
       <article class="card occ">
@@ -909,6 +1079,27 @@ section { position: relative; }
         <p>Ein Gutschein fürs ganze Team, ohne Vorkenntnisse und ohne Führerschein. Mitfahren kann jeder ab 1,45&nbsp;m.</p>
         <a class="link js-gift js-track" data-cta="idea_team" href="https://www.battlekart.com/de/duesseldorf-ratingen/giftcards?confirmed=1">Gutschein kaufen <svg><use href="#i-arrow"/></svg></a>
       </article>
+      <article class="card occ">
+        <h3>Zu Weihnachten</h3>
+        <p>Ein Erlebnis als Weihnachtsgeschenk hat keine falsche Größe und muss nicht umgetauscht werden. Der Ausdruck liegt unterm Baum, gefahren wird, wenn alle Zeit haben.</p>
+        <a class="link js-gift js-track" data-cta="idea_weihnachten" href="https://www.battlekart.com/de/duesseldorf-ratingen/giftcards?confirmed=1">Gutschein kaufen <svg><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card occ">
+        <h3>Zum Geburtstag</h3>
+        <p>Schenk den Gutschein und liefere den Plan gleich mit: Wer mit Freunden feiern möchte, findet alles Wichtige auf der Seite zum Geburtstag.</p>
+        <a class="link" href="/geburtstag/">Geburtstag feiern <svg><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card occ">
+        <h3>Für Trauzeugen &amp; JGA-Crew</h3>
+        <p>Als Dankeschön an Trauzeugin oder Trauzeuge: ein gemeinsames Rennen statt Gravur-Geschenk. Die ganze Gruppe plant ihr über die JGA-Seite.</p>
+        <a class="link" href="/jga/">JGA planen <svg><use href="#i-arrow"/></svg></a>
+      </article>
+    </div>
+    <div class="prose">
+      <h3>Geschenke für Gamer: das Spiel, in dem man selbst sitzt</h3>
+      <p>Controller, Headset, Guthabenkarte: Die meisten Geschenke für Gamer landen wieder vor dem Bildschirm. Der Kart-Gutschein holt das Spielprinzip in die Halle. Extras, Punktejagd und Revanche bleiben, nur Lenkrad und Gaspedal sind echt. Das funktioniert auch für Leute, die sonst nur auf der Konsole Rennen fahren.</p>
+      <h3>Erlebnisgeschenk im Raum Düsseldorf, direkt beim Center gekauft</h3>
+      <p>Wer ein Erlebnisgeschenk im Raum Düsseldorf sucht, landet schnell bei großen Portalen mit Hunderten Angeboten. Hier kaufst du den Gutschein direkt für das Center: Du wählst den Betrag, der Beschenkte bucht seinen Termin online selbst. Für Firmen, die mehreren Leuten eine Freude machen wollen, gehen mehrere Gutscheine in eine Bestellung. Soll das ganze Team zusammen fahren, lohnt ein Blick auf das <a href="/teamevent/">Teamevent</a>.</p>
     </div>
   </div>
 </section>
@@ -937,8 +1128,20 @@ section { position: relative; }
         <p>Ja, auf den Gutschein passen bis zu 80 Zeichen.</p>
       </details>
       <details>
-        <summary>Wo kann ich den Gutschein einlösen? Auch in Neuss?</summary>
-        <p>Nur bei BattleKart Düsseldorf-Ratingen, Halskestraße 18 in Ratingen. In Neuss und anderen Centern gilt er nicht.</p>
+        <summary>Wie viel Guthaben brauche ich für eine Gruppe?</summary>
+        <p>Rechne pro Person: ein Spiel 22 €, zwei Spiele 42 €, drei Spiele 59 €. Für vier Erwachsene mit je zwei Spielen sind das 168 €. Der Rechner auf dieser Seite rechnet es für bis zu 12 Personen aus.</p>
+      </details>
+      <details>
+        <summary>Gibt es eine Vorlage zum Ausdrucken oder Basteln?</summary>
+        <p>Eine Vorlage brauchst du nicht. Der Gutschein kommt als fertiges PDF mit deinem persönlichen Gruß. Du kannst ihn ausdrucken und zum Beispiel in eine Karte oder ein Spielzeugauto legen.</p>
+      </details>
+      <details>
+        <summary>Eignet sich der Gutschein als Last-minute-Geschenk?</summary>
+        <p>Ja. Du kaufst online und hast das PDF sofort nach dem Kauf im Postfach. Auf eine Lieferung musst du nicht warten.</p>
+      </details>
+      <details>
+        <summary>Wo kann ich den Gutschein einlösen? Gilt er auch in anderen Centern?</summary>
+        <p>Nur bei BattleKart Düsseldorf-Ratingen, Halskestraße 18 in Ratingen. In anderen BattleKart-Centern gilt er nicht.</p>
       </details>
       <details>
         <summary>Wie löse ich den Gutschein ein?</summary>
@@ -946,7 +1149,7 @@ section { position: relative; }
       </details>
       <details>
         <summary>Wer darf fahren?</summary>
-        <p>Jeder ab 1,45 m Körpergröße. Ein Mindestalter gibt es nicht, Führerschein oder Erfahrung braucht man auch nicht.</p>
+        <p>Jeder ab 1,45 m Körpergröße. Es zählt nur die Körpergröße, Führerschein oder Erfahrung braucht man nicht.</p>
       </details>
       <details>
         <summary>Kann ich mehrere Gutscheine auf einmal kaufen?</summary>
@@ -972,7 +1175,7 @@ section { position: relative; }
 <section class="section" aria-labelledby="place-title">
   <div class="wrap">
     <div class="section__head">
-      <h2 id="place-title">BattleKart <span class="hl">Düsseldorf-Ratingen.</span></h2>
+      <h2 id="place-title">Die Halle in <span class="hl">Ratingen-West.</span></h2>
     </div>
     <div class="onsite">
       <ul class="info-list">
@@ -987,6 +1190,10 @@ section { position: relative; }
         <li>
           <svg><use href="#i-eye"/></svg>
           <div><h3>Zuschauen erlaubt</h3><p>Begleitpersonen können das Rennen in der Halle verfolgen und anfeuern.</p></div>
+        </li>
+        <li>
+          <svg><use href="#i-car"/></svg>
+          <div><h3>Anfahrt &amp; Parken</h3><p>Ratingen-West, nah an A3, A44 und A52. Aus dem Düsseldorfer Zentrum sind es etwa 15 Minuten, aus Essen und Duisburg rund 20 Minuten. Parken ist kostenlos.</p></div>
         </li>
       </ul>
       <div class="card map-card">
@@ -1003,6 +1210,16 @@ section { position: relative; }
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ================= ABSCHLUSS (Ausbau 21.12.2026) ================= -->
+<section class="section final" aria-labelledby="final-title">
+  <div class="wrap">
+    <h2 id="final-title">Geschenk gesucht? <span class="hl">Erledigt.</span></h2>
+    <p class="lead">Betrag wählen, Gruß schreiben, PDF verschenken. Der Gutschein zum Kartfahren ist in wenigen Klicks fertig.</p>
+    <a class="btn btn--book js-gift js-track" data-cta="final_gift" href="https://www.battlekart.com/de/duesseldorf-ratingen/giftcards?confirmed=1"><svg><use href="#i-gift"/></svg>Gutschein kaufen</a>
+    <p class="final__mehr">Lieber gleich selbst fahren? <a class="js-book js-track" data-cta="final_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1">Online buchen</a></p>
   </div>
 </section>
 
