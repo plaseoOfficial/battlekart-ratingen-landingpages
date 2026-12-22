@@ -118,3 +118,52 @@ Ben 01.12.2026: »Stadt eine Preise und Zeiten Seite zu machen würde ich das eh
 - Menü: »Tickets« klappt auf (Online buchen, Preise & Öffnungszeiten auf battlekart.com, Gutschein). Gleich im Gerüst und in `gutschein/index.html`.
 - Quick Infos: Lasche am rechten Rand, am Handy der i-Knopf in der unteren Leiste. Inhalt und Öffnungszeiten stehen nur in `js/infos.js` (Stile in `css/nav.css`). Keine Preise, nur der Link zu battlekart.com.
 - Öffnungszeiten (Google-Profil 01.12.2026): Mo geschlossen, Di–Do 15–21, Fr 15–22, Sa 10–22, So 10–21. Ändern sie sich: `js/infos.js`, `var OPEN` im Gerüst, in `gutschein/` und `ga/`, Schema-Daten in `ga/`.
+
+## Live-Daten von Google auf den Ortsseiten (22.12.2026, Johannes, Fork-Branch `seo-ortsseiten-prio1`)
+
+**Was es macht**
+- `api/google.js` (Vercel-Funktion, `GET /api/google`) holt aus dem Google-Profil Note, Anzahl der Bewertungen, die »Bewertung der Woche« und die Öffnungszeiten.
+- Bewertung der Woche: die neueste Bewertung mit mindestens 4 Sternen und Text unter den bis zu fünf, die Google liefert (nach Relevanz). Sie wechselt montags.
+- Öffnungszeiten der nächsten sieben Tage, je Tag in dieser Reihenfolge: Sonderöffnungszeiten im Google-Profil, feste Schließtage (`GESCHLOSSEN`, wie `api/anfrage.js`), NRW-Feiertag oder NRW-Schulferien (dann Ferienzeiten), sonst die regulären Zeiten von Google.
+- `js/google.js` setzt die Daten ein, erst wenn Bewertungen oder Öffnungszeiten in Sicht kommen. `js/infos.js` lädt es auf allen Seiten mit Gerüst (und /gutschein/), die Seiten unter `/ga/` mit Bewertungen oder Öffnungszeiten (`/ga/ratingen/`, `/ga/kart/`, `/ga/gutscheine/`) binden es selbst ein.
+- Wo es wirkt (Fork-Branch `kernaenderungen-bestehende-seiten`, 22.12.2026, nur wo der Abschnitt schon da war):
+  - Bewertungen mit Stern und Live-Daten (`data-google="bewertungen"`): Ortsseiten, Startseite, JGA, Teamevent, Geburtstag, Über uns, /ga/ratingen/. Stil in `css/seite.css`.
+  - Öffnungszeiten-Abschnitt mit Woche (`data-google="zeiten"`): Ortsseiten und /ga/ratingen/.
+  - Quick Infos und »Heute geöffnet« (`#today-open` auf /ga/kart/ und /ga/gutscheine/): `GET /api/google?nur=zeiten`. Dieser Aufruf fragt Google **nicht**, sondern liefert die festen Zeiten mit NRW-Ferien, Feiertagen und Schließtagen (bis Mitternacht im CDN). Abgerufen wird erst, wenn die Quick Infos aufgehen bzw. die Zeile in Sicht kommt. Abweichende Tage stehen in den Quick Infos mit Datum.
+- Ohne Schlüssel oder wenn Google nicht antwortet: feste Zeiten plus Ferien und Feiertage, die Bewertungen bleiben wie in `_geruest/stimmen.json`. Der feste Text steht immer im HTML (wichtig für KI-Suchen ohne JavaScript).
+
+**Einrichtung (einmalig, Admin)**
+1. Google Cloud Console: Projekt wählen oder anlegen und ein Abrechnungskonto verknüpfen. Die Places API läuft nur mit aktivierter Abrechnung.
+2. »Places API (New)« aktivieren (nicht die alte »Places API«).
+3. API-Schlüssel anlegen (Google Maps Platform → Schlüssel und Anmeldedaten):
+   - API-Einschränkung: nur »Places API (New)«.
+   - Anwendungseinschränkung: geht hier nicht sinnvoll, weil Vercel-Funktionen wechselnde IP-Adressen haben. Der Schlüssel bleibt darum nur auf dem Server (Vercel-Variable), nie im Browser, nie im Repo.
+4. Kontingent begrenzen: Google Maps Platform → Kontingente → Places API (New), Abrufe für Place Details pro Tag auf **32** setzen (1.000 kostenlose Abrufe im Monat geteilt durch 31, Empfehlung von Google). Dazu eine Budget-Warnung in der Cloud-Abrechnung. Ein Budget allein stoppt keine Kosten.
+5. Vercel → Projekt → Settings → Environment Variables:
+   - `GOOGLE_PLACES_KEY` = der Schlüssel (Production und Preview)
+   - `GOOGLE_PLACE_ID` (optional) = Place-ID des Profils, Standard `ChIJm8oliZbJuEcRxrACm8RJ8fE`
+   Danach neu deployen.
+6. Test: `https://battlekart-ratingen.de/api/google` muss `"quelle":"google"` und unter `bewertungen` Note und Anzahl zeigen. Steht dort `"quelle":"fest"`, Schlüssel, Freischaltung und Kontingent prüfen. Die Vercel-Logs nennen den Statuscode von Google (»Google-Daten: …«).
+
+**Kosten** (Google-Preisliste, Stand 22.12.2026)
+- Ein Abruf mit Bewertungen zählt als »Place Details Enterprise + Atmosphere«: 1.000 Abrufe im Monat kostenlos, danach 25 US-Dollar je 1.000.
+- Jeder Seitenaufruf, bei dem Bewertungen oder ein Öffnungszeiten-Abschnitt in Sicht kommen, ist ein Abruf (Zwischenspeichern ist nicht erlaubt, siehe unten). Das gilt für alle Seiten mit Bewertungen zusammen, auch Startseite und /ga/ratingen/. Mit 32 pro Tag bleibt es kostenlos. Ist das Kontingent aufgebraucht, antwortet Google mit 429 und die Seiten zeigen für den Rest des Tages die festen Werte (Ferien und Feiertage stimmen trotzdem). Quick Infos und »Heute geöffnet« zählen nicht mit.
+- Wer mehr Live-Abrufe will, hebt das Tageskontingent an und zahlt ab dem 1.001. Abruf im Monat.
+
+**Google-Vorgaben (schon eingebaut, Richtlinien der Places API, Stand 22.12.2026)**
+- Kein Zwischenspeichern: Die Nutzungsbedingungen erlauben das nur für die Place-ID. Antwort mit Google-Daten: `Cache-Control: private, no-store`. Antwort ohne Google-Daten: eine Stunde im CDN.
+- Quelle: Text »Google Maps« (`translate="no"`) unter den Bewertungen und bei den Öffnungszeiten.
+- Bewertung: Autor mit Link zum Profil, Link »auf Google Maps ansehen« zur Bewertung, Satz dazu, wie die Bewertung ausgewählt wird.
+- Kein Autorenbild, damit der Browser nichts von Google-Servern lädt. Texte von Google nur als Text, nie als HTML.
+
+**Datenschutz**
+- Der Browser fragt nur die eigene Funktion `/api/google`. Google wird vom Server aus gefragt, ohne Daten der Besucher. Google-Links öffnen sich erst beim Klick. Bitte trotzdem prüfen, ob die Datenschutzerklärung einen Satz dazu braucht.
+
+**Gesperrte Dateien**
+- `js/google.js` (neu) und `js/infos.js` (Nachlader am Dateiende) liegen in `js/`. Die PR-Prüfung meldet sie, du gibst als Admin frei. `api/google.js` ist nicht gesperrt.
+
+**Pflege**
+- NRW-Ferien stehen bis April 2030 in `api/google.js` (Quelle: Schulministerium NRW, Ferienordnung). Danach ergänzen. Feiertage werden berechnet.
+- Feste Schließtage (`GESCHLOSSEN`) zusammen mit `api/anfrage.js` pflegen.
+- Feste Zeiten (`REGULAER`, `FERIEN_ZEITEN`) gelten nur ohne Google-Daten. Ändern sie sich, auch den festen Text in `_inhalt/<ortsseite>.html` und `js/infos.js` anpassen.
+- Bewertungsblock der Ortsseiten: `<div data-google="bewertungen">` um `<bk-vertrauen>`. Stern vor der Note und Quellenzeile per Stil im Inhalt.

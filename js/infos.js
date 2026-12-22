@@ -68,7 +68,7 @@
         '<li>Bis 12 Fahrer pro Rennen</li>' +
       '</ul>' +
       '<p class="infos__abschnitt">Anfahrt</p>' +
-      '<p class="infos__text">Halskestraße 18, 40880 Ratingen<br>Kostenlose Parkplätze vor der Halle</p>' +
+      '<p class="infos__text">Halskestraße 18, 40880 Ratingen<br>Gratis parken an der Halle</p>' +
       '<p class="infos__links"><a class="js-track" data-cta="infos_route" href="' + ROUTE + '" target="_blank" rel="noopener">Route planen</a>' +
         '<a class="js-track" data-cta="infos_phone" href="tel:+492102445500">02102 445500</a>' +
         '<a class="js-track" data-cta="infos_preise" href="' + PREISE + '">Preise ansehen</a></p>' +
@@ -100,4 +100,13 @@
   feld.querySelector('.infos__zu').addEventListener('click', schliesse);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { schliesse(); schliesseMenue(); } });
   document.addEventListener('click', function (e) { if (!panel.hidden && !panel.contains(e.target)) schliesse(); });
+
+  /* ---------- Live-Daten (Johannes 22.12.2026) ----------
+     js/google.js auf allen Seiten nachladen. Es fragt erst, wenn die Quick Infos aufgehen (Öffnungszeiten mit NRW-Ferien,
+     Feiertagen und Schließtagen) oder ein Abschnitt mit data-google-Haken in Sicht kommt (Bewertungen, Öffnungszeiten). */
+  window.BK_INFOS_HEUTE = function () { feld.querySelector('.infos__heute').textContent = heute(); };
+  var g = document.createElement('script');
+  g.src = '/js/google.js';
+  g.defer = true;
+  document.head.appendChild(g);
 })();
