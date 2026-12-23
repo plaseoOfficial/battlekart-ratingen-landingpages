@@ -3,7 +3,7 @@
    »Stadt eine Preise und Zeiten Seite zu machen würde ich das eher unter Tickets packen. Dazu wäre noch cool
    wenn an der Seite ein aufklappbares Feld für Quick Infos sind.«)
    Geladen vom Gerüst (_geruest/seite.html) und von /gutschein/. Stile in /css/nav.css.
-   Öffnungszeiten: Google-Profil, abgerufen 01.12.2026. Ändern sie sich, nur ZEITEN hier anpassen
+   Öffnungszeiten: Google-Profil, abgerufen 01.12.2026. Ändern sie sich, ZEITEN hier und REGULAER in js/zeiten.js anpassen
    (und die Schema-Daten auf /ga/). Preise stehen bewusst nicht hier, sondern auf battlekart.com.
    ========================================================= */
 (function () {
@@ -61,6 +61,7 @@
       '<p class="infos__heute"></p>' +
       '<p class="infos__abschnitt">Öffnungszeiten</p>' +
       '<dl class="infos__zeiten">' + zeilen + '</dl>' +
+      '<p class="infos__text">NRW-Ferien und Feiertage: So–Do 10–21 Uhr, Fr–Sa 10–22 Uhr</p>' +
       '<p class="infos__abschnitt">Fahren</p>' +
       '<ul class="infos__liste">' +
         '<li>Ab 1,45 m, kein Mindestalter</li>' +
@@ -100,4 +101,9 @@
   feld.querySelector('.infos__zu').addEventListener('click', schliesse);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { schliesse(); schliesseMenue(); } });
   document.addEventListener('click', function (e) { if (!panel.hidden && !panel.contains(e.target)) schliesse(); });
+
+  /* ---------- Ferien, Feiertage, Schließtage: js/zeiten.js passt BK_ZEITEN, Liste und Zeile »Heute …« an ---------- */
+  var skript = document.createElement('script');
+  skript.src = '/js/zeiten.js';
+  document.head.appendChild(skript);
 })();

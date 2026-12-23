@@ -59,6 +59,8 @@
 </script>
 <!-- Google Analytics 4 (gleiche Property wie battlekart.com), nach Einwilligung, siehe /js/ga4.js -->
 <script src="/js/ga4.js"></script>
+<!-- Öffnungszeiten mit NRW-Ferien, Feiertagen und Schließtagen -->
+<script src="/js/zeiten.js" defer></script>
 <link rel="preload" as="image" href="/img/battlekart-strecke.webp" fetchpriority="high">
 
 <script type="application/ld+json">
@@ -622,6 +624,10 @@ section { position: relative; }
 
 .zeiten .zeiten__zu { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line-strong); }
 .zeiten .zeiten__zu b { color: var(--orange-hi); }
+.zeiten__woche { grid-column: 1 / -1; }
+.zeiten__woche li span em { margin-left: 6px; color: var(--yellow); font-style: normal; font-size: .85rem; font-weight: 700; }
+.zeiten__woche li.ist-heute span, .zeiten__woche li.ist-heute b { color: var(--text); font-weight: 800; }
+.zeiten__woche li b { white-space: nowrap; }
 
 /* ---------- Anfrageformular (statt Preisrechner, seit 11.12.2026) ---------- */
 .anfrage { padding: 26px; background: linear-gradient(160deg, var(--surface-2) 0%, var(--surface) 60%);
@@ -1230,7 +1236,7 @@ section { position: relative; }
         </ul>
       </div>
       <div class="card">
-        <h3>In den Ferien</h3>
+        <h3>In den NRW-Ferien und an Feiertagen</h3>
         <ul>
           <li><span>Montag bis Donnerstag</span><b>10–21 Uhr</b></li>
           <li><span>Freitag</span><b>10–22 Uhr</b></li>
@@ -1241,6 +1247,11 @@ section { position: relative; }
           <li><span>24.–26. Dezember 2026</span><b>geschlossen</b></li>
           <li><span>31. Dezember 2026 und 1. Januar 2027</span><b>geschlossen</b></li>
         </ul>
+      </div>
+      <!-- Füllt js/zeiten.js, ohne Skript bleibt die Karte verborgen -->
+      <div class="card zeiten__woche" data-google="woche" hidden>
+        <h3>Die nächsten sieben Tage</h3>
+        <ul></ul>
       </div>
     </div>
     <div class="kontakt-zeile">
