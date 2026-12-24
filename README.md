@@ -117,4 +117,5 @@ Ben 01.12.2026: »Stadt eine Preise und Zeiten Seite zu machen würde ich das eh
 
 - Menü: »Tickets« klappt auf (Online buchen, Preise & Öffnungszeiten auf battlekart.com, Gutschein). Gleich im Gerüst und in `gutschein/index.html`.
 - Quick Infos: Lasche am rechten Rand, am Handy der i-Knopf in der unteren Leiste. Inhalt und Öffnungszeiten stehen nur in `js/infos.js` (Stile in `css/nav.css`). Keine Preise, nur der Link zu battlekart.com.
-- Öffnungszeiten (Google-Profil 01.12.2026): Mo geschlossen, Di–Do 15–21, Fr 15–22, Sa 10–22, So 10–21. Ändern sie sich: `js/infos.js`, `var OPEN` im Gerüst, in `gutschein/` und `ga/`, Schema-Daten in `ga/`.
+- Öffnungszeiten (Google-Profil 01.12.2026): Mo geschlossen, Di–Do 15–21, Fr 15–22, Sa 10–22, So 10–21. Ändern sie sich: `js/zeiten.js`, `js/infos.js`, `var OPEN` im Gerüst, in `gutschein/` und `ga/`, Schema-Daten in `ga/`.
+- Ferien, Feiertage, Schließtage: `js/zeiten.js` (NRW-Ferien bis April 2030, Feiertage berechnet, `GESCHLOSSEN` von Hand). Neue Schließtage auch in `api/anfrage.js`, `js/anfrage.js` und `ga/ratingen/index.html` eintragen, sonst nimmt das Anfrageformular sie an.

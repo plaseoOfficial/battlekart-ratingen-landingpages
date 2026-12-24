@@ -58,6 +58,8 @@
 </script>
 <!-- Google Analytics 4 (gleiche Property wie battlekart.com), nach Einwilligung, siehe /js/ga4.js -->
 <script src="/js/ga4.js"></script>
+<!-- Öffnungszeiten mit NRW-Ferien, Feiertagen und Schließtagen -->
+<script src="/js/zeiten.js" defer></script>
 <link rel="preload" as="image" href="/img/battlekart-strecke.webp" fetchpriority="high">
 
 <script type="application/ld+json">
@@ -881,8 +883,8 @@ section { position: relative; }
           Halskestraße 18<br>40880 Ratingen
         </address>
 
-        <!-- Öffnungszeiten laut Google-Profil, Stand 16.10.2026. Bei Änderungen auch OPEN im Skript anpassen. -->
-        <p class="meta"><svg width="18" height="18" style="vertical-align:-3px"><use href="#i-clock"/></svg> <span id="today-open"></span>Di–Do 15–21 Uhr · Fr 15–22 Uhr · Sa 10–22 Uhr · So 10–21 Uhr</p>
+        <!-- Öffnungszeiten laut Google-Profil, Stand 16.10.2026. Bei Änderungen auch js/zeiten.js anpassen. -->
+        <p class="meta"><svg width="18" height="18" style="vertical-align:-3px"><use href="#i-clock"/></svg> <span id="today-open"></span>Di–Do 15–21 Uhr · Fr 15–22 Uhr · Sa 10–22 Uhr · So 10–21 Uhr<br>NRW-Ferien und Feiertage: So–Do 10–21 Uhr · Fr–Sa 10–22 Uhr</p>
         <!-- ANPASSEN: Parkinfo eintragen und "hidden" entfernen -->
         <p class="meta" hidden><svg width="18" height="18" style="vertical-align:-3px"><use href="#i-car"/></svg> Kostenlose Parkplätze direkt vor der Halle</p>
         <!-- ANPASSEN: Sobald Google-Bewertungen für Ratingen vorliegen, Werte eintragen und "hidden" entfernen.
