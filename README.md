@@ -119,3 +119,23 @@ Ben 01.12.2026: »Stadt eine Preise und Zeiten Seite zu machen würde ich das eh
 - Quick Infos: Lasche am rechten Rand, am Handy der i-Knopf in der unteren Leiste. Inhalt und Öffnungszeiten stehen nur in `js/infos.js` (Stile in `css/nav.css`). Keine Preise, nur der Link zu battlekart.com.
 - Öffnungszeiten (Google-Profil 01.12.2026): Mo geschlossen, Di–Do 15–21, Fr 15–22, Sa 10–22, So 10–21. Ändern sie sich: `js/zeiten.js`, `js/infos.js`, `var OPEN` im Gerüst, in `gutschein/` und `ga/`, Schema-Daten in `ga/`.
 - Ferien, Feiertage, Schließtage: `js/zeiten.js` (NRW-Ferien bis April 2030, Feiertage berechnet, `GESCHLOSSEN` von Hand). Neue Schließtage auch in `api/anfrage.js`, `js/anfrage.js` und `ga/ratingen/index.html` eintragen, sonst nimmt das Anfrageformular sie an.
+- Öffnungszeiten (Google-Profil 01.12.2026): Mo geschlossen, Di–Do 15–21, Fr 15–22, Sa 10–22, So 10–21. Ändern sie sich: `js/infos.js`, `var OPEN` im Gerüst, in `gutschein/` und `ga/`, Schema-Daten in `ga/`.
+
+## Live-Bewertungen von Google (Johannes 22.12.2026, aus PR #35)
+
+- `api/google.js` (`GET /api/google`) holt Note, Anzahl und die »Bewertung der Woche« (neueste mit mindestens 4 Sternen und Text, wechselt montags). `js/google.js` setzt sie in Abschnitte mit `data-google="bewertungen"` ein, sobald sie in Sicht kommen.
+- Ohne Schlüssel oder ohne Antwort bleiben die Bewertungen aus `_geruest/stimmen.json` stehen. Öffnungszeiten kommen aus `js/zeiten.js`.
+- Kosten: 1.000 Abrufe im Monat frei, danach 25 US-Dollar je 1.000 (Preisliste Stand 22.12.2026). Zwischenspeichern ist nicht erlaubt.
+
+**Einrichtung (einmalig, Admin)**
+1. Google Cloud Console: Projekt wählen oder anlegen und ein Abrechnungskonto verknüpfen. Die Places API läuft nur mit aktivierter Abrechnung.
+2. »Places API (New)« aktivieren (nicht die alte »Places API«).
+3. API-Schlüssel anlegen (Google Maps Platform → Schlüssel und Anmeldedaten):
+   - API-Einschränkung: nur »Places API (New)«.
+   - Anwendungseinschränkung: geht hier nicht sinnvoll, weil Vercel-Funktionen wechselnde IP-Adressen haben. Der Schlüssel bleibt darum nur auf dem Server (Vercel-Variable), nie im Browser, nie im Repo.
+4. Kontingent begrenzen: Google Maps Platform → Kontingente → Places API (New), Abrufe für Place Details pro Tag auf **32** setzen (1.000 kostenlose Abrufe im Monat geteilt durch 31, Empfehlung von Google). Dazu eine Budget-Warnung in der Cloud-Abrechnung. Ein Budget allein stoppt keine Kosten.
+5. Vercel → Projekt → Settings → Environment Variables:
+   - `GOOGLE_PLACES_KEY` = der Schlüssel (Production und Preview)
+   - `GOOGLE_PLACE_ID` (optional) = Place-ID des Profils, Standard `ChIJm8oliZbJuEcRxrACm8RJ8fE`
+   Danach neu deployen.
+6. Test: `https://battlekart-ratingen.de/api/google` zeigt unter `bewertungen` Note und Anzahl. Steht dort `null`, Schlüssel, Freischaltung und Kontingent prüfen.
